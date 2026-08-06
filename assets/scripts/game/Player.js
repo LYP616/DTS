@@ -607,9 +607,9 @@ cc.Class({
             this._pbc.enabled = false
             this._isDie = true
             if (_belongIndex == -1) {
-                GameApp.uiManager.showToast(GameApp.dataManager.userData.playerName + " Eliminated by poison")
+                GameApp.uiManager.showToast(GameApp.dataManager.userData.playerName + " was eliminated by the gas")
             } else if (_belongIndex == -2) {
-                GameApp.uiManager.showToast(GameApp.dataManager.userData.playerName + " Eliminated by bombing")
+                GameApp.uiManager.showToast(GameApp.dataManager.userData.playerName + " was eliminated in the blast zone")
             } else {
                 var killNum = GameApp.dataManager.addKillNum(_belongIndex, _belongName)
                 if (killNum > 1) {

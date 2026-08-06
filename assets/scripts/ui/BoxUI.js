@@ -46,12 +46,12 @@ cc.Class({
             })
         } else {
             this.onceClick = true
-            GameApp.uiManager.showToast("Insufficient coins!")
+            GameApp.uiManager.showToast("Not enough coins")
         }
     },
     twoBtnClick() {
         if (window.wx) {
-            GameApp.uiManager.showToast("Not available yet!")
+            GameApp.uiManager.showToast("Not available on this platform")
             return
         }
         if (!this.onceClick) return;
@@ -59,7 +59,7 @@ cc.Class({
         GameApp.audioManager.playEffect('click')
         var self = this
         if (window.tt) {
-            Utils.addVideo("addVideo", function () { //Finished watching
+            Utils.addVideo("addVideo", function () {
                 self.onceClick = true
                 GameApp.dataManager.addPlayedVideoNum()
                 GameApp.uiManager.showPopup('OpenBoxPopup', (node) => {
@@ -73,9 +73,9 @@ cc.Class({
                     self.updateUIShow()
                     self.onceClick = true
                 })
-            }, function (_info) { //Not finished watching
+            }, function (_info) {
                 self.onceClick = true
-                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not fully watched!")
+                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not completed")
             })
         } else {
             self.onceClick = true
@@ -95,7 +95,7 @@ cc.Class({
     },
     threeBtnClick() {
         if (window.wx) {
-            GameApp.uiManager.showToast("Not available yet!")
+            GameApp.uiManager.showToast("Not available on this platform")
             return
         }
         if (!this.onceClick) return;
@@ -104,7 +104,7 @@ cc.Class({
         var self = this
 
         if (window.tt) {
-            Utils.addVideo("addVideo", function () { //Finished watching
+            Utils.addVideo("addVideo", function () {
                 self.onceClick = true
                 GameApp.dataManager.addPlayedVideoNum()
                 var getIndex = Tools.randomNum(26, 30)
@@ -114,9 +114,9 @@ cc.Class({
                     node.getComponent('OpenBoxPopup').init(GameApp.uiManager.boxSkinDataGroup[2], 2, getNum, getIndex)
                     self.onceClick = true
                 })
-            }, function (_info) { //Not finished watching
+            }, function (_info) {
                 self.onceClick = true
-                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not fully watched!")
+                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not completed")
             })
         } else {
             self.onceClick = true
@@ -129,7 +129,6 @@ cc.Class({
                 self.onceClick = true
             })
         }
-
     },
 
     coinBtnClick() {
@@ -139,22 +138,21 @@ cc.Class({
         var self = this
 
         if (window.tt) {
-            Utils.addVideo("addVideo", function () { //Finished watching
+            Utils.addVideo("addVideo", function () {
                 self.onceClick = true
-                GameApp.uiManager.showToast("Obtained 500 coins")
+                GameApp.uiManager.showToast("Obtained 500 Coins")
                 GameApp.dataManager.addCoin(500)
                 self.updateUIShow()
-            }, function (_info) { //Not finished watching
+            }, function (_info) {
                 self.onceClick = true
-                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not fully watched!")
+                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not completed")
             })
         } else {
             self.onceClick = true
-            GameApp.uiManager.showToast("Not on real device, obtained 500 coins")
+            GameApp.uiManager.showToast("Reward delivered: 500 Coins")
             GameApp.dataManager.addCoin(500)
             self.updateUIShow()
         }
-
     },
     backBtnClick() {
         GameApp.audioManager.playEffect('click')

@@ -25,8 +25,6 @@ cc.Class({
         GameApp.eventManager.removeListener(EventNames.EVENT_UPDATE_SHOP_CHOOSED_SHOW, this.updateUnLockShow)
     },
 
-    // update (dt) {},
-
     init(_skinData) {
         this.skinData = _skinData
         this.initNameShow()
@@ -37,7 +35,6 @@ cc.Class({
         this.nameUI.string = this.skinData.name
         var colorIndex = Math.floor((this.skinData.skinid - 1) / 5)
         this.nameUI.node.color = new cc.Color().fromHEX(NameColor[colorIndex]);
-
         this.descUI.string = this.skinData.des
     },
     initSkinShow() {
@@ -57,7 +54,6 @@ cc.Class({
         }
     },
     updateMethodShow() {
-
         if (this.skinData.skinid > 25) {
             this.methodUIGroup[2].children[0].getComponent(cc.Label).string = GameApp.dataManager.userData.havePieceNum[this.skinData.skinid] + '/' + this.skinData.needpiece
             this.setpieceIcon(this.skinData.skinid)
@@ -86,7 +82,7 @@ cc.Class({
         });
         self.updateChoosedShow2(self)
     },
-    updateChoosedShow2: function (self) {
+    updateChoosedShow2(self) {
         if (GameApp.dataManager.getChoosedSkinId() == self.skinData.skinid) {
             self.methodBtnGroup[3].children[0].active = false
             self.methodBtnGroup[3].children[1].active = true
@@ -109,16 +105,16 @@ cc.Class({
     coinBtnClick() {
         GameApp.audioManager.playEffect('click')
         if (GameApp.dataManager.reduceCoin(this.skinData.needcoin)) {
-            GameApp.uiManager.showToast("Unlock successful")
+            GameApp.uiManager.showToast("Unlocked successfully")
             GameApp.dataManager.unLockSkin(this.skinData.skinid)
             GameApp.eventManager.emit(EventNames.EVENT_UPDATE_SHOP_CHOOSED_SHOW, this)
         } else {
-            GameApp.uiManager.showToast("Insufficient coins!")
+            GameApp.uiManager.showToast("Not enough coins")
         }
     },
     videoBtnClick() {
         if (window.wx) {
-            GameApp.uiManager.showToast("Not available yet!")
+            GameApp.uiManager.showToast("Not available on this platform")
             return
         }
         if (!this.onceClick) return;
@@ -127,30 +123,27 @@ cc.Class({
         var self = this
 
         if (window.tt) {
-            Utils.addVideo("addVideo", function () { //watched completely
+            Utils.addVideo("addVideo", function () {
                 self.onceClick = true
                 GameApp.dataManager.addPlayedVideoNum()
                 GameApp.eventManager.emit(EventNames.EVENT_UPDATE_SHOP_CHOOSED_SHOW, self)
-            }, function (_info) { //not fully watched
+            }, function (_info) {
                 self.onceClick = true
-                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not fully watched!")
+                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not completed")
             })
         } else {
             self.onceClick = true
             GameApp.dataManager.addPlayedVideoNum()
             GameApp.eventManager.emit(EventNames.EVENT_UPDATE_SHOP_CHOOSED_SHOW, self)
         }
-
-
     },
     pieceBtnClick() {
         GameApp.audioManager.playEffect('click')
-        GameApp.uiManager.showToast("Insufficient fragments, please obtain from " + "<color=#faf80d>Golden Chest</color>" + "!")
+        GameApp.uiManager.showToast("Not enough pieces. Get more from the <color=#faf80d>Gold Chest</color>!")
     },
 
     onCloseBtnClick() {
         GameApp.audioManager.playEffect('click')
         GameApp.uiManager.closePopup("SkinInfoPopup")
     },
-
 });

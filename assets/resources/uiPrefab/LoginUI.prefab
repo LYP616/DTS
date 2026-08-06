@@ -1,4 +1,4 @@
-[
+﻿[
   {
     "__type__": "cc.Prefab",
     "_name": "",
@@ -1416,8 +1416,8 @@
       }
     ],
     "_useOriginalSize": true,
-    "_string": "Boluo Chuixue",
-    "_N$string": "Boluo Chuixue",
+    "_string": "Blizzard",
+    "_N$string": "Blizzard",
     "_fontSize": 28,
     "_lineHeight": 30,
     "_enableWrapText": false,
@@ -1542,8 +1542,8 @@
       }
     ],
     "_useOriginalSize": true,
-    "_string": "Boluo Chuixue",
-    "_N$string": "Boluo Chuixue",
+    "_string": "Blizzard",
+    "_N$string": "Blizzard",
     "_fontSize": 28,
     "_lineHeight": 30,
     "_enableWrapText": false,
@@ -1823,7 +1823,7 @@
     },
     "_enabled": false,
     "_useOriginalSize": true,
-    "_string": "Boluo Chuixue",
+    "_string": "Blizzard",
     "returnType": 1,
     "maxLength": 4,
     "_tabIndex": 0,
@@ -4951,8 +4951,8 @@
       }
     ],
     "_useOriginalSize": false,
-    "_string": "Hot Recommendations",
-    "_N$string": "Hot Recommendations",
+    "_string": "Hot Picks",
+    "_N$string": "Hot Picks",
     "_fontSize": 25,
     "_lineHeight": 30,
     "_enableWrapText": true,

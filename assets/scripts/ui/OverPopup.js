@@ -24,9 +24,7 @@ cc.Class({
         },
     },
 
-
     onLoad() {
-        // Utils.addInsertAd("addInsertAd")
         this.node.runAction(cc.sequence(cc.delayTime(3), cc.callFunc(() => {
             this.homeBtnNode.active = true
         })))
@@ -75,7 +73,7 @@ cc.Class({
     },
     rewardBtnClick() {
         if (window.wx) {
-            GameApp.uiManager.showToast("Not available yet!")
+            GameApp.uiManager.showToast("Not available on this platform")
             return
         }
         if (!this.onceClick) return;
@@ -83,7 +81,7 @@ cc.Class({
         GameApp.audioManager.playEffect('click')
         var self = this
         if (window.tt) {
-            Utils.addVideo("addVideo", function () { //watched completely
+            Utils.addVideo("addVideo", function () {
                 self.onceClick = true
                 GameApp.dataManager.addPlayedVideoNum()
                 GameApp.uiManager.showPopup('OpenBoxPopup', (node) => {
@@ -93,9 +91,9 @@ cc.Class({
                     self.onceClick = true
                     self.rewardBtnNode.interactable = false
                 }, false)
-            }, function (_info) { //not fully watched
+            }, function (_info) {
                 self.onceClick = true
-                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not fully watched!")
+                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not completed")
             })
         } else {
             self.onceClick = true
@@ -116,7 +114,6 @@ cc.Class({
         GameApp.audioManager.playEffect('click')
         if (this.clickedShare) {
             Utils.shareRecord(GameApp.dataManager.globalData.recordPath, function () {
-                // GameApp.dataManager.changeRecordState(RecordState.RECORD)
                 self.onceClick = true
                 console.log("Share completed")
             }, function () {
@@ -128,12 +125,9 @@ cc.Class({
         }
         if (GameApp.dataManager.globalData.recordTimer < 3) {
             self.onceClick = true
-            GameApp.uiManager.showToast("Recording duration is less than 3 seconds!")
-            // console.log("Please share again later")
+            GameApp.uiManager.showToast("Recording must be at least 3 seconds")
             return;
         } else {
-            console.log("Finished")
-            var self = this
             Utils.stopRecord(function (res) {
                 if (res != null) {
                     GameApp.dataManager.globalData.recordPath = res.videoPath
@@ -141,7 +135,6 @@ cc.Class({
                 self.clickedShare = true
                 GameApp.dataManager.changeRecordState(RecordState.READY)
                 Utils.shareRecord(GameApp.dataManager.globalData.recordPath, function () {
-                    // GameApp.dataManager.changeRecordState(RecordState.RECORD)
                     self.onceClick = true
                     console.log("Share completed")
                 }, function () {
@@ -150,7 +143,6 @@ cc.Class({
                 })
 
             })
-
         }
     },
 });

@@ -3375,8 +3375,8 @@
       }
     ],
     "_useOriginalSize": true,
-    "_string": "Weapon Name",
-    "_N$string": "Weapon Name",
+    "_string": "Weapon",
+    "_N$string": "Weapon",
     "_fontSize": 30,
     "_lineHeight": 30,
     "_enableWrapText": true,

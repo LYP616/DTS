@@ -26,10 +26,7 @@ let GameApp = cc.Class({
 
     Start() {
         // this.protocol.Initialize();
-        // cc.debug.setDisplayStats(false);   // Close the fps panel in the bottom-left corner when Creator debugging
-        // var manager = cc.director.getCollisionManager();  // Get collision detection class
-        // manager.enabled = true   //Enable collision detection
-        // manager.enabledDebugDraw = true //Show collision detection area
+        cc.debug.setDisplayStats(false);
     },
 });
 if (!CC_EDITOR) {

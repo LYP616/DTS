@@ -1,4 +1,5 @@
 const Utils = require("Utils")
+
 cc.Class({
     extends: cc.Component,
 
@@ -19,7 +20,6 @@ cc.Class({
         }
     },
 
-
     onLoad() {
         this.node.runAction(cc.sequence(cc.delayTime(3), cc.callFunc(() => {
             this.closeBtnNode.active = true
@@ -30,15 +30,14 @@ cc.Class({
         this.nextUIName = _name
         this._popupType = _type
         if (_type == 1) {
-            this.titleUI.string = "Gold Coin Pack"
+            this.titleUI.string = "Coins Gift Pack"
             this.coinSp.active = true
             this.coinInfo.active = true
         } else if (_type == 2) {
-            this.titleUI.string = "Speed Boost Pack"
+            this.titleUI.string = "Speed Pack"
             this.speedSp.active = true
             this.speedInfo.active = true
         }
-
     },
 
     sureBtnClick() {
@@ -48,42 +47,41 @@ cc.Class({
         var self = this
 
         if (window.tt) {
-            Utils.addVideo("addVideo", function () { //Fully watched
+            Utils.addVideo("addVideo", function () {
                 self.onceClick = true
                 if (self._popupType == 1) {
-                    GameApp.uiManager.showToast("Obtained 500 coins")
+                    GameApp.uiManager.showToast("Obtained 500 Coins")
                     GameApp.dataManager.addCoin(500)
                     self.closeBtnClick()
                 } else if (self._popupType == 2) {
-                    GameApp.uiManager.showToast("Speed boost obtained")
+                    GameApp.uiManager.showToast("Speed boost activated")
                     self.closeBtnClick2(true)
                 }
 
-            }, function (_info) { //Not fully watched
+            }, function (_info) {
                 self.onceClick = true
-                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not fully watched!")
+                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not completed")
             })
         } else {
             if (self._popupType == 1) {
                 if (window.wx) {
-                    GameApp.uiManager.showToast("Not available yet!")
+                    GameApp.uiManager.showToast("Not available on this platform")
                     self.closeBtnClick()
                     return
                 }
-                GameApp.uiManager.showToast("Bonus, obtained 500 coins")
+                GameApp.uiManager.showToast("Reward delivered: 500 Coins")
                 GameApp.dataManager.addCoin(500)
                 self.closeBtnClick()
             } else if (self._popupType == 2) {
                 if (window.wx) {
-                    GameApp.uiManager.showToast("Not available yet!")
+                    GameApp.uiManager.showToast("Not available on this platform")
                     self.closeBtnClick2(true)
                     return
                 }
-                GameApp.uiManager.showToast("Bonus, speed boost obtained")
+                GameApp.uiManager.showToast("Reward delivered: Speed boost")
                 self.closeBtnClick2(true)
             }
         }
-
     },
     closeBtnClick() {
         if (this._popupType == 1) {

@@ -13,12 +13,10 @@ cc.Class({
         }
     },
 
-
     onLoad() {
         GameApp.eventManager.on(EventNames.EVENT_UPDATE_COIN_SHOW, this.updateCoinShow.bind(this))
         this.initData()
         this.updateCoinShow()
-
     },
     onDestroy() {
         GameApp.eventManager.removeListener(EventNames.EVENT_UPDATE_COIN_SHOW)
@@ -39,7 +37,7 @@ cc.Class({
     },
     coinBtnClick() {
         if (window.wx) {
-            GameApp.uiManager.showToast("Not available yet!")
+            GameApp.uiManager.showToast("Not available on this platform")
             return
         }
         if (!this.onceClick) return;
@@ -48,26 +46,24 @@ cc.Class({
         var self = this
 
         if (window.tt) {
-            Utils.addVideo("addVideo", function () { //watched completely
+            Utils.addVideo("addVideo", function () {
                 self.onceClick = true
-                GameApp.uiManager.showToast("Obtained 500 coins")
+                GameApp.uiManager.showToast("Obtained 500 Coins")
                 GameApp.dataManager.addCoin(500)
                 self.updateCoinShow()
-            }, function (_info) { //not fully watched
+            }, function (_info) {
                 self.onceClick = true
-                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not fully watched!")
+                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not completed")
             })
         } else {
             self.onceClick = true
-            GameApp.uiManager.showToast("Not on real device, obtained 500 coins")
+            GameApp.uiManager.showToast("Reward delivered: 500 Coins")
             GameApp.dataManager.addCoin(500)
             self.updateCoinShow()
         }
-
     },
     backBtnClick() {
         GameApp.audioManager.playEffect('click')
         GameApp.uiManager.showUI('LoginUI')
     },
-
 });

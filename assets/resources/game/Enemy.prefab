@@ -1,4 +1,4 @@
-[
+﻿[
   {
     "__type__": "cc.Prefab",
     "_name": "",
@@ -556,8 +556,8 @@
       }
     ],
     "_useOriginalSize": true,
-    "_string": "Boluo Chuixue",
-    "_N$string": "Boluo Chuixue",
+    "_string": "波罗吹雪",
+    "_N$string": "波罗吹雪",
     "_fontSize": 20,
     "_lineHeight": 25,
     "_enableWrapText": true,

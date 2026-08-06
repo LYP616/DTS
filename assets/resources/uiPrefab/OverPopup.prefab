@@ -809,8 +809,8 @@
       }
     ],
     "_useOriginalSize": true,
-    "_string": "Player Name",
-    "_N$string": "Player Name",
+    "_string": "Player",
+    "_N$string": "Player",
     "_fontSize": 35,
     "_lineHeight": 40,
     "_enableWrapText": true,
@@ -3650,8 +3650,8 @@
       }
     ],
     "_useOriginalSize": false,
-    "_string": "Share Screen Recording",
-    "_N$string": "Share Screen Recording",
+    "_string": "Share Replay",
+    "_N$string": "Share Replay",
     "_fontSize": 40,
     "_lineHeight": 40,
     "_enableWrapText": true,

@@ -1347,8 +1347,8 @@
       }
     ],
     "_useOriginalSize": true,
-    "_string": "Chance to obtain by opening chest",
-    "_N$string": "Chance to obtain by opening chest",
+    "_string": "Open for a chance to get",
+    "_N$string": "Open for a chance to get",
     "_fontSize": 20,
     "_lineHeight": 22,
     "_enableWrapText": true,
@@ -2480,8 +2480,8 @@
       }
     ],
     "_useOriginalSize": true,
-    "_string": "Chance to obtain by opening chest",
-    "_N$string": "Chance to obtain by opening chest",
+    "_string": "Open for a chance to get",
+    "_N$string": "Open for a chance to get",
     "_fontSize": 20,
     "_lineHeight": 22,
     "_enableWrapText": true,
@@ -3625,8 +3625,8 @@
       }
     ],
     "_useOriginalSize": true,
-    "_string": "Chance to obtain by opening chest",
-    "_N$string": "Chance to obtain by opening chest",
+    "_string": "Open for a chance to get",
+    "_N$string": "Open for a chance to get",
     "_fontSize": 20,
     "_lineHeight": 22,
     "_enableWrapText": true,

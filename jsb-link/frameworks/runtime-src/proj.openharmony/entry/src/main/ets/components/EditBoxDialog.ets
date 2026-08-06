@@ -51,7 +51,7 @@ export struct EditBoxDialog {
             this.controller.close();
           })
         Blank(8).width(16)
-        Button('完成').onClick(() => {
+        Button('Done').onClick(() => {
           if (this.accept) {
             this.accept(this.inputMessage);
           }

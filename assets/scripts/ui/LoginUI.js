@@ -126,7 +126,7 @@ cc.Class({
             Utils.startRecord(function () {
                 GameApp.dataManager.changeRecordState(RecordState.RECORD)
             }, function (res) {
-                GameApp.uiManager.showToast("Maximum recording duration reached!")
+                GameApp.uiManager.showToast("Recording has reached the maximum duration")
                 if (res.videoPath != null && res.videoPath != '') {
                     GameApp.dataManager.globalData.recordPath = res.videoPath
                     Utils.recorder.stop()
@@ -180,7 +180,7 @@ cc.Class({
     
     coinBtnClick() {
         if (window.wx) {
-            GameApp.uiManager.showToast("Not available yet!")
+            GameApp.uiManager.showToast("Not available yet")
             return
         }
 
@@ -193,16 +193,16 @@ cc.Class({
         if (window.tt) {
             Utils.addVideo("addVideo", function () { //watched completely
                 self.onceClick = true
-                GameApp.uiManager.showToast("Obtained 500 coins")
+                GameApp.uiManager.showToast("Received 500 coins")
                 GameApp.dataManager.addCoin(500)
                 self.updateCoinShow()
             }, function (_info) { //not fully watched
                 self.onceClick = true
-                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not fully watched!")
+                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video was not watched completely")
             })
         } else {
             self.onceClick = true
-            GameApp.uiManager.showToast("Not on real device, obtained 500 coins")
+            GameApp.uiManager.showToast("Test environment detected, 500 coins granted")
             GameApp.dataManager.addCoin(500)
             self.updateCoinShow()
         }
@@ -230,10 +230,10 @@ cc.Class({
     shareBtnClick() {
         GameApp.audioManager.playEffect('click')
         Utils.shareFromHomePage(() => {
-            GameApp.uiManager.showToast("Thanks for your support, gift of 50 coins")
+            GameApp.uiManager.showToast("Thanks for your support. 50 coins granted")
             GameApp.dataManager.addCoin(50)
         }, () => {
-            GameApp.uiManager.showToast("Share failed!")
+            GameApp.uiManager.showToast("Share failed")
         })
     },
     moreGameBtnClick() {

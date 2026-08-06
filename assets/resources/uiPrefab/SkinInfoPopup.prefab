@@ -910,8 +910,8 @@
       }
     ],
     "_useOriginalSize": true,
-    "_string": "Schoolgirl",
-    "_N$string": "Schoolgirl",
+    "_string": "Student",
+    "_N$string": "Student",
     "_fontSize": 20,
     "_lineHeight": 22,
     "_enableWrapText": true,
@@ -1583,8 +1583,8 @@
       }
     ],
     "_useOriginalSize": false,
-    "_string": "Get via Video",
-    "_N$string": "Get via Video",
+    "_string": "Watch Video",
+    "_N$string": "Watch Video",
     "_fontSize": 22,
     "_lineHeight": 30,
     "_enableWrapText": true,

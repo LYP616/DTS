@@ -1,4 +1,4 @@
-/**Screen recording state */
+﻿/**Screen recording state */
 window.RecordState = cc.Enum({
     READY: 0,
     RECORD: 1,

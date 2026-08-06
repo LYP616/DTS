@@ -1,4 +1,4 @@
-const PREFAB_PATH = require('PrefabPath');
+﻿const PREFAB_PATH = require('PrefabPath');
 const JSON_PATH = require('JsonPath');
 window.conMag = window.conMag || require("ConfigManager");
 
@@ -38,15 +38,11 @@ cc.Class({
         cc.game.addPersistRootNode(this.node);
 
         cc.director.getCollisionManager().enabled = true;
-        cc.director.getCollisionManager().enabledDrawBoundingBox = true;
-        cc.director.getCollisionManager().enabledDebugDraw = true;
+        cc.director.getCollisionManager().enabledDrawBoundingBox = false;
+        cc.director.getCollisionManager().enabledDebugDraw = false;
         var manager = cc.director.getPhysicsManager();
         manager.enabled = true;
-        manager.debugDrawFlags = cc.PhysicsManager.DrawBits.e_aabbBit |
-            cc.PhysicsManager.DrawBits.e_pairBit |
-            cc.PhysicsManager.DrawBits.e_centerOfMassBit |
-            cc.PhysicsManager.DrawBits.e_jointBit |
-            cc.PhysicsManager.DrawBits.e_shapeBit;
+        manager.debugDrawFlags = 0;
         let frameSize = cc.view.getFrameSize();
         var canvas = cc.game.canvas;
         canvas.width = frameSize.width * window.devicePixelRatio;
@@ -83,6 +79,11 @@ cc.Class({
             if (userData == null || userData == undefined || userData == '') {
             } else {
                 GameApp.dataManager.userData = JSON.parse(userData);
+                const oldNames = ["波罗吹雪", "Boluo Chuixue", "娉㈢綏鍚归洩"];
+                if (oldNames.indexOf(GameApp.dataManager.userData.playerName) !== -1) {
+                    GameApp.dataManager.userData.playerName = "Blizzard";
+                    cc.sys.localStorage.setItem("EatChicken_UserData", JSON.stringify(GameApp.dataManager.userData));
+                }
                 //console.log(GameApp.dataManager.userData);
             }
             this.showUI("LoginUI")
