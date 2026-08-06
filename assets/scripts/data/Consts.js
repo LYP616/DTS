@@ -1,0 +1,147 @@
+
+window.WS_SERVERS = {
+    TEST: "ws://192.168.25.242:19999/server", // lf
+    INSPECT: "",
+    RELEASE: "",
+};
+
+const servers = {
+    TEST: 'TEST',
+    INSPECT: 'INSPECT',
+    RELEASE: 'RELEASE',
+};
+
+window.SERVER = servers.TEST;
+window.VERSION = '1.0.0';
+window.NameColor = [
+    "#0cf60b",
+    "#09b2eb",
+    "#fc01fc",
+    "#fb7f03",
+    "#ec0807",
+    "#faf80d"
+];
+
+window.Tags = {
+    collider: 0,
+    player: 1,
+    item: 2,
+    bullet: 3,
+    empty: 4,
+    box: 5,
+    boom: 6,
+    enemy: 10,
+    //enemies below
+
+};
+//0 = weapon, 1 = item
+window.ItemType = {
+    weapon: 0,
+    item: 1,
+};
+window.EquipType = {
+    damage: 0,
+    def: 1,
+    speed: 2,
+    crit: 3
+};
+//Example: ItemAttr[a][b].c //a = equipment type, b = equipment level, c = equipment attribute
+window.ItemAttr = [
+    [
+        {
+            attr: 0.1,
+            des: "Damage +10%"
+        },
+        {
+            attr: 0.2,
+            des: "Damage +20%"
+        },
+        {
+            attr: 0.3,
+            des: "Damage +30%"
+        }
+    ],
+    [
+        {
+            attr: 0.1,
+            des: "Damage Reduction +10%"
+        },
+        {
+            attr: 0.2,
+            des: "Damage Reduction +20%"
+        },
+        {
+            attr: 0.3,
+            des: "Damage Reduction +30%"
+        }
+    ],
+    [
+        {
+            attr: 0.1,
+            des: "Move Speed +10%"
+        },
+        {
+            attr: 0.2,
+            des: "Move Speed +20%"
+        },
+        {
+            attr: 0.3,
+            des: "Move Speed +30%"
+        }
+    ],
+    [
+        {
+            attr: 1,
+            des: "Critical +10%"
+        },
+        {
+            attr: 2,
+            des: "Critical +20%"
+        },
+        {
+            attr: 3,
+            des: "Critical +30%"
+        }
+    ]
+];
+window.TaskState = {
+    Unfinish: 0,
+    Canget: 1,
+    Got: 2
+}
+// Client-defined protocol
+window.EventNames = {
+    EVENT_UPDATE_SHOP_CHOOSED_SHOW: 'EVENT_UPDATE_SHOP_CHOOSED_SHOW',
+    EVENT_UPDATE_COIN_SHOW: 'EVENT_UPDATE_COIN_SHOW',
+    EVENT_UPDATE_AMO_SHOW: 'EVENT_UPDATE_AMO_SHOW',
+    EVENT_PLAYER_SHOOT: 'EVENT_PLAYER_SHOOT',
+    EVENT_PLAYER_RELOAD: 'EVENT_PLAYER_RELOAD',
+    EVENT_UPDATE_TOPBAR_SHOW: 'EVENT_UPDATE_TOPBAR_SHOW',
+    EVENT_SHOW_GUN_UI: 'EVENT_SHOW_GUN_UI',
+    EVENT_SHOW_ALLROLENUM_UI: 'EVENT_SHOW_ALLROLENUM_UI',
+    EVENT_SHOW_RELOAD_UI: 'EVENT_SHOW_RELOAD_UI',
+    EVENT_PICKUP_WEAPON: 'EVENT_PICKUP_WEAPON',
+    EVENT_AIM: 'EVENT_AIM',
+    EVENT_GAME_BEGIN: 'EVENT_GAME_BEGIN',
+    EVENT_UPDATE_MIPMAP_PLAYER: 'EVENT_UPDATE_MIPMAP_PLAYER',
+    EVENT_THEGAMESTART: 'EVENT_THEGAMESTART',
+    EVENT_UPDATE_RANK_SHOW: 'EVENT_UPDATE_RANK_SHOW',
+    EVENT_UPDATE_GAS_SHOW: 'EVENT_UPDATE_GAS_SHOW',
+    EVENT_FLASH: 'EVENT_FLASH',
+    EVENT_RESUME_HEALTH: 'EVENT_RESUME_HEALTH',
+    EVENT_DROP_BOX: 'EVENT_DROP_BOX',
+    EVENT_NOTYFY_BOX_DISMISS: 'EVENT_NOTYFY_BOX_DISMISS',
+    EVENT_NOTYFY_BOOM_DISMISS: 'EVENT_NOTYFY_BOOM_DISMISS',
+    EVENT_SHOW_BOXITEM: 'EVENT_SHOW_BOXITEM',
+    EVENT_UPDATE_STAR_SHOW: 'EVENT_UPDATE_STAR_SHOW',
+    EVENT_NOTIFY_ENEMY_MAPBOX: 'EVENT_NOTIFY_ENEMY_MAPBOX',
+    EVENT_SHOW_ACTIVITYBTN: 'EVENT_SHOW_ACTIVITYBTN'
+};
+
+
+
+
+
+
+
+
