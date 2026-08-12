@@ -26,14 +26,14 @@ let GameApp = cc.Class({
 
     Start() {
         // this.protocol.Initialize();
-        // cc.debug.setDisplayStats(false);   // Close the fps panel in the bottom-left corner when Creator debugging
-        // var manager = cc.director.getCollisionManager();  // Get collision detection class
-        // manager.enabled = true   //Enable collision detection
-        // manager.enabledDebugDraw = true //Show collision detection area
+        // cc.debug.setDisplayStats(false);   // 关闭Creator调试的时候左下角的fps面板
+        // var manager = cc.director.getCollisionManager();  // 获取碰撞检测类
+        // manager.enabled = true   //开启碰撞检测
+        // manager.enabledDebugDraw = true //显示碰撞检测区域
     },
 });
 if (!CC_EDITOR) {
-    console.log('Initializing GameApp');
+    console.log('初始化GameApp');
     window.GameApp = new GameApp();
     window.GameApp.Start();
 }

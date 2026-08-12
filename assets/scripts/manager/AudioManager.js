@@ -69,7 +69,7 @@ cc.Class({
         }
     },
 
-    playEffect(name, _volume, _loop) {//_loop=1 clears previous looping sound, _loop=2 loops this sound
+    playEffect(name, _volume, _loop) {//_loop=1为清除上次的循环音效,_loop=2为循环此次音效
         if (this._effectOn) {
             _loop == 1 && cc.audioEngine.stop(this._effectAudioID);
             cc.loader.loadRes('audio/effect/' + name, cc.AudioClip, (err, clip) => {

@@ -109,16 +109,16 @@ cc.Class({
     coinBtnClick() {
         GameApp.audioManager.playEffect('click')
         if (GameApp.dataManager.reduceCoin(this.skinData.needcoin)) {
-            GameApp.uiManager.showToast("Unlock successful")
+            GameApp.uiManager.showToast("解锁成功")
             GameApp.dataManager.unLockSkin(this.skinData.skinid)
             GameApp.eventManager.emit(EventNames.EVENT_UPDATE_SHOP_CHOOSED_SHOW, this)
         } else {
-            GameApp.uiManager.showToast("Insufficient coins!")
+            GameApp.uiManager.showToast("金币不足！")
         }
     },
     videoBtnClick() {
         if (window.wx) {
-            GameApp.uiManager.showToast("Not available yet!")
+            GameApp.uiManager.showToast("暂未开放！")
             return
         }
         if (!this.onceClick) return;
@@ -127,13 +127,13 @@ cc.Class({
         var self = this
 
         if (window.tt) {
-            Utils.addVideo("addVideo", function () { //watched completely
+            Utils.addVideo("addVideo", function () { //看完了
                 self.onceClick = true
                 GameApp.dataManager.addPlayedVideoNum()
                 GameApp.eventManager.emit(EventNames.EVENT_UPDATE_SHOP_CHOOSED_SHOW, self)
-            }, function (_info) { //not fully watched
+            }, function (_info) { //没看完
                 self.onceClick = true
-                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not fully watched!")
+                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("未看完视频！")
             })
         } else {
             self.onceClick = true
@@ -145,7 +145,7 @@ cc.Class({
     },
     pieceBtnClick() {
         GameApp.audioManager.playEffect('click')
-        GameApp.uiManager.showToast("Insufficient fragments, please obtain from " + "<color=#faf80d>Golden Chest</color>" + "!")
+        GameApp.uiManager.showToast("碎片不足,请从" + "<color=#faf80d>黄金宝箱</color>" + "获取！")
     },
 
     onCloseBtnClick() {

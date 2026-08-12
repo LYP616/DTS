@@ -8,42 +8,42 @@ cc.Class({
         moveDir: {
             default: cc.v2(0, 0),
             displayName: 'Move Dir',
-            tooltip: 'Movement direction',
+            tooltip: '移动方向',
         },
         _speedType: {
             default: SpeedType.STOP,
             displayName: 'Speed Type',
             type: SpeedType,
-            tooltip: 'Speed level'
+            tooltip: '速度级别'
         },
 
         // from self
         _moveSpeed: {
             default: 0,
             displayName: 'Move Speed',
-            tooltip: 'Movement speed'
+            tooltip: '移动速度'
         },
 
         stopSpeed: {
             default: 0,
             type: cc.Integer,
-            tooltip: 'Speed when stopped'
+            tooltip: '停止时速度'
         },
         normalSpeed: {
             default: 200,
             type: cc.Integer,
-            tooltip: 'Normal speed'
+            tooltip: '正常速度'
         },
         fastSpeed: {
             default: 200,
             type: cc.Integer,
-            tooltip: 'Maximum speed'
+            tooltip: '最快速度'
         },
 
         roleAnim: {
             default: null,
             type: sp.Skeleton,
-            tooltip: 'Character Spine animation component',
+            tooltip: '角色的Spine动画组件',
         },
         _gunDir: {
             default: cc.v2(1, 0),
@@ -51,12 +51,12 @@ cc.Class({
         gunAnim: {
             default: null,
             type: sp.Skeleton,
-            tooltip: 'Gun Spine animation component',
+            tooltip: '枪的Spine动画组件',
         },
         gunNode: {
             default: null,
             type: cc.Node,
-            tooltip: 'Gun node',
+            tooltip: '枪节点',
         },
         _haveGun: false,
         _mapNoGun: false,
@@ -92,8 +92,8 @@ cc.Class({
         _curDef: 0,
         _curRecovery: 0,
 
-        getItemAttrArr: [],//Damage, Defense, Move Speed, Crit
-        equipItemAttr: [],//(Attributes from equipment) Damage, Defense, Move Speed, Crit
+        getItemAttrArr: [],//伤害，防御，移速，暴击
+        equipItemAttr: [],//(装备带来的属性)伤害，防御，移速，暴击
 
 
         _shootFlag: false,
@@ -102,9 +102,9 @@ cc.Class({
         _reloadTimer: 0,
         lastHitBullet: null,
 
-        _desTime: 0,//Patrol direction change frequency
-        _desTime2: 0,// Direction change frequency for chasing or fleeing
-        _isAim: false,//Aiming state, in this state the gun cannot turn autonomously to avoid jitter
+        _desTime: 0,//巡逻的变向频率
+        _desTime2: 0,// 追踪或逃跑的变向频率
+        _isAim: false,//瞄准状态，此状态下枪不可自主转向，避免鬼畜
         _aimDir: null,
         _aimTimer: 0,
         _aimInterval: 0.1,
@@ -129,8 +129,8 @@ cc.Class({
         }, {
             rank: 0,
             item: null
-        }]//Damage, Defense, Move Speed, Crit
-        this.equipItemAttr = [0, 0, 0, 0]//(Attributes from equipment) Damage, Defense, Move Speed, Crit
+        }]//伤害，防御，移速，暴击
+        this.equipItemAttr = [0, 0, 0, 0]//(装备带来的属性)伤害，防御，移速，暴击
 
         GameApp.eventManager.on(EventNames.EVENT_THEGAMESTART, this.theGameStart.bind(this))
         GameApp.eventManager.on(EventNames.EVENT_NOTIFY_ENEMY_MAPBOX, this.notifyMapBox.bind(this))
@@ -196,7 +196,7 @@ cc.Class({
             _selectIndex = Tools.getRandomElement(arr)
         }
 
-        // console.log("Selected #" + _selectIndex)
+        // console.log("选择了" + _selectIndex)
         var _rank = this.getItemAttrArr[_selectIndex].rank + 1
         this.getItemAttrArr[_selectIndex] = {
             rank: _rank,
@@ -262,10 +262,10 @@ cc.Class({
             if (this._desTime2 < 0) {
                 this._desTime2 = 1
                 if (this._haveGun) {
-                    // console.log("Chasing")
+                    // console.log("追踪")
                     !this._isBlock && this.setDir(this._aimDir)
                 } else {
-                    // console.log("Fleeing")
+                    // console.log("逃跑")
                     !this._isBlock && this.setDir(this._aimDir.rotate(180))
                 }
             }
@@ -291,18 +291,18 @@ cc.Class({
         }
 
         if (this._desTime < 0) {
-            //1 1 Don't search  1 0 Search  0 1 Don't search  0 0 Don't search
+            //1 1 不找  1 0 找  0 1 不找  0 0 不找
             if (!this._isGas && !this._mapNoGun && !this._haveGun) {
                 this._desTime = 0.3
-                // console.log("Searching for gun")
+                // console.log("找枪")
                 !this._isBlock && this.searchGun()
             } else {
                 if (!this._isGas && GameApp.dataManager.globalData.isInGame && !this._mapNoBox && this._haveGun) {
                     this._desTime = 0.3
-                    // console.log("Searching for box")
+                    // console.log("找箱子")
                     this.searchBox()
                 } else {
-                    // console.log("Patrolling")
+                    // console.log("巡逻")
                     this._desTime = Tools.randomNum(1, 3)
                     var desDir = cc.v2(0, 1).rotate(cc.misc.radiansToDegrees(Tools.randomNum(0, 360)))
                     !this._isBlock && this.setDir(desDir)
@@ -662,10 +662,10 @@ cc.Class({
             _power -= _isDef
             var str = "<color=red>-" + _power + "</color>"
             if (_isCrit) {
-                str = "<color=red>Crit -" + _power + "</color>"
+                str = "<color=red>暴击-" + _power + "</color>"
             }
             if (_isDef) {
-                str += "<color=#0fffff>Damage Reduction " + _isDef + "</color>"
+                str += "<color=#0fffff>减伤" + _isDef + "</color>"
             }
             node.getComponent(cc.RichText).string = "<b>" + str + "</b>"
 
@@ -685,9 +685,9 @@ cc.Class({
             this._pbc.enabled = false
             this._isDie = true
             if (_belongIndex == -1) {
-                GameApp.uiManager.showToast(this.thisName + " Eliminated by poison")
+                GameApp.uiManager.showToast(this.thisName + " 被毒出局")
             } else if (_belongIndex == -2) {
-                GameApp.uiManager.showToast(this.thisName + " Eliminated by bombing")
+                GameApp.uiManager.showToast(this.thisName + " 被轰炸出局")
             } else {
                 var killNum = GameApp.dataManager.addKillNum(_belongIndex, _belongName)
                 if (_belongName == GameApp.dataManager.userData.playerName) {
@@ -698,11 +698,11 @@ cc.Class({
                     GameApp.audioManager.playEffect('kill' + soundIndex, 0.5)
                     GameApp.uiManager.showToast(_belongName, null, killNum)
                 } else {
-                    GameApp.uiManager.showToast(_belongName + " eliminated " + this.thisName)
+                    GameApp.uiManager.showToast(_belongName + " 击杀了 " + this.thisName)
                 }
-                //Quest related
+                //任务相关
                 if (_belongIndex == 1) {
-                    cc.log("Player killed someone")
+                    cc.log("玩家杀人了")
                     GameApp.dataManager.addActivityNum(1, 1)
                     if (_weaponid == 1102) {
                         GameApp.dataManager.addActivityNum(0, 1)

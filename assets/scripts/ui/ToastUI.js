@@ -4,7 +4,7 @@ cc.Class({
     properties: {
         labTxt: cc.RichText,
         _callback: null,
-        //Tip for consecutive kills
+        //连续击杀的tip
         playerName: cc.RichText,
         killNum: cc.Label,
         killTipNode: cc.Node
@@ -51,7 +51,7 @@ cc.Class({
         );
     },
 
-    //Disappear immediately
+    //立即消失
     disIme() {
         this.node.active = false;
         this.node.removeFromParent();

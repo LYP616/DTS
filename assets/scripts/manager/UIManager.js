@@ -54,12 +54,12 @@ cc.Class({
 
         this.setLoadingMaskVisible(false);
         this.loadingProgress.progress = 0;
-        //Start loading;
+        //开始加载;
         this.startLoading();
 
         // window.conMag.loadAllConfig(() => {
         //     let all = window.conMag.getAllConfig()
-        //     // console.log("This is the read data")
+        //     // console.log("这是读取的数据")
         //     // console.log(all["Config"])
         //     var skinJson = all["Skin"]
         //     console.log(skinJson.json['skins'])
@@ -68,7 +68,7 @@ cc.Class({
     },
 
     startLoading: function () {
-        console.log('Start loading');
+        console.log('开始加载');
         this.loadingProgress.node.active = true;
         this.loadAll(function (completedCount, totalCount) {
             let per = completedCount / totalCount;
@@ -78,7 +78,7 @@ cc.Class({
         }.bind(this), function () {
             this.loadingProgress.node.active = false;
             this.splashUI.active = false;
-            //Read user data;
+            //读取用户信息;
             let userData = cc.sys.localStorage.getItem("EatChicken_UserData");
             if (userData == null || userData == undefined || userData == '') {
             } else {
@@ -91,20 +91,20 @@ cc.Class({
 
     /**
      *
-     * @param cbProgress        Callback during loading
-     * @param cbComplete        Callback when loading is complete
+     * @param cbProgress        加载中的回调
+     * @param cbComplete        加载完成的回调
      */
     loadAll(cbProgress, cbComplete) {
         let paths = [];
         var ii = 0;
-        //Load prefab configuration path file;
+        //加载预制体配置路径文件;
         for (let name in PREFAB_PATH) {
             paths.push(PREFAB_PATH[name]);
             ii++
         }
         var prefabCount = ii;
         var jj = 0;
-        //Load JSON configuration file;
+        //加载JSON配置文件;
         for (let name2 in JSON_PATH) {
             paths.push(JSON_PATH[name2]);
             jj++
@@ -166,10 +166,10 @@ cc.Class({
     },
 
     showGame(name, cb) {
-        //Not loaded
+        //未加载
         if (this._curGameName == name) {
             console.log("---showGame.repeat----")
-            //Allow refreshing Game
+            //允许刷新Game
             // return;
         }
 
@@ -189,10 +189,10 @@ cc.Class({
 
     showUI(name, cb) {
         console.log('showUI');
-        //Not loaded
+        //未加载
         if (this._curName == name) {
             console.log("---showUI.repeat----")
-            //UI refresh not allowed
+            //不允许刷新UI
             return;
         }
 
@@ -202,11 +202,11 @@ cc.Class({
             }.bind(this));
             return;
         }
-        //Already loaded 
+        //已加载 
         // this.uiRoot.destroyAllChildren();
         // this.clearPopups()
         this.clearGames()
-        //Specially processed UI
+        //特殊处理的UI
         // for (let i = this.popupRoot.children.length - 1; i >= 0; i--) {
         //     if (this.popupRoot.children[i]._tag !== 10086) {
         //         this.popupRoot.children[i].destroy();
@@ -249,14 +249,14 @@ cc.Class({
 
     // showTop(cb) {
     //     var name = "TopUI"
-    //     //Not loaded
+    //     //未加载
     //     if (!this._Prefabs[name]) {
     //         this.load(name, function () {
     //             this.showTop(name, cb);
     //         }.bind(this));
     //         return;
     //     }
-    //     //Loaded
+    //     //已加载
     //     if (this.topRoot.childrenCount == 0) {
     //         let node = cc.instantiate(this._Prefabs[name]);
     //         this.topRoot.addChild(node);
@@ -277,10 +277,10 @@ cc.Class({
     showPopup(name, cb, clean = true) {
         if (this._curPopupName == name) {
             console.log("---showPopup.repeat----")
-            //Allow popup refresh
+            //允许刷新popup
             // return;
         }
-        //Not loaded
+        //未加载
         if (!this._Prefabs[name]) {
             this.load(name, function () {
                 this.showPopup(name, cb);
@@ -290,7 +290,7 @@ cc.Class({
         if (clean) {
             this.clearPopups()
         }
-        //Already loaded
+        //已加载
         let node = cc.instantiate(this._Prefabs[name]);
         // node.opacity = 0
         node.children[0].scaleX = 0
@@ -367,7 +367,7 @@ cc.Class({
         }
     },
 
-    //Exception
+    //例外
     update(dt) {
         GameApp.dataManager.globalData.onLineTime += dt;
         switch (GameApp.dataManager.globalData.recordState) {

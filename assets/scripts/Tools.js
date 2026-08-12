@@ -15,14 +15,14 @@ window.Tools = {
         node.getComponent(cc.Button).clickEvents.push(eventHandler);
     },
 
-    //Generate a random number from minNum to maxNum (inclusive)
+    //生成从minNum到maxNum的随机数(包含上限)
     randomNum: function (minNum, maxNum, _float) {
         if (_float) {
             return Math.random() * (maxNum - minNum + 1) + minNum
         }
         return Math.floor(Math.random() * (maxNum - minNum + 1) + minNum);
     },
-    //Get a random element from array arr (can repeat)
+    //从数组arr内获取随机1个元素(可重复)
     getRandomElement: function (arr) {
         let num = arr.length
         if (num > 0) {
@@ -33,7 +33,7 @@ window.Tools = {
         else
             return null
     },
-    //Get random amount of non-repeating elements from array arr (returns object with index array of all random elements)
+    //获取数组arr内随机amount个元素且不会重复(返回对象新增了所有随机元素的下标数组)
     getRandomAmountElementUnRepeat: function (arr, amount) {
         let arrLength = arr.length
         if (amount >= arrLength) {
@@ -48,7 +48,7 @@ window.Tools = {
         } else if (amount <= 0) {
             return null;
         } else {
-            //Specialized handling for this project here
+            //这里对于此项目做了特化处理
             var desArr = {
                 nodeArr: [],
                 indexArr: []
@@ -93,15 +93,15 @@ window.Tools = {
         for (var i = 0; i < length; i++) {
             if (_arr[i] == _obj) {
                 if (i == 0) {
-                    _arr.shift(); //Remove and return the first element of the array
+                    _arr.shift(); //删除并返回数组的第一个元素
                     return _arr;
                 }
                 else if (i == length - 1) {
-                    _arr.pop();  //Remove and return the last element of the array
+                    _arr.pop();  //删除并返回数组的最后一个元素
                     return _arr;
                 }
                 else {
-                    _arr.splice(i, 1); //Remove the element at index i
+                    _arr.splice(i, 1); //删除下标为i的元素
                     return _arr;
                 }
             }
@@ -109,12 +109,12 @@ window.Tools = {
     },
 
     /// <summary>
-    /// Within a circle with center point and radius, generate the center of a circle with radius radius_inner
+    /// 在圆心为point，半径为radius的圆内，产生一个半径为radius_inner的圆的圆心
     /// </summary>
-    /// <param name="point">Outer circle center</param>
-    /// <param name="radius_outer">Outer circle radius</param>
-    /// <param name="radius_inner">Inner circle radius</param>
-    /// <returns>Inner circle center</returns>
+    /// <param name="point">外圆圆心</param>
+    /// <param name="radius_outer">外圆半径</param>
+    /// <param name="radius_inner">内圆半径</param>
+    /// <returns>内圆圆心</returns>
     pointOfRandom(point, radius_outer, radius_inner) {
         var x = Tools.randomNum(Math.floor(point.x - (radius_outer - radius_inner)), Math.floor(point.x + (radius_outer - radius_inner)));
         var y = Tools.randomNum(Math.floor(point.y - (radius_outer - radius_inner)), Math.floor(point.y + (radius_outer - radius_inner)));
@@ -127,10 +127,10 @@ window.Tools = {
         var p = cc.v2(x, y);
         return p;
     },
-    /// <param name="x_off">X-direction offset from the outer circle center</param>
-    /// <param name="y_off">Y-direction offset from the outer circle center</param>
-    /// <param name="distance">Difference between outer and inner circle radii</param>
-    /// <returns>Determine if point is within range</returns>
+    /// <param name="x_off">与大圆圆心的x方向偏移量</param>
+    /// <param name="y_off">与大圆圆心的y方向偏移量</param>
+    /// <param name="distance">大圆与小圆半径的差</param>
+    /// <returns>判断点是否在范围内</returns>
     isInRegion(x_off, y_off, distance) {
         if (x_off * x_off + y_off * y_off <= distance * distance) {
             return true;
@@ -138,15 +138,15 @@ window.Tools = {
         return false;
     },
     /// <summary>
-    /// Determine if two circles overlap or are internally tangent
+    /// 判断两个圆是否重合，或者是相内切
     /// </summary>
-    /// <param name="p_outer">Outer circle center</param>
-    /// <param name="r_outer">Outer circle radius</param>
-    /// <param name="p_inner">Inner circle center</param>
-    /// <param name="r_inner">Inner circle radius</param>
-    /// <returns>Whether internally tangent</returns>
+    /// <param name="p_outer">外圆圆心</param>
+    /// <param name="r_outer">外圆半径</param>
+    /// <param name="p_inner">内圆圆心</param>
+    /// <param name="r_inner">内圆半径</param>
+    /// <returns>是否相内切</returns>
     isIntersect(p_outer, r_outer, p_inner, r_inner) {
-        //Judgment condition: distance between two centers + r_inner = r_outer
+        //判定条件：两圆心的距离 + r_inner = r_outer
         var distance = parseFloat(Math.sqrt((p_outer.x - p_inner.x) * (p_outer.x - p_inner.x) + (p_outer.y - p_inner.y) * (p_outer.y - p_inner.y)))
         if (distance + r_inner >= r_outer) {
             return true;
@@ -194,7 +194,7 @@ window.Tools = {
             target.children[i].runAction(cc.sequence(cc.delayTime(i * 0.2), cc.scaleTo(0.2, 1.3).easing(cc.easeBackOut()), cc.scaleTo(0.2, 1), cc.delayTime((nodeNum - 1 - i) * 0.2 + 1)).repeatForever())
         }
     },
-    // Local timestamp -> 2018/8/8
+    // 本地时间戳->2018/8/8
     toDateFormat: function () {
         let date = new Date();
         date = new Date(date.getTime());
@@ -204,7 +204,7 @@ window.Tools = {
             day: date.getDate()
         }
     },
-    // Seconds -> 08:08:08
+    // 秒->08:08:08
     toTimeString2: function (s) {
         if (s <= 0) {
             return "00:00:00";
@@ -241,7 +241,7 @@ window.Tools = {
     },
 
 
-    // Seconds -> 08:08:08
+    // 秒->08:08:08
     toTimeString: function (s) {
         if (s <= 0) {
             return "00:00";
@@ -285,7 +285,7 @@ window.Tools = {
         return isNegative ? "-" + this.calculation(num, rate, strName) : this.calculation(num, rate, strName);
     },
 
-    // Calculate number format
+    // calculation number
     calculation: function (num, rate, strName) {
         var n1 = Math.floor(num / rate);
         var n2 = Math.floor(num % rate / rate * 10);

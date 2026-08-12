@@ -464,8 +464,8 @@
       }
     ],
     "_useOriginalSize": true,
-    "_string": "Coins*500",
-    "_N$string": "Coins*500",
+    "_string": "金币*500",
+    "_N$string": "金币*500",
     "_fontSize": 32,
     "_lineHeight": 35,
     "_enableWrapText": true,
@@ -814,8 +814,8 @@
       }
     ],
     "_useOriginalSize": true,
-    "_string": "Experience skydiving twice as fast as others!",
-    "_N$string": "Experience skydiving twice as fast as others!",
+    "_string": "体验比别人快一倍的跳伞吧！",
+    "_N$string": "体验比别人快一倍的跳伞吧！",
     "_fontSize": 35,
     "_lineHeight": 40,
     "_enableWrapText": true,
@@ -940,8 +940,8 @@
       }
     ],
     "_useOriginalSize": true,
-    "_string": "Coins Gift Pack",
-    "_N$string": "Coins Gift Pack",
+    "_string": "金币大礼包",
+    "_N$string": "金币大礼包",
     "_fontSize": 40,
     "_lineHeight": 40,
     "_enableWrapText": true,
@@ -1143,8 +1143,8 @@
       }
     ],
     "_useOriginalSize": true,
-    "_string": "Confirm",
-    "_N$string": "Confirm",
+    "_string": "确定",
+    "_N$string": "确定",
     "_fontSize": 30,
     "_lineHeight": 30,
     "_enableWrapText": true,

@@ -34,7 +34,7 @@ cc.Class({
                 if (this._belongTagsArr.indexOf(Tags.player) != -1) {
                     GameApp.eventManager.emit(EventNames.EVENT_SHOW_BOXITEM)
                 } else {
-                    // console.log("Triggered")
+                    // console.log("触发了")
                     this.other && this.other.node.getComponent("Enemy").enemyEquipBoxItem()
                 }
             }
@@ -68,7 +68,7 @@ cc.Class({
                 if (this._belongTagsArr.indexOf(Tags.player) != -1) {
                     GameApp.eventManager.emit(EventNames.EVENT_SHOW_BOXITEM)
                 } else {
-                    // console.log("Triggered")
+                    // console.log("触发了")
                     other.node.getComponent("Enemy").enemyEquipBoxItem()
                 }
                 return

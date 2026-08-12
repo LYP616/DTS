@@ -6,7 +6,7 @@ cc.Class({
         joystick: {
             default: null,
             type: cc.Node,
-            tooltip: 'Joystick script'
+            tooltip: '摇杆的脚本'
         },
         btnArr: {
             default: [],
@@ -38,7 +38,7 @@ cc.Class({
         safeNode: cc.Node,
         gasNode: cc.Node,
         boomNode: cc.Node,
-        _gasState: 0,//0 = static circle, not displayed. 1 = draw circle, countdown. 2 = shrink circle, tip text.
+        _gasState: 0,//0是不动圈,不现时。1是画圈,倒计时。2是缩圈,提示字。
         _gasCountDownTimer: 40,
         _gasCountDownInterval: 20,
         safeCircle: 150,
@@ -113,7 +113,7 @@ cc.Class({
         GameApp.uiManager.showGame('GameMap', (node) => {
             node.getComponent("GameMap").init(_chooseType, _bili, _speedUpJump)
         })
-        GameApp.uiManager.showToast("Find a weapon as soon as possible after landing")
+        GameApp.uiManager.showToast("落地后请尽快寻找枪械")
 
     },
 
@@ -193,7 +193,7 @@ cc.Class({
     },
     gasCountDown(dt) {
         this._gasCountDownTimer -= dt
-        //0 = static circle, not displayed. 1 = draw circle, countdown. 2 = shrink circle, tip text.
+        //0是不动圈,不现时。1是画圈,倒计时。2是缩圈,提示字。
         switch (this._gasState) {
             case 0: this.quietGasState(); break;
             case 1: this.refreshCircleAndCD(dt); break;
@@ -206,7 +206,7 @@ cc.Class({
             this.gasNodeUI.children[0].active = true
             this.gasNodeUI.children[1].active = true
             this.gasNodeUI.children[2].active = false
-            this.gasNodeUI.children[3].getComponent(cc.RichText).string = "Poison Gas Countdown"
+            this.gasNodeUI.children[3].getComponent(cc.RichText).string = "毒气倒计时"
             this.gasNodeUI.active = true
             this.safeNode.children[0].active = true
             this.safeNode.children[0].width = this.safeNode.children[0].height = this.safeCircle + 5
@@ -228,13 +228,13 @@ cc.Class({
         }
     },
     refreshCircleAndCD(dt) {
-        this.gasNodeUI.children[0].getComponent(cc.RichText).string = Math.floor(this._gasCountDownTimer) + " sec"
+        this.gasNodeUI.children[0].getComponent(cc.RichText).string = Math.floor(this._gasCountDownTimer) + "秒"
         if (this._gasCountDownTimer < 0) {
 
             this.gasNodeUI.children[0].active = false
             this.gasNodeUI.children[1].active = false
             this.gasNodeUI.children[2].active = true
-            this.gasNodeUI.children[3].getComponent(cc.RichText).string = "<color=#0fffff>Poison gas is spreading</color>"
+            this.gasNodeUI.children[3].getComponent(cc.RichText).string = "<color=#0fffff>毒气正在扩散</color>"
             GameApp.audioManager.playEffect('noticeGasDiffusion')
             this.gasNodeUI.children[2].runAction(cc.sequence(cc.fadeOut(0.3), cc.fadeIn(0.5)).repeatForever())
             this._gasState = 2
@@ -265,7 +265,7 @@ cc.Class({
         if (!Tools.isIntersect(this.gasNode.position, this.gasNode.width / 2, this.safeNode.position, this.safeCircle / 2)) {
 
         } else {
-            if (Math.abs(this.gasNode.width - this.safeCircle) > 0.05)  //Outer and inner circle centers coincide, same radius
+            if (Math.abs(this.gasNode.width - this.safeCircle) > 0.05)  //外圈和内圈圆心重合,半径相同
             {
                 // k = y/x
                 // y = kx
@@ -275,9 +275,9 @@ cc.Class({
 
                 var x_off = dt * 10 * parseFloat(Math.sqrt(1 / (k * k + 1)))
 
-                // Use x coordinates of mPoint_outer and mPoint_inner to determine whether outer circle center should move by +x_off (x-axis offset) or -x_off
+                // 通过mPoint_outer和mPoint_inner的x坐标来判断此时外圆圆心要移动的是该 + x_off（x轴偏移量）还是 -x_off
                 this.gasNode.x += 1 * (this.gasNode.x < this.safeNode.x ? 1 : -1) * x_off;
-                // Knowing the changed x coordinate of the outer circle center, use the line equation to find the corresponding y coordinate
+                // 知道变化后的外圈圆心的x坐标，和直线方程来求对应的y坐标
                 this.gasNode.y = k * (this.gasNode.x - this.safeNode.x) + this.safeNode.y;
 
             }
@@ -340,24 +340,24 @@ cc.Class({
         randArr.forEach(element => {
             var _rank = GameApp.dataManager.globalData.getItemAttrArr[element].rank
             if (_rank == 3) {
-                // console.log("Element " + element + " closed")
+                // console.log(element + "号关闭了")
                 this.boxAttrNodeGroup[element].active = false
             } else {
                 var param = {
                     rank: _rank + 1,
                     item: ItemAttr[element][_rank],
                 }
-                this.boxAttrNodeGroup[element].children[0].getComponent(cc.Label).string = param.rank + " Lv"
+                this.boxAttrNodeGroup[element].children[0].getComponent(cc.Label).string = param.rank + "级"
                 this.boxAttrNodeGroup[element].children[1].getComponent(cc.Label).string = param.item.des
                 this.boxAttrNodeGroup[element].children[2].runAction(cc.rotateBy(0.2, 90).repeatForever())
                 this.boxAttrNodeGroup[element].active = true
-                // console.log("Element " + element + " opened")
+                // console.log(element + "号打开了")
             }
         });
     },
     boxItemUIBtnClick(eventTouch, customEventData) {
         var _selectIndex = parseInt(customEventData) - 1
-        // console.log("Selected equipment #" + _selectIndex)
+        // console.log("选择了" + _selectIndex + "号装备")
         GameApp.dataManager.equipBoxItem(_selectIndex)
         this.boxAttrNodeGroup.forEach(element => {
             element.active = false
@@ -370,7 +370,7 @@ cc.Class({
             if (arr[i] == null) {
                 this.equipAttrNodeGroup[i].active = false
             } else {
-                this.equipAttrNodeGroup[i].children[0].getComponent(cc.Label).string = arr[i].rank + " Lv"
+                this.equipAttrNodeGroup[i].children[0].getComponent(cc.Label).string = arr[i].rank + "级"
                 this.equipAttrNodeGroup[i].children[1].getComponent(cc.Label).string = arr[i].item.des
                 this.equipAttrNodeGroup[i].active = true
             }
@@ -417,7 +417,7 @@ cc.Class({
                 })
             }
         }
-        this.allRoleNumUI.string = theRank + " players alive"
+        this.allRoleNumUI.string = theRank + "人存活"
     },
     updateMipmapPlayer(event) {
         this.mipmapNode.children[2].setPosition(event)
@@ -450,7 +450,7 @@ cc.Class({
     },
     flashBtnClick() {
         if (this._flashInCD) {
-            GameApp.uiManager.showToast("Skill is on cooldown")
+            GameApp.uiManager.showToast("技能正在冷却中")
         } else {
             this.tipNode.active = false
             GameApp.eventManager.emit(EventNames.EVENT_FLASH)
@@ -463,7 +463,7 @@ cc.Class({
     healthBtnClick() {
         GameApp.audioManager.playEffect('click')
         if (this._healthInCD) {
-            GameApp.uiManager.showToast("Skill is on cooldown")
+            GameApp.uiManager.showToast("技能正在冷却中")
         } else {
             GameApp.eventManager.emit(EventNames.EVENT_RESUME_HEALTH)
             this.healthBtn.children[0].active = false
@@ -502,8 +502,8 @@ cc.Class({
                 GameApp.dataManager.changeRecordState(RecordState.RECORD)
                 self.updateRecordBtnShow()
             }); break;
-            //Reserve for bug scenarios
-            case RecordState.READY: console.log("Recording bug"); break;
+            //预备bug情况
+            case RecordState.READY: console.log("录屏bug了"); break;
         }
     }
     // update (dt) {},

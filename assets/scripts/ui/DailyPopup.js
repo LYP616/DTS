@@ -49,7 +49,7 @@ cc.Class({
 
     //     var self = this
     //     if (window.tt) {
-    //         Utils.addVideo("addVideo", function () { //Fully watched
+    //         Utils.addVideo("addVideo", function () { //看完了
     //             self.onceClick = true
     //             self.getBtn.interactable = false
     //             self.skipBtn.interactable = false
@@ -57,13 +57,13 @@ cc.Class({
     //             GameApp.dataManager.globalData.curDailyGot = true
     //             cc.sys.localStorage.setItem("EatChicken_dailyGotState", true);
     //             self.dailyGroup.children[self.dailyGotNum].children[2].runAction(cc.sequence(cc.scaleTo(0.5, 0.5).easing(cc.easeBackOut()), cc.callFunc(function () {
-    //                 var arr1 = [1, 2, 1, 2, 1, 2, 2] //Item table
-    //                 var arr2 = [1, 1, 2, 2, 3, 3, 4] //Quantity table
+    //                 var arr1 = [1, 2, 1, 2, 1, 2, 2] //物品表
+    //                 var arr2 = [1, 1, 2, 2, 3, 3, 4] //数量表
     //                 if (arr1[self.dailyGotNum] == 1) {
-    //                     GameApp.uiManager.showToast("Obtained <color=#0fffff>Stamina x" + arr2[self.dailyGotNum] * 2 + " </color>")
+    //                     GameApp.uiManager.showToast("获取 <color=#0fffff>体力x" + arr2[self.dailyGotNum] * 2 + " </color>")
     //                     GameApp.dataManager.addHealthNum(arr2[self.dailyGotNum] * 2)
     //                 } else if (arr1[self.dailyGotNum] == 2) {
-    //                     GameApp.uiManager.showToast("Obtained <color=#0fffff>Tip Card x" + arr2[self.dailyGotNum] * 2 + " </color>")
+    //                     GameApp.uiManager.showToast("获取 <color=#0fffff>提示卡x" + arr2[self.dailyGotNum] * 2 + " </color>")
     //                     GameApp.dataManager.addTipNum(arr2[self.dailyGotNum] * 2)
     //                 }
     //                 self.dailyGotNum++
@@ -74,9 +74,9 @@ cc.Class({
 
     //             }.bind(self), self)))
 
-    //         }, function (_info) { //Not fully watched 
-    //             self.onceClick = true 
-    //             _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not fully watched") 
+    //         }, function (_info) { //没看完
+    //             self.onceClick = true
+    //             _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("未看完视频")
     //         })
     //     } else {
     //         self.onceClick = true
@@ -86,13 +86,13 @@ cc.Class({
     //         GameApp.dataManager.globalData.curDailyGot = true
     //         cc.sys.localStorage.setItem("EatChicken_dailyGotState", true);
     //         this.dailyGroup.children[this.dailyGotNum].children[2].runAction(cc.sequence(cc.scaleTo(0.5, 0.5).easing(cc.easeBackOut()), cc.callFunc(function () {
-    //             var arr1 = [1, 2, 1, 2, 1, 2, 2] //Item table
-    //             var arr2 = [1, 1, 2, 2, 3, 3, 4] //Quantity table
+    //             var arr1 = [1, 2, 1, 2, 1, 2, 2] //物品表
+    //             var arr2 = [1, 1, 2, 2, 3, 3, 4] //数量表
     //             if (arr1[this.dailyGotNum] == 1) {
-    //                 GameApp.uiManager.showToast("Obtained <color=#0fffff>Stamina x" + arr2[this.dailyGotNum] * 2 + " </color>")
+    //                 GameApp.uiManager.showToast("获取 <color=#0fffff>体力x" + arr2[this.dailyGotNum] * 2 + " </color>")
     //                 GameApp.dataManager.addHealthNum(arr2[this.dailyGotNum] * 2)
     //             } else if (arr1[this.dailyGotNum] == 2) {
-    //                 GameApp.uiManager.showToast("Obtained <color=#0fffff>Tip Card x" + arr2[this.dailyGotNum] * 2 + " </color>")
+    //                 GameApp.uiManager.showToast("获取 <color=#0fffff>提示卡x" + arr2[this.dailyGotNum] * 2 + " </color>")
     //                 GameApp.dataManager.addTipNum(arr2[this.dailyGotNum] * 2)
     //             }
 
@@ -117,13 +117,13 @@ cc.Class({
         GameApp.dataManager.globalData.curDailyGot = true
         cc.sys.localStorage.setItem("EatChicken_dailyGotState", true);
         this.dailyGroup.children[this.dailyGotNum].children[1].runAction(cc.sequence(cc.scaleTo(0.5, 1).easing(cc.easeBackOut()), cc.callFunc(function () {
-            var arr1 = [1, 2, 1, 2, 1, 2, 1] //Item table
-            var arr2 = [50, 5, 50, 5, 100, 5, 500] //Quantity table
+            var arr1 = [1, 2, 1, 2, 1, 2, 1] //物品表
+            var arr2 = [50, 5, 50, 5, 100, 5, 500] //数量表
             if (arr1[this.dailyGotNum] == 1) {
-                GameApp.uiManager.showToast("Obtained Coins x" + arr2[this.dailyGotNum])
+                GameApp.uiManager.showToast("获得金币*" + arr2[this.dailyGotNum])
                 GameApp.dataManager.addCoin(arr2[this.dailyGotNum])
             } else if (arr1[this.dailyGotNum] == 2) {
-                GameApp.uiManager.showToast("Obtained <color=#faf80d>" + GameApp.dataManager.getSkinDataById(27).name + "</color> Fragment x" + arr2[this.dailyGotNum]);
+                GameApp.uiManager.showToast("获得<color=#faf80d>" + GameApp.dataManager.getSkinDataById(27).name + "</color> 碎片*" + arr2[this.dailyGotNum]);
                 GameApp.dataManager.addPieceNum(27, arr2[this.dailyGotNum])
             }
 

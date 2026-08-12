@@ -1,4 +1,4 @@
-/**Screen recording state */
+/**录屏状态 */
 window.RecordState = cc.Enum({
     READY: 0,
     RECORD: 1,
@@ -17,9 +17,9 @@ cc.Class({
     ctor() {
         this.userData = {
             isFirstPlay: true,
-            playerName: "Blizzard",
+            playerName: "菠萝吹雪",
             coinNum: 0,
-            choosedSkinId: 1, //21~30 are standalone spine files
+            choosedSkinId: 1, //21~30是独立的spine文件
             unLockedSkinIdArr: [1],
 
             playedVideoNum: 0,
@@ -34,7 +34,7 @@ cc.Class({
             box1RewardCoinNum: [50, 150],
             box2RewardCoinNum: [250, 500],
 
-            //Character base attributes below
+            //下面是人物基础属性
             baseHp: 100,
             baseDamage: 1,
             baseCrit: 0,
@@ -43,7 +43,7 @@ cc.Class({
             baseDef: 0,
             baseRecovery: 1,
 
-            //Battle stats below
+            //下面是战绩统计
             alDieNum: 0,
             allKillNum: 0,
             allPlayNum: 0,
@@ -76,7 +76,7 @@ cc.Class({
             allRoleArr: [],
             allGunArr: [],
             allBoxArr: [],
-            isInGame: false,//used to distinguish prep scene and game scene; prep scene doesn't deal damage or show some UI
+            isInGame: false,//用于区分准备场景和游戏场景，准备场景是不会造成伤害的，也不显示一些UI
             inGameKillNum: [],
             gasConfig: null,
             getItemAttrArr: [{
@@ -91,63 +91,63 @@ cc.Class({
             }, {
                 rank: 0,
                 item: null
-            }],//Damage, Defense, Move Speed, Critical
-            equipItemAttr: [0, 0, 0, 0],//(attributes from equipment) Damage, Defense, Move Speed, Critical
+            }],//伤害，防御，移速，暴击
+            equipItemAttr: [0, 0, 0, 0],//(装备带来的属性)伤害，防御，移速，暴击
 
             lifeTime: 0,
 
 
-            //Online-related
-            onLineTime: 0,//cumulative online time
-            onLineGifts: [2, 2, 2],//0 incomplete, 1 claimable, 2 claimed
-            onLineGiftCurNum: 0,//current batch max coins and required online time (+5)
+            //在线相关
+            onLineTime: 0,//累计在线时长
+            onLineGifts: [2, 2, 2],//0未完成，1可领取，2已领取
+            onLineGiftCurNum: 0,//当前一批任务最大金币数和所需在线时长(+5)
 
-            //Activity-related
-            activeValue: 0,//activity value
-            activityGifts: [2, 2, 2],//0 incomplete, 1 claimable, 2 claimed
-            activityNum: [0, 0, 0],//current completion count of 3 tasks
+            //活跃相关
+            activeValue: 0,//活跃值
+            activityGifts: [2, 2, 2],//0未完成，1可领取，2已领取
+            activityNum: [0, 0, 0],//当前三个任务完成数量
             activityCurNum: [0, 0, 0],
             activityCurCoin: [0, 0, 0],
 
-            progressGifts: [0, 0, 0, 0],//0 not achieved, 1 claimable, 2 claimed
+            progressGifts: [0, 0, 0, 0],//0是未达成，1是可领取，2是已领取
 
-            activityAddNum: [1, 3, 1],//per-phase task increment
-            activityAddCoin: [50, 100, 100],//per-phase coin increment
+            activityAddNum: [1, 3, 1],//每阶段任务增量
+            activityAddCoin: [50, 100, 100],//每阶段金币增量
             //////
             playerNameArr: [
-                "Sui Hanlei",
-                "Ju Xiazhi",
-                "Ren Zixue",
-                "Hua Qinghan",
-                "She Lancai",
-                "Yi Xuelan",
-                "Si Lijing",
-                "Sheng Caishan",
-                "Yu Chengji",
-                "Rainstorm",
-                "Dang Yansi",
-                "Chai Junlang",
-                "Qian Chunfang",
-                "Zhong Yiqiao",
-                "Yue Shimin",
-                "Qi Tong",
-                "Jian Kunrui",
-                "Bei Shaojun",
-                "Hun Xiuying",
-                "Niu Junwu",
-                "Ji Yongkang",
-                "Hu Yinwen",
-                "Su Qiaochun",
-                "Hai Herui",
-                "Peng Zeng",
-                "Ha Die",
-                "Hong Ruiwen",
-                "Li Tairan"],
+                "隋晗蕾",
+                "驹夏之",
+                "壬紫雪",
+                "华清涵",
+                "厍岚彩",
+                "依雪兰",
+                "俟骊婧",
+                "声采珊",
+                "愈成济",
+                "暴雨",
+                "党雁丝",
+                "柴俊郎",
+                "潜春芳",
+                "衷亦巧",
+                "越世敏",
+                "祈桐",
+                "菅昆锐",
+                "卑绍钧",
+                "浑秀英",
+                "牛俊悟",
+                "汲永康",
+                "虎胤文",
+                "宿巧春",
+                "海合瑞",
+                "朋曾",
+                "哈蝶",
+                "宏睿文",
+                "黎泰然"],
             recordPath: null,
             recordTimer: 0,
             recordState: RecordState.READY,
         }
-        //Skins
+        //皮肤
         this.jsonData = {
             SkinsData: [],
             WeaponData: [],
@@ -156,7 +156,7 @@ cc.Class({
     },
     initSomeAttr() {
         cc.game.on(cc.game.EVENT_HIDE, () => {
-            console.log("Saved data before entering background");
+            console.log("进入后台前存储了数据");
             cc.sys.localStorage.setItem("EatChicken_onLineTime", parseInt(this.globalData.onLineTime));
         });
 
@@ -268,7 +268,7 @@ cc.Class({
         }, {
             rank: 0,
             item: null
-        }]//Damage, Defense, Move Speed, Critical
+        }]//伤害，防御，移速，暴击
         this.globalData.equipItemAttr = [0, 0, 0, 0]
         this.globalData.maxHp = this.globalData.curHp = this.userData.baseHp
         this.globalData.curDamage = this.userData.baseDamage
@@ -473,7 +473,7 @@ cc.Class({
         }
         cc.sys.localStorage.setItem("EatChicken_activeValue", this.globalData.activeValue)
     },
-    addActivityNum(_index, _num) { //Update corresponding task completion count
+    addActivityNum(_index, _num) { //更新对应任务完成数量
         this.globalData.activityNum[_index] += _num
         cc.sys.localStorage.setItem("EatChicken_activityNum", JSON.stringify(this.globalData.activityNum))
     },
@@ -484,7 +484,7 @@ cc.Class({
     save() {
         cc.sys.localStorage.setItem("EatChicken_UserData", JSON.stringify(this.userData))
     },
-    //////////////////////////////////////////////////////////Common below
+    //////////////////////////////////////////////////////////下卖弄是通用的
     changeRecordState(state) {
         this.globalData.recordState = state
     },

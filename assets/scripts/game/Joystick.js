@@ -7,44 +7,44 @@ cc.Class({
     dot: {
       default: null,
       type: cc.Node,
-      displayName: 'Stick',
-      tooltip: 'Joystick Control Point',
+      displayName: '杆子',
+      tooltip: '摇杆操纵点',
     },
     ring: {
       default: null,
       type: cc.Node,
-      displayName: 'Bottom Ring',
-      tooltip: 'Joystick Background Node',
+      displayName: '底部圈子',
+      tooltip: '摇杆背景节点',
     },
 
     player: {
       default: null,
       type: cc.Node,
-      displayName: 'Controlled Character',
-      tooltip: 'Controlled Character',
+      displayName: '操控角色',
+      tooltip: '操控角色',
     },
 
     joystickType: {
       default: JoystickCommon.JoystickType.FIXED,
       type: JoystickCommon.JoystickType,
-      displayName: 'Touch Type',
-      tooltip: 'Fixed or changes with touch position',
+      displayName: '触摸类型',
+      tooltip: '定死的还是随触摸位置变化的',
     },
     directionType: {
       default: JoystickCommon.DirectionType.ALL,
       type: JoystickCommon.DirectionType,
-      displayName: 'Direction Limit',
-      tooltip: 'Four-direction, eight-direction, or omnidirectional',
+      displayName: '方向限制',
+      tooltip: '四向，八向，万向',
     },
     _stickPos: {
       default: null,
       type: cc.Node,
-      tooltip: 'Joystick position',
+      tooltip: '摇杆所在位置',
     },
     _touchLocation: {
       default: null,
       type: cc.Node,
-      tooltip: 'Touch location',
+      tooltip: '触摸位置',
     },
   },
 
@@ -75,22 +75,22 @@ cc.Class({
     if (this.joystickType === JoystickCommon.JoystickType.FIXED) {
       this._stickPos = this.ring.getPosition();
 
-      // Distance between touch point and circle center
+      // 触摸点与圆圈中心的距离
       const distance = touchPos.sub(this.ring.getPosition()).mag();
 
-      // Finger touches within the circle, stick follows touch point
+      // 手指在圆圈内触摸,控杆跟随触摸点
       if (this._radius > distance) {
         this.dot.setPosition(touchPos);
       }
 
     } else if (this.joystickType === JoystickCommon.JoystickType.FOLLOW) {
 
-      // Record joystick position for touch move
+      // 记录摇杆位置，给 touch move 使用
       this._stickPos = touchPos;
       this.node.opacity = 255;
       this._touchLocation = event.getLocation();
 
-      // Change joystick position
+      // 更改摇杆的位置
       this.ring.setPosition(touchPos);
       this.dot.setPosition(touchPos);
     }
@@ -98,28 +98,28 @@ cc.Class({
 
   _touchMoveEvent(event) {
     if (this.joystickType === JoystickCommon.JoystickType.FOLLOW) {
-      // If touch start position is the same as touch move position, disable movement
+      // 如果 touch start 位置和 touch move 相同，禁止移动
       if (this._touchLocation === event.getLocation()) {
         return false;
       }
     }
 
-    // Get touch coordinates with the circle as anchor
+    // 以圆圈为锚点获取触摸坐标
     const touchPos = this.ring.convertToNodeSpaceAR(event.getLocation());
     const distance = touchPos.mag();
 
-    // Since the joystick's position uses the parent node as anchor, positioning needs to add the touch start position
+    // 由于摇杆的 postion 是以父节点为锚点，所以定位要加上 touch start 时的位置
     const posX = this._stickPos.x + touchPos.x;
     const posY = this._stickPos.y + touchPos.y;
 
-    // Normalize
+    // 归一化
     const p = cc.v2(posX, posY).sub(this.ring.getPosition()).normalize();
 
     if (this._radius > distance) {
       this.dot.setPosition(cc.v2(posX, posY));
       // this.player.setSpeedType(JoystickCommon.SpeedType.NORMAL)
     } else {
-      // The stick always stays within the circle and updates the angle following the touch within the circle
+      // 控杆永远保持在圈内，并在圈内跟随触摸更新角度
       const x = this._stickPos.x + p.x * this._radius;
       const y = this._stickPos.y + p.y * this._radius;
       this.dot.setPosition(cc.v2(x, y));

@@ -5,7 +5,7 @@ cc.Class({
     properties: {
         planeNode: cc.Node,
         mapNode: cc.Node,
-        _chooseType: 0, //0 = left diagonal, 1 = right diagonal
+        _chooseType: 0, //0是左对角,1是右对角
         _speedUp: false,
     },
 

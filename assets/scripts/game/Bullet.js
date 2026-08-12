@@ -3,8 +3,8 @@ cc.Class({
     extends: cc.Component,
 
     properties: {
-        _belongTag: -1,//Identify which character fired the bullet
-        _belongName: "",//Name of the character who fired the bullet, used to display kill information
+        _belongTag: -1,//区分子弹是哪个角色打出来的
+        _belongName: "",//射出子弹角色名，用于展示击杀信息
         gunData: {
             default: {}
         },
@@ -85,7 +85,7 @@ cc.Class({
     onBeginContact(contact, self, other) {
         if (other.tag == this._belongTag) return
         if (other.tag == Tags.collider || other.tag == Tags.player || other.tag >= Tags.enemy) {
-            // console.log("Bullet hit an entity")
+            // console.log("子弹撞到了实体")
             if (this.gunData.weaponid == 1005 || this.gunData.weaponid === 1105) {
                 this._pbc.size = new cc.size(120, 120)
                 this._pbc.apply()

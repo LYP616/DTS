@@ -9,7 +9,7 @@ var ConfigManager = {
         var path = paths[_name];
         cc.loader.loadRes(path, function (err, res) {
             if (err) {
-                console.log("Loading error occurred")
+                console.log("加载出错了")
                 console.error(err.message || err);
                 return;
             }

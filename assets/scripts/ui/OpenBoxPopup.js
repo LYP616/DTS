@@ -5,7 +5,7 @@ cc.Class({
 
     properties: {
         boxAnim: sp.Skeleton,
-        delayShowPanel: cc.Node, //children 0 = image, 1 = text
+        delayShowPanel: cc.Node, //children 0是图，1是字
         _itemType: 1,
         _itemNum: 0,
         _pieceIndex: 0,
@@ -48,7 +48,7 @@ cc.Class({
     },
     sureBtnClick() {
         if (window.wx) {
-            GameApp.uiManager.showToast("Not available yet!")
+            GameApp.uiManager.showToast("暂未开放！")
             return
         }
         if (!this.onceClick) return;
@@ -56,24 +56,24 @@ cc.Class({
         GameApp.audioManager.playEffect('click')
         var self = this
         if (window.tt) {
-            Utils.addVideo("addVideo", function () { //Finished watching
+            Utils.addVideo("addVideo", function () { //看完了
                 self.onceClick = true
                 GameApp.dataManager.addPlayedVideoNum()
                 switch (self._itemType) {
-                    case 1: GameApp.dataManager.addCoin(self._itemNum); GameApp.uiManager.showToast("Obtained Coins x" + self._itemNum * 2); break;
-                    case 2: GameApp.dataManager.addPieceNum(self._pieceIndex, self._itemNum); GameApp.uiManager.showToast("Obtained <color=#faf80d>" + GameApp.dataManager.getSkinDataById(self._pieceIndex).name + "</color> Fragment x" + self._itemNum * 2); break;
+                    case 1: GameApp.dataManager.addCoin(self._itemNum); GameApp.uiManager.showToast("获得金币*" + self._itemNum * 2); break;
+                    case 2: GameApp.dataManager.addPieceNum(self._pieceIndex, self._itemNum); GameApp.uiManager.showToast("获得<color=#faf80d>" + GameApp.dataManager.getSkinDataById(self._pieceIndex).name + "</color> 碎片*" + self._itemNum * 2); break;
                 }
                 GameApp.uiManager.closePopup("OpenBoxPopup")
-            }, function (_info) { //Not finished watching
+            }, function (_info) { //没看完
                 self.onceClick = true
-                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not fully watched!")
+                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("未看完视频！")
             })
         } else {
             self.onceClick = true
             GameApp.dataManager.addPlayedVideoNum()
             switch (self._itemType) {
-                case 1: GameApp.dataManager.addCoin(self._itemNum); GameApp.uiManager.showToast("Obtained Coins x" + self._itemNum * 2); break;
-                case 2: GameApp.dataManager.addPieceNum(self._pieceIndex, self._itemNum); GameApp.uiManager.showToast("Obtained <color=#faf80d>" + GameApp.dataManager.getSkinDataById(self._pieceIndex).name + "</color> Fragment x" + self._itemNum * 2); break;
+                case 1: GameApp.dataManager.addCoin(self._itemNum); GameApp.uiManager.showToast("获得金币*" + self._itemNum * 2); break;
+                case 2: GameApp.dataManager.addPieceNum(self._pieceIndex, self._itemNum); GameApp.uiManager.showToast("获得<color=#faf80d>" + GameApp.dataManager.getSkinDataById(self._pieceIndex).name + "</color> 碎片*" + self._itemNum * 2); break;
             }
             GameApp.uiManager.closePopup("OpenBoxPopup")
         }
@@ -82,17 +82,17 @@ cc.Class({
         GameApp.audioManager.playEffect('click')
         var self = this
         switch (self._itemType) {
-            case 1: GameApp.uiManager.showToast("Obtained Coins x" + self._itemNum); break;
-            case 2: GameApp.uiManager.showToast("Obtained <color=#faf80d>" + GameApp.dataManager.getSkinDataById(self._pieceIndex).name + "</color> Fragment x" + self._itemNum); break;
+            case 1: GameApp.uiManager.showToast("获得金币*" + self._itemNum); break;
+            case 2: GameApp.uiManager.showToast("获得<color=#faf80d>" + GameApp.dataManager.getSkinDataById(self._pieceIndex).name + "</color> 碎片*" + self._itemNum); break;
         }
         GameApp.uiManager.closePopup("OpenBoxPopup")
     },
     addCoin(_num) {
-        this.delayShowPanel.children[1].getComponent(cc.RichText).string = "Coins x" + _num
+        this.delayShowPanel.children[1].getComponent(cc.RichText).string = "金币*" + _num
     },
     addPiece(_num, _pieceIndex) {
         this.setpieceIcon(_pieceIndex);
-        this.delayShowPanel.children[1].getComponent(cc.RichText).string = "<color=#faf80d>" + GameApp.dataManager.getSkinDataById(_pieceIndex).name + "</color> Fragment x" + _num
+        this.delayShowPanel.children[1].getComponent(cc.RichText).string = "<color=#faf80d>" + GameApp.dataManager.getSkinDataById(_pieceIndex).name + "</color> 碎片*" + _num
     },
     setpieceIcon(id) {
         var self = this

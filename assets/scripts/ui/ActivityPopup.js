@@ -66,7 +66,7 @@ cc.Class({
     },
     updateOnLineTaskShow() {
         for (var i in this.page1.children) {
-            this.page1.children[i].children[0].children[0].getComponent(cc.Label).string = "Total game online " + this.onLineTaskNum[i] + " min"
+            this.page1.children[i].children[0].children[0].getComponent(cc.Label).string = "累计游戏在线" + this.onLineTaskNum[i] + "分钟"
             this.page1.children[i].children[0].children[1].children[0].getComponent(cc.Label).string = this.onLineTaskNum[i]
         }
         this.updateOnlineTaskBtnShow()
@@ -116,9 +116,9 @@ cc.Class({
         this.updateActivityTaskShow()
     },
     updateActivityTaskShow() {
-        var arr1 = ["Total pistol kills " + this.activityTaskNum[0] + " players",
-        "Total kills " + this.activityTaskNum[1] + " players",
-        "Total wins " + this.activityTaskNum[2] + " matches"]
+        var arr1 = ["累计使用手枪击杀" + this.activityTaskNum[0] + "人",
+        "累计击杀" + this.activityTaskNum[1] + "人",
+        "累计吃鸡" + this.activityTaskNum[2] + "局"]
         for (var i in this.activityTaskNum) {
             this.page2.children[i].children[0].children[0].getComponent(cc.Label).string = arr1[i]
             this.page2.children[i].children[0].children[1].children[0].getComponent(cc.Label).string = this.activityCoinNum[i]
@@ -170,7 +170,7 @@ cc.Class({
         if (GameApp.dataManager.getOnLineGiftsState(selectId - 1) == 1) {
             GameApp.dataManager.setOnLineGiftsState(selectId - 1, TaskState.Got)
             GameApp.dataManager.addCoin(this.onLineTaskNum[selectId - 1])
-            GameApp.uiManager.showToast("Obtained Coins x" + this.onLineTaskNum[selectId - 1])
+            GameApp.uiManager.showToast("获得金币*" + this.onLineTaskNum[selectId - 1])
             this.updateOnlineTaskBtnShow()
         }
     },
@@ -181,7 +181,7 @@ cc.Class({
             GameApp.dataManager.addCoin(this.activityCoinNum[selectId - 1])
             GameApp.dataManager.addActiveValue(20)
             this.updateProgressShow()
-            GameApp.uiManager.showToast("Obtained Coins x" + this.activityCoinNum[selectId - 1])
+            GameApp.uiManager.showToast("获得金币*" + this.activityCoinNum[selectId - 1])
             this.updateActivityTaskBtnShow()
         }
     },
@@ -198,7 +198,7 @@ cc.Class({
             var arr2 = [100, 200, 300, 400]
             // if (GameApp.dataManager.activeValue >= arr[selectId - 1]) {
             GameApp.dataManager.addCoin(arr2[selectId - 1])
-            GameApp.uiManager.showToast("Obtained Coins x" + arr2[selectId - 1])
+            GameApp.uiManager.showToast("获得金币*" + arr2[selectId - 1])
             GameApp.dataManager.setProgressGifts(selectId - 1, 2)
             this.updateProgressBtnShow()
             // }

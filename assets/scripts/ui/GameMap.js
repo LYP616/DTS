@@ -93,7 +93,7 @@ cc.Class({
                 this.gasPanel.children[1].width = this.gasPanel.children[1].height = this.safeCircle
                 // this.gasPanel.children[0].width = this.gasPanel.children[0].height = this.safeCircle / 0.98
                 if (this.safeCircle <= 0) {
-                    this.safeCircle -= 50//To make it negative
+                    this.safeCircle -= 50//为了变成负数
                     return
                 }
                 return
@@ -112,7 +112,7 @@ cc.Class({
             if (!Tools.isIntersect(this.gasPanel.children[1].position, this.gasPanel.children[1].width / 2, this.safePosition, this.safeCircle / 2)) {
 
             } else {
-                if (Math.abs(this.gasPanel.children[1].width - this.safeCircle) > 0.01)  //Outer and inner circle centers coincide, same radius
+                if (Math.abs(this.gasPanel.children[1].width - this.safeCircle) > 0.01)  //外圈和内圈圆心重合,半径相同
                 {
                     // k = y/x
                     // y = kx
@@ -122,13 +122,13 @@ cc.Class({
 
                     var x_off = delt * parseFloat(Math.sqrt(1 / (k * k + 1)))
 
-                    // Use x coordinates of mPoint_outer and mPoint_inner to determine whether outer circle center should move by +x_off (x-axis offset) or -x_off
+                    // 通过mPoint_outer和mPoint_inner的x坐标来判断此时外圆圆心要移动的是该 + x_off（x轴偏移量）还是 -x_off
                     this.gasPanel.children[1].x += 1 * (this.gasPanel.children[1].x < this.safePosition.x ? 1 : -1) * x_off;
-                    // Knowing the changed x coordinate of the outer circle center, use the line equation to find the corresponding y coordinate
+                    // 知道变化后的外圈圆心的x坐标，和直线方程来求对应的y坐标
                     this.gasPanel.children[1].y = k * (this.gasPanel.children[1].x - this.safePosition.x) + this.safePosition.y;
-                    // // Use x coordinates of mPoint_outer and mPoint_inner to determine whether outer circle center should move by +x_off (x-axis offset) or -x_off
+                    // // 通过mPoint_outer和mPoint_inner的x坐标来判断此时外圆圆心要移动的是该 + x_off（x轴偏移量）还是 -x_off
                     // this.gasPanel.children[0].x += 1 * (this.gasPanel.children[1].x < this.safePosition.x ? 1 : -1) * x_off;
-                    // // Knowing the changed x coordinate of the outer circle center, use the line equation to find the corresponding y coordinate
+                    // // 知道变化后的外圈圆心的x坐标，和直线方程来求对应的y坐标
                     // this.gasPanel.children[0].y = k * (this.gasPanel.children[1].x - this.safePosition.x) + this.safePosition.y;
 
                     GameApp.dataManager.globalData.gasConfig = {
@@ -357,7 +357,7 @@ cc.Class({
             GameApp.dataManager.globalData.allGunArr.push(obj)
         });
     },
-    //Convert pixel coordinates to tile coordinates, posInPixel: target node's position
+    //将像素坐标转化为瓦片坐标，posInPixel：目标节点的position
     getTilePos(posInPixel) {
         var mapSize = this.tiledMap.node.getContentSize();
         var tileSize = this.tiledMap.getTileSize();

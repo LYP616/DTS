@@ -6,7 +6,7 @@ cc.Class({
         joystick: {
             default: null,
             type: cc.Node,
-            tooltip: 'Joystick script'
+            tooltip: '摇杆的脚本'
         },
         soundNode: cc.Node,
         shootBtn: cc.Node,
@@ -103,7 +103,7 @@ cc.Class({
     countDownAnim() {
         if (this._onceCountDownAnim) return
         this._onceCountDownAnim = true
-        cc.log("Played")
+        cc.log("播放了")
         GameApp.audioManager.playEffect('waitSceneCutDown')
         var seq = cc.sequence(cc.scaleTo(0.2, 1.5), cc.scaleTo(0.3, 1), cc.delayTime(0.5), cc.callFunc(() => {
             this._onceCountDownAnim = false

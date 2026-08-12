@@ -30,11 +30,11 @@ cc.Class({
         this.nextUIName = _name
         this._popupType = _type
         if (_type == 1) {
-            this.titleUI.string = "Gold Coin Pack"
+            this.titleUI.string = "金币大礼包"
             this.coinSp.active = true
             this.coinInfo.active = true
         } else if (_type == 2) {
-            this.titleUI.string = "Speed Boost Pack"
+            this.titleUI.string = "加速大礼包"
             this.speedSp.active = true
             this.speedInfo.active = true
         }
@@ -48,38 +48,38 @@ cc.Class({
         var self = this
 
         if (window.tt) {
-            Utils.addVideo("addVideo", function () { //Fully watched
+            Utils.addVideo("addVideo", function () { //看完了
                 self.onceClick = true
                 if (self._popupType == 1) {
-                    GameApp.uiManager.showToast("Obtained 500 coins")
+                    GameApp.uiManager.showToast("获得500金币")
                     GameApp.dataManager.addCoin(500)
                     self.closeBtnClick()
                 } else if (self._popupType == 2) {
-                    GameApp.uiManager.showToast("Speed boost obtained")
+                    GameApp.uiManager.showToast("获得加速")
                     self.closeBtnClick2(true)
                 }
 
-            }, function (_info) { //Not fully watched
+            }, function (_info) { //没看完
                 self.onceClick = true
-                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not fully watched!")
+                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("未看完视频！")
             })
         } else {
             if (self._popupType == 1) {
                 if (window.wx) {
-                    GameApp.uiManager.showToast("Not available yet!")
+                    GameApp.uiManager.showToast("暂未开放！")
                     self.closeBtnClick()
                     return
                 }
-                GameApp.uiManager.showToast("Bonus, obtained 500 coins")
+                GameApp.uiManager.showToast("福利,获得500金币")
                 GameApp.dataManager.addCoin(500)
                 self.closeBtnClick()
             } else if (self._popupType == 2) {
                 if (window.wx) {
-                    GameApp.uiManager.showToast("Not available yet!")
+                    GameApp.uiManager.showToast("暂未开放！")
                     self.closeBtnClick2(true)
                     return
                 }
-                GameApp.uiManager.showToast("Bonus, speed boost obtained")
+                GameApp.uiManager.showToast("福利,获得加速")
                 self.closeBtnClick2(true)
             }
         }

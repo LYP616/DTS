@@ -1,15 +1,15 @@
 var RouletteData = {
-    ALLROATE: 360,//360 degrees
-    num: 8, // Number of wheel grid cells
-    deviation: 5, // Offset (prevents the wheel pointer from pointing exactly between two cells)
-    offset: 22.5, // Angle offset
-    //Wheel angle data
+    ALLROATE: 360,//360度
+    num: 8, // 转盘格子数
+    deviation: 5, // 偏移量(防止转盘指针正好指向两个格子中间)
+    offset: 22.5, // 角度的偏移量
+    //转盘角度数据
     zhuanpanData: {
         default: {}
     },
 
-    duration: 3, //Rotation duration
-    rotateNum: 3, //Number of rotations (n - 1)
+    duration: 3, //转动持续时间
+    rotateNum: 3, //转动圈数(n - 1)
 
     load: function () {
         for (let i = 1; i < 9; i++) {

@@ -947,8 +947,8 @@
       }
     ],
     "_useOriginalSize": true,
-    "_string": "Double Claim",
-    "_N$string": "Double Claim",
+    "_string": "双倍领取",
+    "_N$string": "双倍领取",
     "_fontSize": 30,
     "_lineHeight": 30,
     "_enableWrapText": true,
@@ -1364,8 +1364,8 @@
       }
     ],
     "_useOriginalSize": false,
-    "_string": "Claim Reward",
-    "_N$string": "Claim Reward",
+    "_string": "领取奖励",
+    "_N$string": "领取奖励",
     "_fontSize": 25,
     "_lineHeight": 30,
     "_enableWrapText": true,

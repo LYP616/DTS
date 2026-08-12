@@ -31,10 +31,10 @@ window.Tags = {
     box: 5,
     boom: 6,
     enemy: 10,
-    //enemies below
+    //下面都是enemy
 
 };
-//0 = weapon, 1 = item
+//0是武器，1是道具
 window.ItemType = {
     weapon: 0,
     item: 1,
@@ -45,62 +45,62 @@ window.EquipType = {
     speed: 2,
     crit: 3
 };
-//Example: ItemAttr[a][b].c //a = equipment type, b = equipment level, c = equipment attribute
+//例子： ItemAttr[a][b].c //a装备种类，b装备等级，c装备属性
 window.ItemAttr = [
     [
         {
             attr: 0.1,
-            des: "Damage +10%"
+            des: "伤害+10%"
         },
         {
             attr: 0.2,
-            des: "Damage +20%"
+            des: "伤害+20%"
         },
         {
             attr: 0.3,
-            des: "Damage +30%"
+            des: "伤害+30%"
         }
     ],
     [
         {
             attr: 0.1,
-            des: "Damage Reduction +10%"
+            des: "减伤+10%"
         },
         {
             attr: 0.2,
-            des: "Damage Reduction +20%"
+            des: "减伤+20%"
         },
         {
             attr: 0.3,
-            des: "Damage Reduction +30%"
+            des: "减伤+30%"
         }
     ],
     [
         {
             attr: 0.1,
-            des: "Move Speed +10%"
+            des: "移速+10%"
         },
         {
             attr: 0.2,
-            des: "Move Speed +20%"
+            des: "移速+20%"
         },
         {
             attr: 0.3,
-            des: "Move Speed +30%"
+            des: "移速+30%"
         }
     ],
     [
         {
             attr: 1,
-            des: "Critical +10%"
+            des: "暴击+10%"
         },
         {
             attr: 2,
-            des: "Critical +20%"
+            des: "暴击+20%"
         },
         {
             attr: 3,
-            des: "Critical +30%"
+            des: "暴击+30%"
         }
     ]
 ];
@@ -109,7 +109,7 @@ window.TaskState = {
     Canget: 1,
     Got: 2
 }
-// Client-defined protocol
+// 客户端自己定义的协议
 window.EventNames = {
     EVENT_UPDATE_SHOP_CHOOSED_SHOW: 'EVENT_UPDATE_SHOP_CHOOSED_SHOW',
     EVENT_UPDATE_COIN_SHOW: 'EVENT_UPDATE_COIN_SHOW',

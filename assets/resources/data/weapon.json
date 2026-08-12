@@ -1,7 +1,7 @@
 {
     "WeaponData": [{
             "weaponid": 1002,
-            "name": "Shotgun",
+            "name": "霰弹枪",
             "clipnum": 8,
             "skinname": "1002",
             "speed": 850,
@@ -12,7 +12,7 @@
         },
         {
             "weaponid": 1003,
-            "name": "Machine Gun",
+            "name": "机关枪",
             "clipnum": 30,
             "skinname": "1003",
             "speed": 1400,
@@ -23,7 +23,7 @@
         },
         {
             "weaponid": 1005,
-            "name": "Rocket Launcher",
+            "name": "火箭筒",
             "clipnum": 5,
             "skinname": "1005",
             "speed": 1600,
@@ -34,7 +34,7 @@
         },
         {
             "weaponid": 1102,
-            "name": "Pistol",
+            "name": "手枪",
             "clipnum": 15,
             "skinname": "1102",
             "speed": 850,

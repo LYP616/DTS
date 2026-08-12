@@ -8,31 +8,31 @@ cc.Class({
         moveDir: {
             default: cc.v2(1, 0),
             displayName: 'Move Dir',
-            tooltip: 'Movement direction',
+            tooltip: '移动方向',
         },
         _speedType: {
             default: SpeedType.STOP,
             displayName: 'Speed Type',
             type: SpeedType,
-            tooltip: 'Speed level'
+            tooltip: '速度级别'
         },
 
         // from self
         _moveSpeed: {
             default: 0,
             displayName: 'Move Speed',
-            tooltip: 'Movement speed'
+            tooltip: '移动速度'
         },
 
         stopSpeed: {
             default: 0,
             type: cc.Integer,
-            tooltip: 'Speed when stopped'
+            tooltip: '停止时速度'
         },
         fastSpeed: {
             default: 100,
             type: cc.Integer,
-            tooltip: 'Maximum speed'
+            tooltip: '最快速度'
         },
         _borderGroup: []
     },

@@ -8,42 +8,42 @@ cc.Class({
         moveDir: {
             default: cc.v2(1, 0),
             displayName: 'Move Dir',
-            tooltip: 'Movement direction',
+            tooltip: '移动方向',
         },
         _speedType: {
             default: SpeedType.STOP,
             displayName: 'Speed Type',
             type: SpeedType,
-            tooltip: 'Speed level'
+            tooltip: '速度级别'
         },
 
         // from self
         _moveSpeed: {
             default: 0,
             displayName: 'Move Speed',
-            tooltip: 'Movement speed'
+            tooltip: '移动速度'
         },
 
         stopSpeed: {
             default: 0,
             type: cc.Integer,
-            tooltip: 'Speed when stopped'
+            tooltip: '停止时速度'
         },
-        // normalSpeed: {//Not in use temporarily
+        // normalSpeed: {//暂时不用
         //     default: 100,
         //     type: cc.Integer,
-        //     tooltip: 'Normal speed'
+        //     tooltip: '正常速度'
         // },
-        // fastSpeed: {//Not in use temporarily
+        // fastSpeed: {//暂时不用
         //     default: 200,
         //     type: cc.Integer,
-        //     tooltip: 'Maximum speed'
+        //     tooltip: '最快速度'
         // },
 
         roleAnim: {
             default: null,
             type: sp.Skeleton,
-            tooltip: 'Character Spine animation component',
+            tooltip: '角色的Spine动画组件',
         },
         _gunDir: {
             default: cc.v2(1, 0),
@@ -51,12 +51,12 @@ cc.Class({
         gunAnim: {
             default: null,
             type: sp.Skeleton,
-            tooltip: 'Gun Spine animation component',
+            tooltip: '枪的Spine动画组件',
         },
         gunNode: {
             default: null,
             type: cc.Node,
-            tooltip: 'Gun node',
+            tooltip: '枪节点',
         },
         _haveGun: false,
         gunData: {
@@ -75,8 +75,8 @@ cc.Class({
         amoBar: cc.ProgressBar,
 
         starNode: cc.Node,
-        lastHitBullet: null, //Avoid duplicate damage calculation from rocket explosion radius or missile head
-        _isAim: false,//Aiming state, in this state the gun cannot turn autonomously to avoid jitter
+        lastHitBullet: null, //避免被火箭筒的爆炸范围或导弹头重复计算伤害
+        _isAim: false,//瞄准状态，此状态下枪不可自主转向，避免鬼畜
         _aimTimer: 0,
         _aimInterval: 0.05,
         _stepTimer: 0,
@@ -175,7 +175,7 @@ cc.Class({
             _sum += GameApp.dataManager.globalData.getItemAttrArr[i].rank
         }
         if (_sum == 0) {
-            // console.log("No stars")
+            // console.log("没有星")
             this.starNode.active = false
         } else {
             var level = parseInt((_sum - 1) / 3)
@@ -552,7 +552,7 @@ cc.Class({
         if (other.tag == Tags.item) {
             var groundItem = other.node.getComponent('GroundItem')
             if (groundItem.itemType._type == ItemType.weapon) {
-                // console.log("Initialize")
+                // console.log("初始化")
                 this.tempGroundWeapon = null
                 GameApp.eventManager.emit(EventNames.EVENT_SHOW_GUN_UI, false)
             } else if (groundItem.itemType._type == ItemType.item) {
@@ -580,15 +580,15 @@ cc.Class({
         GameApp.uiManager.showGameObject("InfoLabel", (node) => {
             var originPos = node.parent.convertToNodeSpaceAR(this.node.convertToWorldSpaceAR(cc.v2(0.5, 0.5)))
             node.setPosition(originPos)
-            //Skin damage reduction + equipment damage reduction
+            //皮肤减伤+装备减伤
             var _isDef = Math.ceil(_power * GameApp.dataManager.globalData.curDef) + Math.ceil(_power * GameApp.dataManager.getEquipItemAttr(EquipType.def))
             _power -= _isDef
             var str = "<color=red>-" + _power + "</color>"
             if (_isCrit) {
-                str = "<color=red>Crit -" + _power + "</color>"
+                str = "<color=red>暴击-" + _power + "</color>"
             }
             if (_isDef) {
-                str += "<color=#0fffff>Damage Reduction " + _isDef + "</color>"
+                str += "<color=#0fffff>减伤" + _isDef + "</color>"
             }
             node.getComponent(cc.RichText).string = "<b>" + str + "</b>"
             let desPos = cc.v2(Tools.randomNum(60, 100), Tools.randomNum(60, 100))
@@ -599,17 +599,17 @@ cc.Class({
             node.runAction(seq)
         }, this.node.parent.parent)
         if (GameApp.dataManager.reduceHp(_power)) {
-            // console.log('Bullet attack received')
+            // console.log('收到子弹攻击')
         } else {
-            // console.log('Dead!!!!!!')
+            // console.log('死掉了!!!!!!')
             GameApp.audioManager.playEffect('maleDeath', 0.5)
             this.node.parent = GameApp.uiManager.getGame("GameMap").getChildByName("DeadObjectNode")
             this._pbc.enabled = false
             this._isDie = true
             if (_belongIndex == -1) {
-                GameApp.uiManager.showToast(GameApp.dataManager.userData.playerName + " Eliminated by poison")
+                GameApp.uiManager.showToast(GameApp.dataManager.userData.playerName + " 被毒出局")
             } else if (_belongIndex == -2) {
-                GameApp.uiManager.showToast(GameApp.dataManager.userData.playerName + " Eliminated by bombing")
+                GameApp.uiManager.showToast(GameApp.dataManager.userData.playerName + " 被轰炸出局")
             } else {
                 var killNum = GameApp.dataManager.addKillNum(_belongIndex, _belongName)
                 if (killNum > 1) {
@@ -617,7 +617,7 @@ cc.Class({
                     GameApp.audioManager.playEffect('kill' + soundIndex, 0.5)
                     GameApp.uiManager.showToast(_belongName, null, killNum)
                 } else {
-                    GameApp.uiManager.showToast(_belongName + " eliminated " + GameApp.dataManager.userData.playerName)
+                    GameApp.uiManager.showToast(_belongName + " 击杀了 " + GameApp.dataManager.userData.playerName)
                 }
             }
 

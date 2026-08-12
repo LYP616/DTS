@@ -75,7 +75,7 @@ cc.Class({
     },
     rewardBtnClick() {
         if (window.wx) {
-            GameApp.uiManager.showToast("Not available yet!")
+            GameApp.uiManager.showToast("暂未开放！")
             return
         }
         if (!this.onceClick) return;
@@ -83,7 +83,7 @@ cc.Class({
         GameApp.audioManager.playEffect('click')
         var self = this
         if (window.tt) {
-            Utils.addVideo("addVideo", function () { //watched completely
+            Utils.addVideo("addVideo", function () { //看完了
                 self.onceClick = true
                 GameApp.dataManager.addPlayedVideoNum()
                 GameApp.uiManager.showPopup('OpenBoxPopup', (node) => {
@@ -93,9 +93,9 @@ cc.Class({
                     self.onceClick = true
                     self.rewardBtnNode.interactable = false
                 }, false)
-            }, function (_info) { //not fully watched
+            }, function (_info) { //没看完
                 self.onceClick = true
-                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not fully watched!")
+                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("未看完视频！")
             })
         } else {
             self.onceClick = true
@@ -118,21 +118,21 @@ cc.Class({
             Utils.shareRecord(GameApp.dataManager.globalData.recordPath, function () {
                 // GameApp.dataManager.changeRecordState(RecordState.RECORD)
                 self.onceClick = true
-                console.log("Share completed")
+                console.log("分享完成了")
             }, function () {
                 self.onceClick = true
-                console.log("Share failed")
+                console.log("分享失败了")
             })
             GameApp.dataManager.changeRecordState(RecordState.READY)
             return;
         }
         if (GameApp.dataManager.globalData.recordTimer < 3) {
             self.onceClick = true
-            GameApp.uiManager.showToast("Recording duration is less than 3 seconds!")
-            // console.log("Please share again later")
+            GameApp.uiManager.showToast("录屏时间小于3秒!")
+            // console.log("请过一会儿再分享")
             return;
         } else {
-            console.log("Finished")
+            console.log("结束了")
             var self = this
             Utils.stopRecord(function (res) {
                 if (res != null) {
@@ -143,10 +143,10 @@ cc.Class({
                 Utils.shareRecord(GameApp.dataManager.globalData.recordPath, function () {
                     // GameApp.dataManager.changeRecordState(RecordState.RECORD)
                     self.onceClick = true
-                    console.log("Share completed")
+                    console.log("分享完成了")
                 }, function () {
                     self.onceClick = true
-                    console.log("Share failed")
+                    console.log("分享失败了")
                 })
 
             })

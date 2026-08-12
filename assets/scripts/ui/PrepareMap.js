@@ -79,7 +79,7 @@ cc.Class({
         });
 
     },
-    //Convert pixel coordinates to tile coordinates, posInPixel: target node's position
+    //将像素坐标转化为瓦片坐标，posInPixel：目标节点的position
     getTilePos(posInPixel) {
         var mapSize = this.tiledMap.node.getContentSize();
         var tileSize = this.tiledMap.getTileSize();

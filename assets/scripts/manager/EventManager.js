@@ -14,7 +14,7 @@ cc.Class({
 
     on: function (eventName, func) {
         this._eventEmitter.on(eventName, func);
-        // console.log("Add")
+        // console.log("加")
         // console.log(this._eventEmitter)
     },
 
@@ -39,7 +39,7 @@ cc.Class({
         if (func) {
             return this._eventEmitter.removeListener(eventName, func);
         }
-        // console.log("Subtract")
+        // console.log("减")
         // console.log(this._eventEmitter)
         this._eventEmitter.removeAllListeners(eventName);
     },

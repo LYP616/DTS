@@ -5,11 +5,11 @@ cc.Class({
         Player: {
             default: null,
             type: sp.Skeleton,
-            displayName: 'Player Animation'
+            displayName: '玩家动画'
         }
     },
-//For more high-quality unity cocos laya code, contact BatchMichaelbXKxyJ@gmail.com
-//Telegram group free giveaway 9 cocos https://t.me/cocoscreatorcode
+//需要更多精品unity cocos laya 代码联系 BatchMichaelbXKxyJ@gmail.com
+//电报群免费送9个cocos https://t.me/cocoscreatorcode
 
     start() {
         this.loadSkeletonDataResources();
@@ -19,9 +19,9 @@ cc.Class({
         // cc.loader.loadResDir("spine", sp.SkeletonData, function (err, assets) {
         //     if (!err) {
         //         cc.SkeletonData = assets;
-        //         //console.log('Animation file loaded successfully:', cc.SkeletonData);
+        //         //console.log('加载动画文件成功:', cc.SkeletonData);
         //         let data = this.getSkeletonDataByName('player');
-        //         console.log('Player animation:', data);
+        //         console.log('玩家动画:', data);
         //         //this.Player.skeletonData = this.PlayerSkeletonData;
         //         this.Player.skeletonData = data;
         //         this.Player.setSkin("cook");

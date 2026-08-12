@@ -1,7 +1,7 @@
 cc.Class({
     statics: {
 
-        // Initialize protocols that need to be listened to
+        // 初始化需要监听的协议
         Initialize() {
 
 

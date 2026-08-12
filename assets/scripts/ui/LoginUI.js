@@ -91,7 +91,7 @@ cc.Class({
                 var newtime = Tools.toTimeString2(newDate)
                 days = Math.floor(newtime.hour / 24) + 1
             } else {
-                console.log("Current time is earlier than before, time adjusted?")
+                console.log("现在时间比之前时间早，调时间了？")
                 cc.sys.localStorage.setItem("EatChicken_dailyDate", date)
                 days = 1
                 cc.sys.localStorage.setItem("EatChicken_passDays", 0)
@@ -100,7 +100,7 @@ cc.Class({
         }
 
         if (days - passDays > 0) {
-            console.log("Days incremented by one")
+            console.log("执行了天数加一")
             passDays += (days - passDays)
             GameApp.dataManager.globalData.curDailyGot = false
             cc.sys.localStorage.setItem("EatChicken_dailyGotState", false);
@@ -126,7 +126,7 @@ cc.Class({
             Utils.startRecord(function () {
                 GameApp.dataManager.changeRecordState(RecordState.RECORD)
             }, function (res) {
-                GameApp.uiManager.showToast("Maximum recording duration reached!")
+                GameApp.uiManager.showToast("已到录屏最大时长!")
                 if (res.videoPath != null && res.videoPath != '') {
                     GameApp.dataManager.globalData.recordPath = res.videoPath
                     Utils.recorder.stop()
@@ -180,7 +180,7 @@ cc.Class({
     
     coinBtnClick() {
         if (window.wx) {
-            GameApp.uiManager.showToast("Not available yet!")
+            GameApp.uiManager.showToast("暂未开放！")
             return
         }
 
@@ -191,18 +191,18 @@ cc.Class({
         var self = this
 
         if (window.tt) {
-            Utils.addVideo("addVideo", function () { //watched completely
+            Utils.addVideo("addVideo", function () { //看完了
                 self.onceClick = true
-                GameApp.uiManager.showToast("Obtained 500 coins")
+                GameApp.uiManager.showToast("获得500金币")
                 GameApp.dataManager.addCoin(500)
                 self.updateCoinShow()
-            }, function (_info) { //not fully watched
+            }, function (_info) { //没看完
                 self.onceClick = true
-                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not fully watched!")
+                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("未看完视频！")
             })
         } else {
             self.onceClick = true
-            GameApp.uiManager.showToast("Not on real device, obtained 500 coins")
+            GameApp.uiManager.showToast("非真机,获得500金币")
             GameApp.dataManager.addCoin(500)
             self.updateCoinShow()
         }
@@ -230,19 +230,19 @@ cc.Class({
     shareBtnClick() {
         GameApp.audioManager.playEffect('click')
         Utils.shareFromHomePage(() => {
-            GameApp.uiManager.showToast("Thanks for your support, gift of 50 coins")
+            GameApp.uiManager.showToast("感谢您的支持，赠送50金币")
             GameApp.dataManager.addCoin(50)
         }, () => {
-            GameApp.uiManager.showToast("Share failed!")
+            GameApp.uiManager.showToast("分享失败!")
         })
     },
     moreGameBtnClick() {
         this.showActivityBtn()
         if (window.tt) {
             const systemInfo = tt.getSystemInfoSync();
-            // iOS is not supported, it is recommended to check before using
+            // iOS 不支持，建议先检测再使用
             if (systemInfo.platform !== "ios") {
-                // Open cross-game popup
+                // 打开互跳弹窗
                 tt.showMoreGamesModal({
                     appLaunchOptions: [
                         {
