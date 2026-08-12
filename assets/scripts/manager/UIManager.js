@@ -1,4 +1,4 @@
-﻿const PREFAB_PATH = require('PrefabPath');
+const PREFAB_PATH = require('PrefabPath');
 const JSON_PATH = require('JsonPath');
 window.conMag = window.conMag || require("ConfigManager");
 
@@ -37,56 +37,185 @@ cc.Class({
         GameApp.uiManager = this;
         cc.game.addPersistRootNode(this.node);
 
+        // Ensure Canvas has a UI Camera with cullingMask covering ALL layers (especially group 4 = UI).
+        // Without this, Canvas internal event hit-test will miss group-4 UI nodes, making every button look unresponsive.
+        (function (canvasNode) {
+            try {
+                if (!canvasNode) return;
+                var cam = canvasNode.getComponent(cc.Camera);
+                if (!cam) {
+                    cam = canvasNode.addComponent(cc.Camera);
+                    cc.log('[UIManager] Dynamically added UI Camera on Canvas');
+                } else {
+                    cc.log('[UIManager] Canvas already has Camera, adjusting cullingMask');
+                }
+                // cullingMask = 0xFFFFFFFF = cover all 32 groups (including group 4 / UI layer)
+                cam.cullingMask = 0xFFFFFFFF;
+                cam.clearFlags = 0;
+                cam.depth = 2;
+                cam.visibility = 0xFFFFFFFF;
+                if (cam.backgroundColor) {
+                    cam.backgroundColor = new cc.Color(0, 0, 0, 0);
+                }
+            } catch (e) {
+                cc.warn('[UIManager] Failed to setup UI Camera:', e);
+            }
+        })(this.node);
+
         cc.director.getCollisionManager().enabled = true;
         cc.director.getCollisionManager().enabledDrawBoundingBox = false;
         cc.director.getCollisionManager().enabledDebugDraw = false;
         var manager = cc.director.getPhysicsManager();
         manager.enabled = true;
         manager.debugDrawFlags = 0;
-        let frameSize = cc.view.getFrameSize();
-        var canvas = cc.game.canvas;
-        canvas.width = frameSize.width * window.devicePixelRatio;
-        canvas.height = frameSize.height * window.devicePixelRatio;
 
         this.setLoadingMaskVisible(false);
-        this.loadingProgress.progress = 0;
+        if (this.loadingProgress) this.loadingProgress.progress = 0;
         //Start loading;
         this.startLoading();
 
-        // window.conMag.loadAllConfig(() => {
-        //     let all = window.conMag.getAllConfig()
-        //     // console.log("This is the read data")
-        //     // console.log(all["Config"])
-        //     var skinJson = all["Skin"]
-        //     console.log(skinJson.json['skins'])
-        // })
-
+        // ===== GLOBAL TOUCH DIAGNOSTIC =====
+        // Attach global TOUCH_START / TOUCH_END listeners on Canvas (capture phase)
+        // to log exactly which node receives each touch event — tells us exactly
+        // where the hit chain breaks.
+        (function (self) {
+            try {
+                var canvas = self.node;
+                if (!canvas) return;
+                var _dump = function (event, phase) {
+                    try {
+                        var t = event && event.target;
+                        var p = [];
+                        if (t) {
+                            var cur = t; var i = 0;
+                            while (cur && i < 10) { p.unshift(cur.name || ('id'+cur._id)); cur = cur.parent; i++; }
+                        }
+                        cc.log('[TOUCH.' + phase + '] target=' + (t ? t.name : 'NULL') + '  path=' + (p.length ? p.join(' > ') : '?'));
+                    } catch (e) { cc.warn('[TOUCH.' + phase + ' dump err]', e); }
+                };
+                var _block = function (event, phase) {
+                    try { _dump(event, phase + '.BLOCKED'); } catch (e) { }
+                };
+                // Capture phase (use useCapture=true where supported)
+                var cap = true;
+                try {
+                    canvas.on(cc.Node.EventType.TOUCH_START, function (ev) { _dump(ev, 'START_CAPTURE'); }, self, cap);
+                    canvas.on(cc.Node.EventType.TOUCH_END, function (ev) { _dump(ev, 'END_CAPTURE'); }, self, cap);
+                    canvas.on(cc.Node.EventType.TOUCH_START, function (ev) { _dump(ev, 'START_BUBBLE'); }, self, false);
+                    canvas.on(cc.Node.EventType.TOUCH_END, function (ev) { _dump(ev, 'END_BUBBLE'); }, self, false);
+                    // Also swallow nothing (swallowTouches=false won't block, just log)
+                    cc.log('[GLOBAL_TOUCH_DIAG] Diagnostic listeners attached on Canvas = ' + canvas.name);
+                } catch (e) { cc.warn('[GLOBAL_TOUCH_DIAG] attach err:', e); }
+            } catch (e) { cc.warn('[GLOBAL_TOUCH_DIAG] outer err:', e); }
+        })(this);
     },
 
     startLoading: function () {
         console.log('Start loading');
-        this.loadingProgress.node.active = true;
+        if (this.loadingProgress && this.loadingProgress.node) this.loadingProgress.node.active = true;
+        var loadingFinished = false;
+        var selfMgr = this;
+        var enterLoginUI = (function () {
+            if (loadingFinished) return;
+            loadingFinished = true;
+            // ===== FORCE CLEANUP: DESTROY splash / loading mask / progressbar NODES =====
+            // Not just active=false — completely destroy so they cannot intercept touch events.
+            try {
+                var kill = function (n, label) {
+                    if (!n) { cc.log('[UIManager.cleanup] ' + label + ': null (skip)'); return; }
+                    try { n.stopAllActions && n.stopAllActions(); } catch (ex) { }
+                    try { n.active = false; } catch (ex) { }
+                    try {
+                        cc.log('[UIManager.cleanup] DESTROY node: ' + label + ' = ' + n.name);
+                        n.destroy();
+                    } catch (ex) { cc.warn('[UIManager.cleanup] destroy ' + label + ' err:', ex); }
+                };
+                kill(selfMgr.splashUI, 'splashUI');
+                kill(selfMgr.loadingMask, 'loadingMask');
+                kill(selfMgr.loadingProgress ? selfMgr.loadingProgress.node : null, 'loadingProgressNode');
+                selfMgr.splashUI = null;
+                selfMgr.loadingMask = null;
+                selfMgr.loadingProgress = null;
+            } catch (e) { cc.warn('[UIManager.cleanup] outer err:', e); }
+
+            // ===== FORCE REMOVE ALL BlockInputEvents =====
+            try {
+                var allRoots = [selfMgr.node];
+                if (selfMgr.gameRoot) allRoots.push(selfMgr.gameRoot);
+                if (selfMgr.uiRoot) allRoots.push(selfMgr.uiRoot);
+                if (selfMgr.popupRoot) allRoots.push(selfMgr.popupRoot);
+                if (selfMgr.toastRoot) allRoots.push(selfMgr.toastRoot);
+                var removedCount = 0;
+                var dfsKillBlockers = function (n, depth) {
+                    if (!n || depth > 20) return;
+                    try {
+                        var blk = n.getComponent(cc.BlockInputEvents);
+                        if (blk) {
+                            cc.log('[UIManager.cleanup] REMOVED BlockInputEvents on: ' + n.name);
+                            try { blk.enabled = false; } catch (ex) { }
+                            try { n.removeComponent(blk); } catch (ex) {
+                                try { blk.destroy && blk.destroy(); } catch (ex2) { }
+                            }
+                            removedCount++;
+                        }
+                    } catch (e) { /* ignore node w/o getComponent */ }
+                    // Also force interactable=true on any Button we find along the way
+                    try {
+                        var bt = n.getComponent(cc.Button);
+                        if (bt) { try { bt.interactable = true; bt.enabled = true; } catch (ex) { } }
+                    } catch (e) { }
+                    for (var i = 0; i < (n.children ? n.children.length : 0); i++) {
+                        dfsKillBlockers(n.children[i], depth + 1);
+                    }
+                };
+                for (var ri = 0; ri < allRoots.length; ri++) dfsKillBlockers(allRoots[ri], 0);
+                cc.log('[UIManager.cleanup] BlockInputEvents removed: ' + removedCount);
+            } catch (e) { cc.warn('[UIManager.cleanup] BlockInputEvents removal err:', e); }
+
+            // ===== FORCE ACTIVATE uiRoot/popupRoot and print their state =====
+            try {
+                var forceRoot = function (n, label) {
+                    if (!n) { cc.warn('[UIManager.root] ' + label + ' is NULL'); return; }
+                    n.active = true;
+                    n.opacity = 255;
+                    cc.log('[UIManager.root] ' + label + '=' + n.name + '  children=' + n.children.length + '  active=' + n.active + '  group=' + n.groupIndex);
+                };
+                forceRoot(selfMgr.node, 'Canvas');
+                forceRoot(selfMgr.gameRoot, 'gameRoot');
+                forceRoot(selfMgr.uiRoot, 'uiRoot');
+                forceRoot(selfMgr.popupRoot, 'popupRoot');
+                forceRoot(selfMgr.toastRoot, 'toastRoot');
+            } catch (e) { cc.warn('[UIManager.root] force err:', e); }
+
+            if (this.loadingProgress && this.loadingProgress.node) this.loadingProgress.node.active = false;
+            if (this.splashUI) this.splashUI.active = false;
+            let userData = cc.sys.localStorage.getItem("EatChicken_UserData");
+            if (userData) {
+                try {
+                    GameApp.dataManager.userData = JSON.parse(userData);
+                    const oldNames = ["波罗吹雪", "Boluo Chuixue", "娉㈢綏鍚归洩"];
+                    if (oldNames.indexOf(GameApp.dataManager.userData.playerName) !== -1) {
+                        GameApp.dataManager.userData.playerName = "Blizzard";
+                        cc.sys.localStorage.setItem("EatChicken_UserData", JSON.stringify(GameApp.dataManager.userData));
+                    }
+                } catch (e) {
+                    cc.warn('Parse userData failed:', e);
+                }
+            }
+            this.showUI("LoginUI");
+        }).bind(this);
+        // Overall safety timeout: force enter LoginUI even if some resources hang
+        this.enterLoginTimer = setTimeout(enterLoginUI, 15000);
         this.loadAll(function (completedCount, totalCount) {
             let per = completedCount / totalCount;
             if (per && !isNaN(per)) {
-                this.loadingProgress.progress = per
+                this.loadingProgress.progress = per;
+                console.log('LoadProgress: ' + completedCount + '/' + totalCount + ' = ' + per.toFixed(2));
             }
         }.bind(this), function () {
-            this.loadingProgress.node.active = false;
-            this.splashUI.active = false;
-            //Read user data;
-            let userData = cc.sys.localStorage.getItem("EatChicken_UserData");
-            if (userData == null || userData == undefined || userData == '') {
-            } else {
-                GameApp.dataManager.userData = JSON.parse(userData);
-                const oldNames = ["波罗吹雪", "Boluo Chuixue", "娉㈢綏鍚归洩"];
-                if (oldNames.indexOf(GameApp.dataManager.userData.playerName) !== -1) {
-                    GameApp.dataManager.userData.playerName = "Blizzard";
-                    cc.sys.localStorage.setItem("EatChicken_UserData", JSON.stringify(GameApp.dataManager.userData));
-                }
-                //console.log(GameApp.dataManager.userData);
-            }
-            this.showUI("LoginUI")
+            console.log('LoadAll complete');
+            clearTimeout(this.enterLoginTimer);
+            enterLoginUI();
         }.bind(this))
     },
 
@@ -111,35 +240,54 @@ cc.Class({
             jj++
         }
         let jsonCount = jj;
-        cc.loader.loadResArray(paths, function (completedCount, totalCount) {
-            // console.log(completedCount + '/' + totalCount)
-            cbProgress(completedCount, totalCount);
+        var finishCalled = false;
+        var safeCbComplete = (function () {
+            if (finishCalled) return;
+            finishCalled = true;
+            cbComplete && cbComplete();
+        }).bind(this);
+        // Single-item safety timeout in case JSB loader never callbacks for some asset
+        var totalCount = paths.length || 1;
+        var completedCount = 0;
+        var loadTimeoutMs = 8000;
+        var progressFireOnceSafe = (function () {
+            try { cbProgress && cbProgress(completedCount, totalCount); } catch (e) { cc.warn('cbProgress err', e); }
+        }).bind(this);
+        var perItemTimers = [];
+        cc.loader.loadResArray(paths, function (c, t) {
+            completedCount = c;
+            cbProgress(c, t);
         }, function (err, prefabs) {
+            if (perItemTimers && perItemTimers.length) { perItemTimers.forEach(function (t) { clearTimeout(t); }); }
+            if (err) cc.warn('loadResArray returned err:', err);
             let names = Object.keys(PREFAB_PATH);
-            //for (let i in prefabs) {
             for (let i = 0; i < prefabCount; i++) {
-                this._Prefabs[names[i]] = prefabs[i];
+                let prefab = prefabs ? prefabs[i] : null;
+                if (prefab) {
+                    this._Prefabs[names[i]] = prefab;
+                } else {
+                    cc.warn('Prefab load missed for [' + names[i] + '], will lazy-load on showUI');
+                }
             }
             let names2 = Object.keys(JSON_PATH);
-            //for (let i in prefabs) {
             for (let j = 0; j < jsonCount; j++) {
-                this._Jsons[names2[j]] = prefabs[prefabCount + j].json[names2[j]];
-                GameApp.dataManager.jsonData[names2[j]] = this._Jsons[names2[j]]
+                let jsonAsset = prefabs ? prefabs[prefabCount + j] : null;
+                if (jsonAsset && jsonAsset.json) {
+                    this._Jsons[names2[j]] = jsonAsset.json[names2[j]] != null ? jsonAsset.json[names2[j]] : jsonAsset.json;
+                    GameApp.dataManager.jsonData[names2[j]] = this._Jsons[names2[j]];
+                } else {
+                    cc.warn('Json load missed for [' + names2[j] + '], will lazy-load on demand');
+                }
             }
-            // console.log(GameApp.dataManager.jsonData)
-            cbComplete();
-            // let paths2 = ['data/skins.json'];
-
-            // cc.loader.loadResArray(paths2, function (completedCount, totalCount) {
-            //     cbProgress(completedCount, totalCount);
-            // }, function (err, jsons) {
-            //     // console.log(jsons[0].json.skins)
-            //     GameApp.dataManager.skinsData = jsons[0].json.skins
-            //     console.log(GameApp.dataManager.skinsData)
-            //     cbComplete();
-            // }.bind(this))
-
+            safeCbComplete();
         }.bind(this));
+        // Fallback timeout: if loadResArray never callbacks, force complete after timeout
+        setTimeout(function () {
+            if (!finishCalled) {
+                cc.warn('loadAll TIMEOUT reached (' + loadTimeoutMs + 'ms), forcing complete. completed=' + completedCount + '/' + totalCount);
+                safeCbComplete();
+            }
+        }, loadTimeoutMs);
     },
 
     load(name, cb) {
@@ -361,11 +509,8 @@ cc.Class({
     },
 
     setLoadingMaskVisible(isShow) {
-        if (isShow) {
-            this.loadingMask.active = true
-        } else {
-            this.loadingMask.active = false
-        }
+        if (!this.loadingMask) return;
+        this.loadingMask.active = !!isShow;
     },
 
     //Exception
