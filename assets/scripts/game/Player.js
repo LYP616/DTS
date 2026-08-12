@@ -121,7 +121,56 @@ cc.Class({
         GameApp.eventManager.removeListener(EventNames.EVENT_UPDATE_STAR_SHOW)
 
     },
+    // Lifecycle
+    onLoad() {
+        // Guard 1: DFS resolve roleAnim / gunAnim bindings if inspector prefab link lost in JSB
+        try {
+            var _dfsFindSkeletons = function (n, depth, out) {
+                if (!n || depth > 10) return;
+                try {
+                    var sk = n.getComponent(sp.Skeleton);
+                    if (sk) {
+                        // Prefer role skeleton (node name contains role/anim/skin/char/boy/girl/player/body); otherwise gun
+                        var nm = (n.name || '').toLowerCase();
+                        var isGunLike = (nm.indexOf('gun') !== -1 || nm.indexOf('weapon') !== -1 || nm.indexOf('arm') !== -1);
+                        if (isGunLike) { if (!out.gun) out.gun = sk; }
+                        else { if (!out.role) out.role = sk; else if (!out.gun) out.gun = sk; }
+                    }
+                } catch (ex) {}
+                for (var i = 0; i < n.children.length; i++) _dfsFindSkeletons(n.children[i], depth + 1, out);
+            };
+            if (!this.roleAnim || !this.gunAnim) {
+                var out = { role: this.roleAnim, gun: this.gunAnim };
+                _dfsFindSkeletons(this.node, 0, out);
+                if (!this.roleAnim && out.role) { this.roleAnim = out.role; cc.log('[Player.onLoad] DFS resolved roleAnim:', out.role.node.name); }
+                if (!this.gunAnim && out.gun)  { this.gunAnim  = out.gun;  cc.log('[Player.onLoad] DFS resolved gunAnim:',  out.gun.node.name);  }
+            }
+        } catch (e) { cc.warn('[Player.onLoad] DFS skeleton resolve err:', e); }
+    },
+
+    onEnable() {
+        // Guard 2: Always force node visible when enabled (fight)
+        try {
+            this.node.active = true;
+            this.node.opacity = 255;
+            try { this.node.group = 'default'; } catch (ex) {}
+            try { if (this.roleAnim && this.roleAnim.node) { this.roleAnim.node.active = true; this.roleAnim.node.opacity = 255; } } catch (ex) {}
+            try { if (this.gunAnim  && this.gunAnim.node)  { this.gunAnim.node.active  = true; this.gunAnim.node.opacity  = 255; } } catch (ex) {}
+        } catch (e) {}
+    },
+
     init() {
+        // Guard 0: Force visible BEFORE doing anything else (critical for JSB where prefab links may be broken)
+        try {
+            this.node.active = true;
+            this.node.opacity = GameApp.dataManager.globalData.isInGame ? 100 : 255; // roleProtect will override to 100 if inGame
+            this.node.stopAllActions();
+            try { this.node.group = 'default'; } catch (ex) {}
+            try { if (this.roleAnim && this.roleAnim.node) { this.roleAnim.node.active = true; this.roleAnim.node.opacity = 255; this.roleAnim.node.group = 'default'; } } catch (ex) {}
+            try { if (this.gunAnim  && this.gunAnim.node)  { this.gunAnim.node.active  = true; this.gunAnim.node.opacity  = 255; this.gunAnim.node.group  = 'default'; } } catch (ex) {}
+            try { if (this.gunNode) { this.gunNode.active = true; this.gunNode.opacity = 255; } } catch (ex) {}
+        } catch (e) { cc.warn('[Player.init] force-visible guard err:', e); }
+
         // this.schedule(() => {
         //     console.log(GameApp.dataManager.userData.choosedSkinId)
         //     GameApp.dataManager.setSkinId(GameApp.dataManager.userData.choosedSkinId += 1)
@@ -129,7 +178,14 @@ cc.Class({
         if (GameApp.dataManager.globalData.isInGame) {
             this.roleProtect()
         }
-        this.skinData = GameApp.dataManager.jsonData.SkinsData[GameApp.dataManager.userData.choosedSkinId - 1]
+        try {
+            if (!this.skinData || Object.keys(this.skinData).length === 0) {
+                var skinIdx = (GameApp.dataManager.userData && GameApp.dataManager.userData.choosedSkinId) ? (GameApp.dataManager.userData.choosedSkinId - 1) : 0;
+                if (GameApp.dataManager.jsonData && GameApp.dataManager.jsonData.SkinsData && GameApp.dataManager.jsonData.SkinsData[skinIdx]) {
+                    this.skinData = GameApp.dataManager.jsonData.SkinsData[skinIdx];
+                }
+            }
+        } catch (e) { cc.warn('[Player.init] skinData fallback err:', e); }
         this.initNameShow()
         this.initSkinShow()
 
@@ -194,14 +250,63 @@ cc.Class({
         // this.nameUI.node.color = new cc.Color().fromHEX(NameColor[colorIndex]);
     },
     initSkinShow() {
-        if (GameApp.dataManager.userData.choosedSkinId < 21) {
-            this.roleAnim.skeletonData = GameApp.uiManager.normalSkinData
-            this.roleAnim.setSkin(this.skinData.skinname)
-        } else {
-            this.roleAnim.skeletonData = GameApp.uiManager.advanceSkinDataGroup[GameApp.dataManager.userData.choosedSkinId - 21]
-        }
-        var arr = GameApp.dataManager.userData.choosedSkinId < 21 ? ['await'] : ['await_fight_1']
-        this.roleAnim.setAnimation(0, arr[0], true)
+        try {
+            if (!this.roleAnim) { cc.warn('[Player.initSkinShow] roleAnim is null, trying DFS resolve...');
+                try {
+                    var _dfsFindSkeletons = function (n, depth, out) {
+                        if (!n || depth > 10) return;
+                        try {
+                            var sk = n.getComponent(sp.Skeleton);
+                            if (sk) {
+                                var nm = (n.name || '').toLowerCase();
+                                var isGunLike = (nm.indexOf('gun') !== -1 || nm.indexOf('weapon') !== -1 || nm.indexOf('arm') !== -1);
+                                if (isGunLike) { if (!out.gun) out.gun = sk; }
+                                else { if (!out.role) out.role = sk; else if (!out.gun) out.gun = sk; }
+                            }
+                        } catch (ex) {}
+                        for (var i = 0; i < n.children.length; i++) _dfsFindSkeletons(n.children[i], depth + 1, out);
+                    };
+                    var out2 = { role: null, gun: null };
+                    _dfsFindSkeletons(this.node, 0, out2);
+                    if (out2.role) { this.roleAnim = out2.role; cc.log('[Player.initSkinShow] late-resolved roleAnim:', out2.role.node.name); }
+                    if (out2.gun  && !this.gunAnim)  { this.gunAnim  = out2.gun;  cc.log('[Player.initSkinShow] late-resolved gunAnim:',  out2.gun.node.name);  }
+                } catch (e) { cc.warn('[Player.initSkinShow] late-DFS err:', e); }
+            }
+            if (!this.roleAnim) { cc.warn('[Player.initSkinShow] ABORT: roleAnim still null after DFS (character will be invisible)'); return; }
+            if (!this.skinData) this.skinData = { skinname: 'default' };
+
+            // Make sure skeleton / anim nodes are visible & alive
+            try {
+                if (this.roleAnim.node) { this.roleAnim.node.active = true; this.roleAnim.node.opacity = 255; this.roleAnim.node.scaleX = 1; this.roleAnim.node.scaleY = 1; this.roleAnim.node.rotation = 0; }
+                if (this.roleAnim.node && this.roleAnim.node.parent) { this.roleAnim.node.parent.active = true; this.roleAnim.node.parent.opacity = 255; }
+                this.roleAnim.paused = false;
+            } catch (ex) {}
+
+            var choosedId = (GameApp.dataManager && GameApp.dataManager.userData) ? GameApp.dataManager.userData.choosedSkinId : 1;
+            if (choosedId == null || choosedId < 1) choosedId = 1;
+            if (choosedId < 21) {
+                var normalData = (GameApp.uiManager && GameApp.uiManager.normalSkinData) ? GameApp.uiManager.normalSkinData : null;
+                if (normalData) this.roleAnim.skeletonData = normalData;
+                else cc.warn('[Player.initSkinShow] normalSkinData missing, falling back to whatever skeletonData is bound');
+                if (this.skinData && this.skinData.skinname) {
+                    try { this.roleAnim.setSkin(this.skinData.skinname); } catch (e) { cc.warn('[Player.initSkinShow] setSkin failed:', this.skinData.skinname, e); }
+                }
+            } else {
+                var advIdx = choosedId - 21;
+                var advData = (GameApp.uiManager && GameApp.uiManager.advanceSkinDataGroup && GameApp.uiManager.advanceSkinDataGroup[advIdx]) ? GameApp.uiManager.advanceSkinDataGroup[advIdx] : null;
+                if (advData) this.roleAnim.skeletonData = advData;
+                else cc.warn('[Player.initSkinShow] advanceSkinDataGroup[' + advIdx + '] missing');
+            }
+            var animName = (choosedId < 21) ? 'await' : 'await_fight_1';
+            try { this.roleAnim.setAnimation(0, animName, true); }
+            catch (e) {
+                cc.warn('[Player.initSkinShow] setAnimation failed for anim=' + animName + ', fallback to first track:', e);
+                try {
+                    var tracks = this.roleAnim.skeletonData && this.roleAnim.skeletonData.skeletonJson ? Object.keys(this.roleAnim.skeletonData.skeletonJson.animations || {}) : [];
+                    if (tracks.length > 0) this.roleAnim.setAnimation(0, tracks[0], true);
+                } catch (ex) {}
+            }
+        } catch (e) { cc.error('[Player.initSkinShow] FATAL:', e); }
     },
     updatePlayerTopBarShow() {
         this.hpBar.progress = GameApp.dataManager.globalData.curHp / GameApp.dataManager.globalData.maxHp

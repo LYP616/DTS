@@ -167,6 +167,23 @@ cc.Class({
                 }
             } catch (e) { cc.warn('[LoginUI.start] pencil/share bind err:', e); }
 
+            // 6) Hide SHOP button (not implemented, per user request) — DFS hide all shop-named nodes
+            try {
+                var _hideShopDFS = function (n, d) {
+                    if (!n || d > 14) return;
+                    try {
+                        var nm = (n.name || '').toLowerCase();
+                        if (nm.indexOf('shop') !== -1) {
+                            try { n.active = false; n.opacity = 0; } catch (ex) {}
+                            try { var bt = n.getComponent(cc.Button); if (bt) bt.interactable = false; } catch (ex) {}
+                        }
+                    } catch (ex) {}
+                    for (var c = 0; c < n.children.length; c++) _hideShopDFS(n.children[c], d + 1);
+                };
+                _hideShopDFS(this.node, 0);
+                cc.log('[LoginUI.start] Hidden all nodes with name containing "shop" (per user request)');
+            } catch (e) { cc.warn('[LoginUI.start] SHOP hide err:', e); }
+
         } catch (e) {
             cc.error('[LoginUI.start] FATAL err (buttons may still work via individual bindings):', e);
         }
@@ -446,7 +463,12 @@ cc.Class({
     },
     shopBtnClick() {
         GameApp.audioManager.playEffect('click')
-        // [CLICK] debug toast removed (prod build)
+        // Shop feature not implemented yet — show friendly toast (fallback if hiding failed)
+        try {
+            if (GameApp.uiManager && GameApp.uiManager.showToast) {
+                GameApp.uiManager.showToast('Not available yet', null, 0)
+            }
+        } catch (e) {}
     },
     shareBtnClick() {
         GameApp.audioManager.playEffect('click')
