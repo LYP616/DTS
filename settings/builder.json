@@ -21,7 +21,7 @@
     "portrait": false,
     "upsideDown": false
   },
-  "packageName": "com.min.EatChicken",
+  "packageName": "com.mhhy.dts",
   "privateKey": "",
   "qqplay": {
     "REMOTE_SERVER_ROOT": "",
@@ -41,7 +41,7 @@
   "xxteaKey": "",
   "zipCompressJs": true,
   "android": {
-    "packageName": "com.min.EatChicken"
+    "packageName": "com.mhhy.dts"
   },
   "ios": {
     "packageName": "org.cocos2d.Path"

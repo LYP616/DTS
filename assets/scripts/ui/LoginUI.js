@@ -126,7 +126,7 @@ cc.Class({
             Utils.startRecord(function () {
                 GameApp.dataManager.changeRecordState(RecordState.RECORD)
             }, function (res) {
-                GameApp.uiManager.showToast("已到录屏最大时长!")
+                GameApp.uiManager.showToast("Reached max recording time!")
                 if (res.videoPath != null && res.videoPath != '') {
                     GameApp.dataManager.globalData.recordPath = res.videoPath
                     Utils.recorder.stop()
@@ -180,7 +180,7 @@ cc.Class({
     
     coinBtnClick() {
         if (window.wx) {
-            GameApp.uiManager.showToast("暂未开放！")
+            GameApp.uiManager.showToast("Coming Soon!")
             return
         }
 
@@ -193,16 +193,16 @@ cc.Class({
         if (window.tt) {
             Utils.addVideo("addVideo", function () { //看完了
                 self.onceClick = true
-                GameApp.uiManager.showToast("获得500金币")
+                GameApp.uiManager.showToast("Received 500 coins")
                 GameApp.dataManager.addCoin(500)
                 self.updateCoinShow()
             }, function (_info) { //没看完
                 self.onceClick = true
-                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("未看完视频！")
+                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not finished!")
             })
         } else {
             self.onceClick = true
-            GameApp.uiManager.showToast("非真机,获得500金币")
+            GameApp.uiManager.showToast("Not on device, received 500 coins")
             GameApp.dataManager.addCoin(500)
             self.updateCoinShow()
         }
@@ -230,10 +230,10 @@ cc.Class({
     shareBtnClick() {
         GameApp.audioManager.playEffect('click')
         Utils.shareFromHomePage(() => {
-            GameApp.uiManager.showToast("感谢您的支持，赠送50金币")
+            GameApp.uiManager.showToast("Thanks for your support! 50 coins gift")
             GameApp.dataManager.addCoin(50)
         }, () => {
-            GameApp.uiManager.showToast("分享失败!")
+            GameApp.uiManager.showToast("Share failed!")
         })
     },
     moreGameBtnClick() {

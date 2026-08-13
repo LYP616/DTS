@@ -3375,8 +3375,8 @@
       }
     ],
     "_useOriginalSize": true,
-    "_string": "武器名",
-    "_N$string": "武器名",
+    "_string": "Weapon Name",
+    "_N$string": "Weapon Name",
     "_fontSize": 30,
     "_lineHeight": 30,
     "_enableWrapText": true,

@@ -120,10 +120,10 @@ cc.Class({
             var arr1 = [1, 2, 1, 2, 1, 2, 1] //物品表
             var arr2 = [50, 5, 50, 5, 100, 5, 500] //数量表
             if (arr1[this.dailyGotNum] == 1) {
-                GameApp.uiManager.showToast("获得金币*" + arr2[this.dailyGotNum])
+                GameApp.uiManager.showToast("Received " + arr2[this.dailyGotNum] + " coins")
                 GameApp.dataManager.addCoin(arr2[this.dailyGotNum])
             } else if (arr1[this.dailyGotNum] == 2) {
-                GameApp.uiManager.showToast("获得<color=#faf80d>" + GameApp.dataManager.getSkinDataById(27).name + "</color> 碎片*" + arr2[this.dailyGotNum]);
+                GameApp.uiManager.showToast("Received <color=#faf80d>" + GameApp.dataManager.getSkinDataById(27).name + "</color> shards x" + arr2[this.dailyGotNum]);
                 GameApp.dataManager.addPieceNum(27, arr2[this.dailyGotNum])
             }
 

@@ -75,7 +75,7 @@ cc.Class({
     },
     rewardBtnClick() {
         if (window.wx) {
-            GameApp.uiManager.showToast("暂未开放！")
+            GameApp.uiManager.showToast("Coming Soon!")
             return
         }
         if (!this.onceClick) return;
@@ -95,7 +95,7 @@ cc.Class({
                 }, false)
             }, function (_info) { //没看完
                 self.onceClick = true
-                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("未看完视频！")
+                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not finished!")
             })
         } else {
             self.onceClick = true
@@ -128,7 +128,7 @@ cc.Class({
         }
         if (GameApp.dataManager.globalData.recordTimer < 3) {
             self.onceClick = true
-            GameApp.uiManager.showToast("录屏时间小于3秒!")
+            GameApp.uiManager.showToast("Recording too short (min 3s)!")
             // console.log("请过一会儿再分享")
             return;
         } else {

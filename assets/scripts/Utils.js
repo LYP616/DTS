@@ -15,13 +15,13 @@ let vedioIdTab = {
 const baseurl = "https://ecwx-1257044218.cos.ap-chengdu.myqcloud.com/"
 const shareImgUrl = baseurl + "bingoballshare.jpg"// "http://img5.imgtn.bdimg.com/it/u=2001547842,1349217893&fm=26&gp=0.jpg"
 const shareTxts = [
-	{ idx: 1, txt: "他拿起喷子一梭子就给我带走了。。。" },
-	{ idx: 2, txt: "老板有没有加特林，哒哒哒冒蓝火那种" },
-	{ idx: 3, txt: "鸡吃撑了，歇会儿" },
-	{ idx: 4, txt: "这里的妹子真Q弹，就是她了！" },
+	{ idx: 1, txt: "He took a shotgun and took me out with one burst..." },
+	{ idx: 2, txt: "Boss, do you have a minigun? The one with blue flames, rat-tat-tat" },
+	{ idx: 3, txt: "Ate too much chicken, taking a break" },
+	{ idx: 4, txt: "The girls here are so bouncy, that's the one!" },
 ]
 util._getShareObject = function (from, _callSuccess, _callFailed) {
-	let title = "史上最难的游戏，玩过的人都说春运抢票不算难！"
+	let title = "The hardest game ever! Players say it makes ticket grabbing look easy!"
 	let query = null
 	let desc = null
 	let obj = Tools.getRandomElement(shareTxts)
@@ -55,7 +55,7 @@ util.shareFromHomePage = function (_callSuccess, _callFailed) {
 util.shareRecord = function (path, _callSuccess, _callFailed) {
 	if (window.tt) {
 		// tt.shareAppMessage(util._getShareObject("home_page"))
-		let title = "史上最难的游戏，玩过的人都说春运抢票不算难！"
+		let title = "The hardest game ever! Players say it makes ticket grabbing look easy!"
 		let query = null
 		let desc = null
 		let obj = Tools.getRandomElement(shareTxts)
@@ -72,7 +72,7 @@ util.shareRecord = function (path, _callSuccess, _callFailed) {
 			query: query,
 			extra: {
 				videoPath: path, // 换成录屏得到的视频地址
-				videoTopics: ['全民刺激吃鸡', '小游戏'],
+				videoTopics: ['Battle Royale', 'Mini Game'],
 				createChallenge: true
 			},
 			success() {
@@ -226,9 +226,9 @@ util.addVideo = function (_id, _callSuccess, _callFailed) {
 	util.vedioAd.errorFunc = function (err) {
 		console.log(err)
 		if (err.errCode == 1004) {
-			_callSuccess && _callSuccess("无可观看视频");
+			_callSuccess && _callSuccess("No videos available");
 		} else {
-			_callSuccess && _callSuccess("视频服务器错误");
+			_callSuccess && _callSuccess("Video server error");
 		}
 	};
 	util.vedioAd.onError(util.vedioAd.errorFunc);

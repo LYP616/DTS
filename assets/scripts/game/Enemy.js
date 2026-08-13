@@ -698,7 +698,7 @@ cc.Class({
                     GameApp.audioManager.playEffect('kill' + soundIndex, 0.5)
                     GameApp.uiManager.showToast(_belongName, null, killNum)
                 } else {
-                    GameApp.uiManager.showToast(_belongName + " 击杀了 " + this.thisName)
+                    GameApp.uiManager.showToast(_belongName + " killed " + this.thisName)
                 }
                 //任务相关
                 if (_belongIndex == 1) {

@@ -809,8 +809,8 @@
       }
     ],
     "_useOriginalSize": true,
-    "_string": "玩家名字",
-    "_N$string": "玩家名字",
+    "_string": "Player Name",
+    "_N$string": "Player Name",
     "_fontSize": 35,
     "_lineHeight": 40,
     "_enableWrapText": true,
@@ -3236,8 +3236,8 @@
       }
     ],
     "_useOriginalSize": true,
-    "_string": "领取奖励",
-    "_N$string": "领取奖励",
+    "_string": "Claim Reward",
+    "_N$string": "Claim Reward",
     "_fontSize": 30,
     "_lineHeight": 30,
     "_enableWrapText": true,
@@ -3650,8 +3650,8 @@
       }
     ],
     "_useOriginalSize": false,
-    "_string": "分享录屏",
-    "_N$string": "分享录屏",
+    "_string": "Share Video",
+    "_N$string": "Share Video",
     "_fontSize": 40,
     "_lineHeight": 40,
     "_enableWrapText": true,

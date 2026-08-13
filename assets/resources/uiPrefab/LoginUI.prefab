@@ -613,7 +613,7 @@
         "__id__": 15
       }
     ],
-    "_active": true,
+    "_active": false,
     "_components": [
       {
         "__id__": 18
@@ -1416,8 +1416,8 @@
       }
     ],
     "_useOriginalSize": true,
-    "_string": "菠萝吹雪",
-    "_N$string": "菠萝吹雪",
+    "_string": "Pineapple",
+    "_N$string": "Pineapple",
     "_fontSize": 28,
     "_lineHeight": 30,
     "_enableWrapText": false,
@@ -1542,8 +1542,8 @@
       }
     ],
     "_useOriginalSize": true,
-    "_string": "菠萝吹雪",
-    "_N$string": "菠萝吹雪",
+    "_string": "Pineapple",
+    "_N$string": "Pineapple",
     "_fontSize": 28,
     "_lineHeight": 30,
     "_enableWrapText": false,
@@ -1823,7 +1823,7 @@
     },
     "_enabled": false,
     "_useOriginalSize": true,
-    "_string": "菠萝吹雪",
+    "_string": "Pineapple",
     "returnType": 1,
     "maxLength": 4,
     "_tabIndex": 0,
@@ -2317,8 +2317,8 @@
       }
     ],
     "_useOriginalSize": true,
-    "_string": "分享加金币",
-    "_N$string": "分享加金币",
+    "_string": "Share for Coins",
+    "_N$string": "Share for Coins",
     "_fontSize": 20,
     "_lineHeight": 20,
     "_enableWrapText": true,
@@ -4951,8 +4951,8 @@
       }
     ],
     "_useOriginalSize": false,
-    "_string": "火爆推荐",
-    "_N$string": "火爆推荐",
+    "_string": "Hot Picks",
+    "_N$string": "Hot Picks",
     "_fontSize": 25,
     "_lineHeight": 30,
     "_enableWrapText": true,

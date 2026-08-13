@@ -50,57 +50,57 @@ window.ItemAttr = [
     [
         {
             attr: 0.1,
-            des: "伤害+10%"
+            des: "Damage +10%"
         },
         {
             attr: 0.2,
-            des: "伤害+20%"
+            des: "Damage +20%"
         },
         {
             attr: 0.3,
-            des: "伤害+30%"
+            des: "Damage +30%"
         }
     ],
     [
         {
             attr: 0.1,
-            des: "减伤+10%"
+            des: "Damage Reduction +10%"
         },
         {
             attr: 0.2,
-            des: "减伤+20%"
+            des: "Damage Reduction +20%"
         },
         {
             attr: 0.3,
-            des: "减伤+30%"
+            des: "Damage Reduction +30%"
         }
     ],
     [
         {
             attr: 0.1,
-            des: "移速+10%"
+            des: "Move Speed +10%"
         },
         {
             attr: 0.2,
-            des: "移速+20%"
+            des: "Move Speed +20%"
         },
         {
             attr: 0.3,
-            des: "移速+30%"
+            des: "Move Speed +30%"
         }
     ],
     [
         {
             attr: 1,
-            des: "暴击+10%"
+            des: "Crit +10%"
         },
         {
             attr: 2,
-            des: "暴击+20%"
+            des: "Crit +20%"
         },
         {
             attr: 3,
-            des: "暴击+30%"
+            des: "Crit +30%"
         }
     ]
 ];

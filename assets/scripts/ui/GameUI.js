@@ -113,7 +113,7 @@ cc.Class({
         GameApp.uiManager.showGame('GameMap', (node) => {
             node.getComponent("GameMap").init(_chooseType, _bili, _speedUpJump)
         })
-        GameApp.uiManager.showToast("落地后请尽快寻找枪械")
+        GameApp.uiManager.showToast("Find a weapon quickly after landing")
 
     },
 
@@ -206,7 +206,7 @@ cc.Class({
             this.gasNodeUI.children[0].active = true
             this.gasNodeUI.children[1].active = true
             this.gasNodeUI.children[2].active = false
-            this.gasNodeUI.children[3].getComponent(cc.RichText).string = "毒气倒计时"
+            this.gasNodeUI.children[3].getComponent(cc.RichText).string = "Poison Gas Countdown"
             this.gasNodeUI.active = true
             this.safeNode.children[0].active = true
             this.safeNode.children[0].width = this.safeNode.children[0].height = this.safeCircle + 5
@@ -228,13 +228,13 @@ cc.Class({
         }
     },
     refreshCircleAndCD(dt) {
-        this.gasNodeUI.children[0].getComponent(cc.RichText).string = Math.floor(this._gasCountDownTimer) + "秒"
+        this.gasNodeUI.children[0].getComponent(cc.RichText).string = Math.floor(this._gasCountDownTimer) + "s"
         if (this._gasCountDownTimer < 0) {
 
             this.gasNodeUI.children[0].active = false
             this.gasNodeUI.children[1].active = false
             this.gasNodeUI.children[2].active = true
-            this.gasNodeUI.children[3].getComponent(cc.RichText).string = "<color=#0fffff>毒气正在扩散</color>"
+            this.gasNodeUI.children[3].getComponent(cc.RichText).string = "<color=#0fffff>Poison gas is spreading</color>"
             GameApp.audioManager.playEffect('noticeGasDiffusion')
             this.gasNodeUI.children[2].runAction(cc.sequence(cc.fadeOut(0.3), cc.fadeIn(0.5)).repeatForever())
             this._gasState = 2
@@ -347,7 +347,7 @@ cc.Class({
                     rank: _rank + 1,
                     item: ItemAttr[element][_rank],
                 }
-                this.boxAttrNodeGroup[element].children[0].getComponent(cc.Label).string = param.rank + "级"
+                this.boxAttrNodeGroup[element].children[0].getComponent(cc.Label).string = "Lv." + param.rank
                 this.boxAttrNodeGroup[element].children[1].getComponent(cc.Label).string = param.item.des
                 this.boxAttrNodeGroup[element].children[2].runAction(cc.rotateBy(0.2, 90).repeatForever())
                 this.boxAttrNodeGroup[element].active = true
@@ -370,7 +370,7 @@ cc.Class({
             if (arr[i] == null) {
                 this.equipAttrNodeGroup[i].active = false
             } else {
-                this.equipAttrNodeGroup[i].children[0].getComponent(cc.Label).string = arr[i].rank + "级"
+                this.equipAttrNodeGroup[i].children[0].getComponent(cc.Label).string = "Lv." + arr[i].rank
                 this.equipAttrNodeGroup[i].children[1].getComponent(cc.Label).string = arr[i].item.des
                 this.equipAttrNodeGroup[i].active = true
             }
@@ -417,7 +417,7 @@ cc.Class({
                 })
             }
         }
-        this.allRoleNumUI.string = theRank + "人存活"
+        this.allRoleNumUI.string = theRank + " alive"
     },
     updateMipmapPlayer(event) {
         this.mipmapNode.children[2].setPosition(event)
@@ -450,7 +450,7 @@ cc.Class({
     },
     flashBtnClick() {
         if (this._flashInCD) {
-            GameApp.uiManager.showToast("技能正在冷却中")
+            GameApp.uiManager.showToast("Skill is on cooldown")
         } else {
             this.tipNode.active = false
             GameApp.eventManager.emit(EventNames.EVENT_FLASH)
@@ -463,7 +463,7 @@ cc.Class({
     healthBtnClick() {
         GameApp.audioManager.playEffect('click')
         if (this._healthInCD) {
-            GameApp.uiManager.showToast("技能正在冷却中")
+            GameApp.uiManager.showToast("Skill is on cooldown")
         } else {
             GameApp.eventManager.emit(EventNames.EVENT_RESUME_HEALTH)
             this.healthBtn.children[0].active = false

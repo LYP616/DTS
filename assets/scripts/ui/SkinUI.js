@@ -39,7 +39,7 @@ cc.Class({
     },
     coinBtnClick() {
         if (window.wx) {
-            GameApp.uiManager.showToast("暂未开放！")
+            GameApp.uiManager.showToast("Coming Soon!")
             return
         }
         if (!this.onceClick) return;
@@ -50,16 +50,16 @@ cc.Class({
         if (window.tt) {
             Utils.addVideo("addVideo", function () { //看完了
                 self.onceClick = true
-                GameApp.uiManager.showToast("获得500金币")
+                GameApp.uiManager.showToast("Received 500 coins")
                 GameApp.dataManager.addCoin(500)
                 self.updateCoinShow()
             }, function (_info) { //没看完
                 self.onceClick = true
-                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("未看完视频！")
+                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not finished!")
             })
         } else {
             self.onceClick = true
-            GameApp.uiManager.showToast("非真机,获得500金币")
+            GameApp.uiManager.showToast("Not on device, received 500 coins")
             GameApp.dataManager.addCoin(500)
             self.updateCoinShow()
         }
