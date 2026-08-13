@@ -858,8 +858,8 @@
       }
     ],
     "_useOriginalSize": true,
-    "_string": "Matches",
-    "_N$string": "Matches",
+    "_string": "Total Games",
+    "_N$string": "Total Games",
     "_fontSize": 24,
     "_lineHeight": 25,
     "_enableWrapText": true,
@@ -1740,8 +1740,8 @@
       }
     ],
     "_useOriginalSize": true,
-    "_string": "Best Kills",
-    "_N$string": "Best Kills",
+    "_string": "Most Kills",
+    "_N$string": "Most Kills",
     "_fontSize": 24,
     "_lineHeight": 25,
     "_enableWrapText": true,
@@ -1866,8 +1866,8 @@
       }
     ],
     "_useOriginalSize": true,
-    "_string": "Avg Survival",
-    "_N$string": "Avg Survival",
+    "_string": "Avg Survival Time",
+    "_N$string": "Avg Survival Time",
     "_fontSize": 24,
     "_lineHeight": 25,
     "_enableWrapText": true,

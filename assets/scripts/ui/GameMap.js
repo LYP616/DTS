@@ -370,44 +370,6 @@ cc.Class({
         GameApp.uiManager.showGameObject('Player', (node) => {
             // GameApp.dataManager.globalData.allRoleArr.push(node)
             node.setPosition(landUpPos)
-
-            // ---------- Fight visibility guard (player invisible bug fix) ----------
-            try {
-                node.active = true;
-                node.opacity = 255;
-                node.stopAllActions();
-                // Force all Skeleton children visible (prefab link may break in JSB)
-                try {
-                    var _dfsVisible = function(n, d) {
-                        if (!n || d > 10) return;
-                        try {
-                            n.active = true; n.opacity = 255;
-                            try { n.group = 'default'; } catch (ex) {}
-                            if (n.scaleX === 0 || Math.abs(n.scaleX) > 1e6) n.scaleX = 1;
-                            if (n.scaleY === 0 || Math.abs(n.scaleY) > 1e6) n.scaleY = 1;
-                            var ske = n.getComponent(sp.Skeleton);
-                            if (ske) { ske.paused = false; try { if (ske.skeletonData) { var t = ske.skeletonData.skeletonJson; if (t && t.animations) { var ks = Object.keys(t.animations); if (ks.length) ske.setAnimation(0, ks[0], true); } } } catch (ex2) {} }
-                        } catch (ex) {}
-                        for (var i = 0; i < n.children.length; i++) _dfsVisible(n.children[i], d + 1);
-                    };
-                    _dfsVisible(node, 0);
-                } catch (ex) {}
-                // Make sure a camera on Canvas exists with correct cullingMask (if fight scene lacks UICamera)
-                try {
-                    var cvs = null;
-                    try { if (GameApp && GameApp.uiManager && GameApp.uiManager.node) cvs = GameApp.uiManager.node; } catch (ex) {}
-                    if (!cvs && cc && cc.director && cc.director.getScene) { var s = cc.director.getScene(); if (s) for (var ci = 0; ci < s.children.length; ci++) if (s.children[ci].getComponent(cc.Canvas)) { cvs = s.children[ci]; break; } }
-                    if (cvs) {
-                        var cam = cvs.getComponent(cc.Camera);
-                        if (!cam) { cam = cvs.addComponent(cc.Camera); }
-                        try { cam.cullingMask = 0xFFFFFFFF; } catch (ex) {}
-                        try { cam.clearFlags = 0; } catch (ex) {}
-                        try { cam.depth = 2; } catch (ex) {}
-                    }
-                } catch (ex) {}
-            } catch (e) { cc.warn('[GameMap.showPlayer] visibility guard err:', e); }
-            // -----------------------------------------------------------------------
-
             var c = node.getComponent("Player")
             GameApp.uiManager.getUI("GameUI").getComponent("GameUI").joystick.getComponent("Joystick").player = c
             c.init()
