@@ -9,7 +9,9 @@ cc.Class({
 
     onLoad() {
         this.node.runAction(cc.sequence(cc.delayTime(2), cc.callFunc(() => {
-            GameApp.uiManager.showUI("LoginUI")
+            if (GameApp && GameApp.uiManager && typeof GameApp.uiManager.showUI === 'function') {
+                GameApp.uiManager.showUI("LoginUI")
+            }
         })))
     },
 

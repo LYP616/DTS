@@ -1,5 +1,6 @@
 {
-    "WeaponData": [{
+    "WeaponData": [
+        {
             "weaponid": 1002,
             "name": "Shotgun",
             "clipnum": 8,
@@ -42,7 +43,8 @@
             "shootdelay": 1.0,
             "reloaddelay": 1.5,
             "power": 8
-        }, {
+        },
+        {
             "weaponid": 1103,
             "name": "AK47",
             "clipnum": 35,
@@ -52,7 +54,8 @@
             "shootdelay": 0.3,
             "reloaddelay": 1.5,
             "power": 5
-        }, {
+        },
+        {
             "weaponid": 1105,
             "name": "Kar98K",
             "clipnum": 15,
