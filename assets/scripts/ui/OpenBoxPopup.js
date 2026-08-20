@@ -72,8 +72,8 @@ cc.Class({
             self.onceClick = true
             GameApp.dataManager.addPlayedVideoNum()
             switch (self._itemType) {
-                case 1: GameApp.dataManager.addCoin(self._itemNum); GameApp.uiManager.showToast("获得金币*" + self._itemNum * 2); break;
-                case 2: GameApp.dataManager.addPieceNum(self._pieceIndex, self._itemNum); GameApp.uiManager.showToast("获得<color=#faf80d>" + GameApp.dataManager.getSkinDataById(self._pieceIndex).name + "</color> 碎片*" + self._itemNum * 2); break;
+                case 1: GameApp.dataManager.addCoin(self._itemNum); GameApp.uiManager.showToast("Obtained Coins*" + self._itemNum * 2); break;
+                case 2: GameApp.dataManager.addPieceNum(self._pieceIndex, self._itemNum); GameApp.uiManager.showToast("Obtained<color=#faf80d>" + GameApp.dataManager.getSkinDataById(self._pieceIndex).name + "</color> Fragment*" + self._itemNum * 2); break;
             }
             GameApp.uiManager.closePopup("OpenBoxPopup")
         }

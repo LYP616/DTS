@@ -98,7 +98,7 @@ cc.Class({
                     this.page1.children[i].children[1].children[2].active = true
                     break
             }
-        }
+ }
     },
     updateActivityTask() {
         for (var i in this.activityTaskNum) {
