@@ -289,6 +289,11 @@ cc.Class({
         this.userData.playerName = _name
         this.save()
     },
+    normalizePlayerName() {
+        if (!this.userData.playerName || /[\u4e00-\u9fff]/.test(this.userData.playerName)) {
+            this.setPlayerName(Tools.getRandomElement(this.globalData.playerNameArr))
+        }
+    },
     addCoin(_num) {
         this.userData.coinNum += _num
         GameApp.eventManager.emit(EventNames.EVENT_UPDATE_COIN_SHOW)

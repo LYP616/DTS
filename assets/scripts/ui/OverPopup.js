@@ -27,10 +27,24 @@ cc.Class({
 
     onLoad() {
         // Utils.addInsertAd("addInsertAd")
+        this.normalizeResultFontSizes()
         this.node.runAction(cc.sequence(cc.delayTime(3), cc.callFunc(() => {
             this.homeBtnNode.active = true
         })))
         Tools.scaleUpAndDowm(this.rewardBtnNode.node)
+    },
+    normalizeResultFontSizes() {
+        var primaryLabels = [this.rankUI, this.killUI, this.allRewardUI]
+        primaryLabels.forEach(function (label) {
+            label.fontSize = 44
+            label.lineHeight = 44
+        })
+
+        var secondaryLabels = [this.rankRewardUI, this.killRewardUI]
+        secondaryLabels.forEach(function (label) {
+            label.fontSize = 30
+            label.lineHeight = 30
+        })
     },
     init(_isWin, rank) {
         if (_isWin) {

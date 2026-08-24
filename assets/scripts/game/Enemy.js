@@ -662,10 +662,10 @@ cc.Class({
             _power -= _isDef
             var str = "<color=red>-" + _power + "</color>"
             if (_isCrit) {
-                str = "<color=red>暴击-" + _power + "</color>"
+                str = "<color=red>CRIT -" + _power + "</color>"
             }
             if (_isDef) {
-                str += "<color=#0fffff>减伤" + _isDef + "</color>"
+                str += "<color=#0fffff> DEF -" + _isDef + "</color>"
             }
             node.getComponent(cc.RichText).string = "<b>" + str + "</b>"
 
@@ -685,9 +685,9 @@ cc.Class({
             this._pbc.enabled = false
             this._isDie = true
             if (_belongIndex == -1) {
-                GameApp.uiManager.showToast(this.thisName + " 被毒出局")
+                GameApp.uiManager.showToast(this.thisName + " was eliminated by poison gas")
             } else if (_belongIndex == -2) {
-                GameApp.uiManager.showToast(this.thisName + " 被轰炸出局")
+                GameApp.uiManager.showToast(this.thisName + " was eliminated by bombing")
             } else {
                 var killNum = GameApp.dataManager.addKillNum(_belongIndex, _belongName)
                 if (_belongName == GameApp.dataManager.userData.playerName) {

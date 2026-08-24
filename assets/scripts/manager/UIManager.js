@@ -85,6 +85,7 @@ cc.Class({
                 GameApp.dataManager.userData = JSON.parse(userData);
                 //console.log(GameApp.dataManager.userData);
             }
+            GameApp.dataManager.normalizePlayerName();
             this.showUI("LoginUI")
         }.bind(this))
     },
