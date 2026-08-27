@@ -5,6 +5,16 @@ window.WS_SERVERS = {
     RELEASE: "",
 };
 
+// HTTP服务器配置
+window.HTTP_SERVERS = {
+    TEST: "http://localhost:8080",
+    INSPECT: "",
+    RELEASE: "",
+};
+
+// Google OAuth配置
+window.GOOGLE_CLIENT_ID = "932357160387-ljqb3cdker0d3fb1p7g02dlidia2dnvp.apps.googleusercontent.com";
+
 const servers = {
     TEST: 'TEST',
     INSPECT: 'INSPECT',

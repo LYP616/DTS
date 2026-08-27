@@ -15,12 +15,19 @@ cc.Class({
         spriteIndex: 0,
         activityBtnNode: cc.Node,
         originActivityBtnPos: null,
+        googleLoginBtn: cc.Node,
+        loginStatusLabel: cc.Label,
     },
 
 
     onLoad() {
         GameApp.eventManager.on(EventNames.EVENT_SHOW_ACTIVITYBTN, this.showActivityBtn.bind(this))
         GameApp.eventManager.on(EventNames.EVENT_UPDATE_COIN_SHOW, this.updateCoinShow.bind(this))
+
+        // 检查是否已登录
+        this.checkLoginState()
+
+        GameApp.dataManager.initSomeAttr()
 
         // if (window.tt) {
         //     const systemInfo = tt.getSystemInfoSync();
@@ -275,5 +282,106 @@ cc.Class({
         this.activityBtnNode.stopAllActions()
         this.activityBtnNode.runAction(cc.moveTo(0.2, this.originActivityBtnPos))
         GameApp.uiManager.showPopup("ActivityPopup")
+    },
+
+    /**
+     * Google登录按钮点击
+     */
+    googleLoginBtnClick() {
+        GameApp.audioManager.playEffect('click');
+        
+        if (this.loginStatusLabel) {
+            this.loginStatusLabel.string = "登录中...";
+        }
+        
+        // 调用Google登录
+        GameApp.googleLoginManager.signIn(
+            (result) => {
+                console.log("Google login success:", result);
+                
+                // 发送登录请求到服务器
+                GameApp.httpManager.googleLogin(
+                    result.idToken,
+                    (userData) => {
+                        console.log("Server login success:", userData);
+                        
+                        // 保存登录状态
+                        cc.sys.localStorage.setItem("EatChicken_IsGoogleLogin", "true");
+                        
+                        if (this.loginStatusLabel) {
+                            this.loginStatusLabel.string = "登录成功!";
+                        }
+                        
+                        // 更新用户信息
+                        if (userData.name) {
+                            GameApp.dataManager.setPlayerName(userData.name);
+                            this.updateNameShow();
+                        }
+                        
+                        // 延迟后进入游戏
+                        setTimeout(() => {
+                            this.soloBtnClick();
+                        }, 1000);
+                    },
+                    (error) => {
+                        console.error("Server login failed:", error);
+                        if (this.loginStatusLabel) {
+                            this.loginStatusLabel.string = "登录失败，请重试";
+                        }
+                        GameApp.uiManager.showToast("登录失败: " + error);
+                    }
+                );
+            },
+            (error) => {
+                console.error("Google login failed:", error);
+                if (this.loginStatusLabel) {
+                    this.loginStatusLabel.string = "Google登录失败";
+                }
+                GameApp.uiManager.showToast("Google登录失败: " + error);
+            }
+        );
+    },
+
+    /**
+     * 检查登录状态
+     */
+    checkLoginState() {
+        const isGoogleLogin = cc.sys.localStorage.getItem("EatChicken_IsGoogleLogin");
+        const token = cc.sys.localStorage.getItem("EatChicken_Token");
+        
+        if (isGoogleLogin === "true" && token) {
+            // 已登录，验证token
+            GameApp.httpManager.getUserInfo(
+                (userData) => {
+                    console.log("Auto login success:", userData);
+                    if (this.loginStatusLabel) {
+                        this.loginStatusLabel.string = "欢迎回来, " + (userData.name || "玩家");
+                    }
+                    // 更新用户信息
+                    if (userData.name) {
+                        GameApp.dataManager.setPlayerName(userData.name);
+                        this.updateNameShow();
+                    }
+                    if (userData.coin_num !== undefined) {
+                        GameApp.dataManager.userData.coinNum = userData.coin_num;
+                        this.updateCoinShow();
+                    }
+                },
+                (error) => {
+                    console.log("Token expired, need re-login");
+                    if (this.loginStatusLabel) {
+                        this.loginStatusLabel.string = "请重新登录";
+                    }
+                    // token过期，清除登录状态
+                    GameApp.httpManager.clearToken();
+                    cc.sys.localStorage.removeItem("EatChicken_IsGoogleLogin");
+                }
+            );
+        } else {
+            // 未登录
+            if (this.loginStatusLabel) {
+                this.loginStatusLabel.string = "点击Google登录";
+            }
+        }
     },
 });

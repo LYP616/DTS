@@ -2,34 +2,37 @@ const AudioManager = require('AudioManager');
 const UIManager = require('UIManager');
 const DataManager = require('DataManager');
 const EventManager = require('EventManager');
+const HttpManager = require('HttpManager');
+const GoogleLoginManager = require('GoogleLoginManager');
 
 let GameApp = cc.Class({
     properties: {
         eventManager: EventManager,
         dataManager: DataManager,
         audioManager: AudioManager,
-        // httpManager: HttpManager,
-        // socketManager: SocketManager,
+        httpManager: HttpManager,
+        googleLoginManager: GoogleLoginManager,
         uiManager: UIManager,
-
     },
 
     ctor() {
         this.eventManager = new EventManager();
         this.dataManager = new DataManager();
         this.audioManager = new AudioManager();
-        // this.httpManager = new HttpManager();
-        // this.socketManager = new SocketManager();
+        this.httpManager = new HttpManager();
+        this.googleLoginManager = new GoogleLoginManager();
         this.uiManager = null;
-        // this.protocol = require("Protocol");
     },
 
     Start() {
-        // this.protocol.Initialize();
-        // cc.debug.setDisplayStats(false);   // 关闭Creator调试的时候左下角的fps面板
-        // var manager = cc.director.getCollisionManager();  // 获取碰撞检测类
-        // manager.enabled = true   //开启碰撞检测
-        // manager.enabledDebugDraw = true //显示碰撞检测区域
+        // 初始化Google登录
+        this.googleLoginManager.init((success) => {
+            if (success) {
+                console.log('Google Sign-In initialized');
+            } else {
+                console.error('Failed to initialize Google Sign-In');
+            }
+        });
     },
 });
 if (!CC_EDITOR) {

@@ -86,8 +86,204 @@ cc.Class({
                 //console.log(GameApp.dataManager.userData);
             }
             GameApp.dataManager.normalizePlayerName();
-            this.showUI("LoginUI")
+            this.showSplashLogin()
         }.bind(this))
+    },
+
+    showSplashLogin() {
+        this.splashUI.active = true;
+        this.setSplashLoginStatus("Continue with your Google account");
+        this.createSplashGoogleLoginButton();
+    },
+
+    createSplashGoogleLoginButton() {
+        let oldBtn = this.splashUI.getChildByName("GoogleLoginBtn");
+        if (oldBtn) {
+            oldBtn.active = true;
+            return;
+        }
+
+        let btnNode = new cc.Node("GoogleLoginBtn");
+        btnNode.width = 360;
+        btnNode.height = 68;
+        btnNode.setPosition(0, -150);
+        btnNode.color = cc.Color.WHITE;
+        this.splashUI.addChild(btnNode);
+
+        let shadowNode = new cc.Node("Shadow");
+        shadowNode.width = 360;
+        shadowNode.height = 68;
+        shadowNode.setPosition(0, -5);
+        shadowNode.opacity = 70;
+        btnNode.addChild(shadowNode);
+
+        let shadow = shadowNode.addComponent(cc.Graphics);
+        shadow.fillColor = new cc.Color(0, 0, 0, 255);
+        shadow.roundRect(-180, -34, 360, 68, 8);
+        shadow.fill();
+
+        let bgNode = new cc.Node("Background");
+        bgNode.width = 360;
+        bgNode.height = 68;
+        btnNode.addChild(bgNode);
+
+        let bg = bgNode.addComponent(cc.Graphics);
+        bg.fillColor = cc.Color.WHITE;
+        bg.strokeColor = new cc.Color(218, 220, 224, 255);
+        bg.lineWidth = 1;
+        bg.roundRect(-180, -34, 360, 68, 8);
+        bg.fill();
+        bg.stroke();
+
+        let googleMark = new cc.Node("GoogleMark");
+        googleMark.width = 40;
+        googleMark.height = 40;
+        googleMark.setPosition(-132, 0);
+        btnNode.addChild(googleMark);
+
+        let mark = googleMark.addComponent(cc.Graphics);
+        mark.lineCap = cc.Graphics.LineCap.ROUND;
+        mark.lineWidth = 5;
+        mark.strokeColor = new cc.Color(66, 133, 244, 255);
+        mark.arc(0, 0, 13, -Math.PI / 5, Math.PI / 3, false);
+        mark.stroke();
+        mark.strokeColor = new cc.Color(52, 168, 83, 255);
+        mark.arc(0, 0, 13, Math.PI / 3, Math.PI, false);
+        mark.stroke();
+        mark.strokeColor = new cc.Color(251, 188, 5, 255);
+        mark.arc(0, 0, 13, Math.PI, Math.PI * 1.28, false);
+        mark.stroke();
+        mark.strokeColor = new cc.Color(234, 67, 53, 255);
+        mark.arc(0, 0, 13, Math.PI * 1.28, Math.PI * 1.8, false);
+        mark.stroke();
+        mark.strokeColor = new cc.Color(66, 133, 244, 255);
+        mark.moveTo(2, 0);
+        mark.lineTo(15, 0);
+        mark.lineTo(15, -1);
+        mark.stroke();
+
+        let dividerNode = new cc.Node("Divider");
+        dividerNode.width = 1;
+        dividerNode.height = 36;
+        dividerNode.setPosition(-92, 0);
+        btnNode.addChild(dividerNode);
+
+        let divider = dividerNode.addComponent(cc.Graphics);
+        divider.strokeColor = new cc.Color(232, 234, 237, 255);
+        divider.lineWidth = 1;
+        divider.moveTo(0, -18);
+        divider.lineTo(0, 18);
+        divider.stroke();
+
+        let labelNode = new cc.Node("Label");
+        labelNode.width = 245;
+        labelNode.height = 40;
+        labelNode.setPosition(35, 0);
+        btnNode.addChild(labelNode);
+
+        let label = labelNode.addComponent(cc.Label);
+        label.string = "Sign in with Google";
+        label.fontSize = 24;
+        label.lineHeight = 40;
+        label.horizontalAlign = cc.Label.HorizontalAlign.CENTER;
+        label.verticalAlign = cc.Label.VerticalAlign.CENTER;
+        labelNode.color = new cc.Color(32, 33, 36, 255);
+
+        let button = btnNode.addComponent(cc.Button);
+        button.transition = cc.Button.Transition.SCALE;
+        button.zoomScale = 0.98;
+        button.duration = 0.06;
+
+        btnNode.on("click", this.onSplashGoogleLoginClick, this);
+        btnNode.opacity = 0;
+        btnNode.setScale(0.96);
+        btnNode.runAction(cc.spawn(cc.fadeIn(0.25), cc.scaleTo(0.25, 1).easing(cc.easeBackOut())));
+    },
+
+    setSplashLoginStatus(text) {
+        let statusNode = this.splashUI.getChildByName("LoginStatusLabel");
+        if (!statusNode) {
+            statusNode = new cc.Node("LoginStatusLabel");
+            statusNode.width = 520;
+            statusNode.height = 30;
+            statusNode.setPosition(0, -208);
+            this.splashUI.addChild(statusNode);
+
+            let label = statusNode.addComponent(cc.Label);
+            label.fontSize = 18;
+            label.lineHeight = 28;
+            label.horizontalAlign = cc.Label.HorizontalAlign.CENTER;
+            label.verticalAlign = cc.Label.VerticalAlign.CENTER;
+            statusNode.opacity = 210;
+            statusNode.color = new cc.Color(245, 247, 250, 255);
+        }
+
+        statusNode.getComponent(cc.Label).string = text;
+    },
+
+    onSplashGoogleLoginClick() {
+        GameApp.audioManager.playEffect('click');
+
+        let btnNode = this.splashUI.getChildByName("GoogleLoginBtn");
+        if (btnNode) {
+            btnNode.getComponent(cc.Button).interactable = false;
+            btnNode.stopAllActions();
+            btnNode.scale = 1;
+            btnNode.opacity = 210;
+        }
+
+        this.setSplashLoginStatus("Signing in...");
+
+        GameApp.googleLoginManager.signIn(
+            (result) => {
+                GameApp.httpManager.googleLogin(
+                    result.idToken,
+                    (userData) => {
+                        cc.sys.localStorage.setItem("EatChicken_IsGoogleLogin", "true");
+                        this.applyGoogleUserData(userData);
+                        this.setSplashLoginStatus("Login successful");
+                        this.scheduleOnce(() => {
+                            this.enterLoginUI();
+                        }, 0.5);
+                    },
+                    (error) => {
+                        this.onSplashGoogleLoginFailed("Login failed: " + error);
+                    }
+                );
+            },
+            (error) => {
+                this.onSplashGoogleLoginFailed("Google login failed: " + error);
+            }
+        );
+    },
+
+    onSplashGoogleLoginFailed(message) {
+        let btnNode = this.splashUI.getChildByName("GoogleLoginBtn");
+        if (btnNode) {
+            btnNode.getComponent(cc.Button).interactable = true;
+            btnNode.opacity = 255;
+            btnNode.runAction(cc.scaleTo(0.12, 1));
+        }
+
+        this.setSplashLoginStatus(message);
+        this.showToast(message);
+    },
+
+    applyGoogleUserData(userData) {
+        if (!userData) return;
+
+        if (userData.name) {
+            GameApp.dataManager.setPlayerName(userData.name);
+        }
+        if (userData.coin_num !== undefined) {
+            GameApp.dataManager.userData.coinNum = userData.coin_num;
+            GameApp.dataManager.save();
+        }
+    },
+
+    enterLoginUI() {
+        this.splashUI.active = false;
+        this.showUI("LoginUI");
     },
 
     /**
