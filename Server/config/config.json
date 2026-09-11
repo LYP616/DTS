@@ -1,0 +1,18 @@
+{
+    "server": {
+        "port": ":8080",
+        "host": "0.0.0.0"
+    },
+    "google": {
+        "client_id": "932357160387-ljqb3cdker0d3fb1p7g02dlidia2dnvp.apps.googleusercontent.com",
+        "client_secret": "YOUR_GOOGLE_CLIENT_SECRET",
+        "redirect_url": "http://localhost:8080/auth/google/callback"
+    },
+    "database": {
+        "path": "./data/game.db"
+    },
+    "jwt": {
+        "secret": "your-jwt-secret-key-change-in-production",
+        "expiration_hrs": 72
+    }
+}
