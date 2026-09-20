@@ -7,7 +7,7 @@ window.WS_SERVERS = {
 
 // HTTP服务器配置
 window.HTTP_SERVERS = {
-    TEST: "http://localhost:8080",
+    TEST: "https://july-concern-brief-image.trycloudflare.com",
     INSPECT: "",
     RELEASE: "",
 };
@@ -147,9 +147,6 @@ window.EventNames = {
     EVENT_NOTIFY_ENEMY_MAPBOX: 'EVENT_NOTIFY_ENEMY_MAPBOX',
     EVENT_SHOW_ACTIVITYBTN: 'EVENT_SHOW_ACTIVITYBTN'
 };
-
-
-
 
 
 

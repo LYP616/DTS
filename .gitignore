@@ -1,2 +1,5 @@
 /Client/temp
 /Client/library
+/.build-tools
+**/build/
+**/.cxx/

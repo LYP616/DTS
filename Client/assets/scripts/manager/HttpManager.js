@@ -7,7 +7,7 @@ cc.Class({
 
     properties: {
         baseUrl: {
-            default: 'http://localhost:8080',
+            default: '',
             visible: false
         },
         token: {
@@ -17,13 +17,19 @@ cc.Class({
     },
 
     ctor() {
-        this.baseUrl = 'http://localhost:8080';
+        this.baseUrl = this.getDefaultBaseUrl();
         this.token = '';
         // 从本地存储加载token
         const savedToken = cc.sys.localStorage.getItem('EatChicken_Token');
         if (savedToken) {
             this.token = savedToken;
         }
+    },
+
+    getDefaultBaseUrl() {
+        const serverKey = window.SERVER || 'TEST';
+        const httpServers = window.HTTP_SERVERS || {};
+        return httpServers[serverKey] || httpServers.TEST || 'https://july-concern-brief-image.trycloudflare.com';
     },
 
     /**

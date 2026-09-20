@@ -38,6 +38,7 @@ public class AppActivity extends Cocos2dxActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         // DO OTHER INITIALIZATION BELOW
+        GoogleSignInPlugin.setActivity(this);
         SDKWrapper.getInstance().init(this);
 
     }
@@ -82,6 +83,7 @@ public class AppActivity extends Cocos2dxActivity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        GoogleSignInPlugin.onActivityResult(requestCode, resultCode, data);
         SDKWrapper.getInstance().onActivityResult(requestCode, resultCode, data);
     }
 

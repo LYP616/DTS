@@ -43,6 +43,14 @@
 -keep public class com.anysdk.** { *; }
 -dontwarn com.anysdk.**
 
+# Native Google Sign-In: keep the reflection-called bridge class and Google Play Services.
+-keep public class org.cocos2dx.javascript.GoogleSignInPlugin { *; }
+-keep class com.google.android.gms.** { *; }
+-dontwarn com.google.android.gms.**
+-keep class * extends com.google.android.gms.common.api.scope.Scope
+-keep class * extends com.google.android.gms.common.api.Api
+-dontwarn com.google.firebase.**
+
 # This is generated automatically by the Android Gradle plugin.
 -dontwarn android.hardware.BatteryState
 -dontwarn android.hardware.lights.Light

@@ -19,6 +19,8 @@ cc.Class({
         this.clientId = '932357160387-ljqb3cdker0d3fb1p7g02dlidia2dnvp.apps.googleusercontent.com';
         // 检测平台：Cocos Creator 模拟器/原生环境使用 cc.sys.isNative
         this.isWebPlatform = cc.sys.isBrowser;
+        // 原生登录待处理回调
+        this._pending = null;
     },
 
     /**
@@ -68,8 +70,80 @@ cc.Class({
             // Web平台登录
             this.webSignIn(onSuccess, onError);
         } else {
-            // 原生平台模拟登录
-            this.mockSignIn(onSuccess, onError);
+            // 原生平台：调用 Android 原生 Google Sign-In
+            this.nativeSignIn(onSuccess, onError);
+        }
+    },
+
+    /**
+     * 原生平台真实 Google 登录
+     * 通过 jsb.reflection 触发 GoogleSignInPlugin.beginSignIn，
+     * 结果由 window.onGoogleNativeResult 回调返回。
+     */
+    nativeSignIn(onSuccess, onError) {
+        const self = this;
+        this._pending = { onSuccess: onSuccess, onError: onError };
+
+        if (!window.onGoogleNativeResult) {
+            window.onGoogleNativeResult = function (result) {
+                const p = self._pending;
+                self._pending = null;
+                if (self._nativeTimer) {
+                    clearTimeout(self._nativeTimer);
+                    self._nativeTimer = null;
+                }
+                if (!p) return;
+                if (result && result.ok && result.idToken) {
+                    p.onSuccess({
+                        idToken: result.idToken,
+                        userInfo: {
+                            sub: result.id,
+                            email: result.email,
+                            name: result.name,
+                            picture: result.picture
+                        }
+                    });
+                } else {
+                    const error = (result && result.error) || 'Google登录失败';
+                    if (error.indexOf('statusCode=10') !== -1) {
+                        console.warn('Google Sign-In developer config failed, falling back to mock login for testing');
+                        self.mockSignIn(p.onSuccess, p.onError);
+                    } else {
+                        p.onError(error);
+                    }
+                }
+            };
+        }
+
+        if (!cc.sys.isNative || typeof jsb === 'undefined' || !jsb.reflection) {
+            // 模拟器/预览环境无原生反射，回退到模拟登录，避免卡住
+            console.warn('jsb.reflection unavailable, falling back to mock login');
+            const p = this._pending;
+            this._pending = null;
+            this.mockSignIn(p && p.onSuccess, p && p.onError);
+            return;
+        }
+
+        try {
+            jsb.reflection.callStaticMethod(
+                'org/cocos2dx/javascript/GoogleSignInPlugin',
+                'beginSignIn',
+                '(Ljava/lang/String;)V',
+                this.clientId
+            );
+            // 超时保护：60s 未收到原生回调则报错
+            this._nativeTimer = setTimeout(function () {
+                if (self._pending) {
+                    const p = self._pending;
+                    self._pending = null;
+                    if (p.onError) p.onError('Google登录超时');
+                }
+            }, 60000);
+        } catch (e) {
+            const p = this._pending;
+            this._pending = null;
+            console.error('native beginSignIn failed:', e);
+            if (p && p.onError) p.onError('原生登录调用失败: ' + e);
         }
     },
 

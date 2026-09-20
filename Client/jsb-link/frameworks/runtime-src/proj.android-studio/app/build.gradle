@@ -5,7 +5,7 @@ apply plugin: 'com.android.application'
 android {
     compileSdkVersion PROP_COMPILE_SDK_VERSION.toInteger()
     buildToolsVersion PROP_BUILD_TOOLS_VERSION
-    namespace "com.min.EatChicken"
+    namespace "com.mhhy.dts"
 
     dexOptions {
         javaMaxHeapSize "16g"
@@ -49,6 +49,10 @@ android {
         res.srcDirs "../res", 'res'
         jniLibs.srcDirs "../libs", 'libs'
         manifest.srcFile "AndroidManifest.xml"
+    }
+
+    packagingOptions {
+        doNotStrip "**/*.so"
     }
 
     externalNativeBuild {
@@ -95,6 +99,9 @@ android {
             debuggable true
             jniDebuggable true
             renderscriptDebuggable true
+            if (project.hasProperty("RELEASE_STORE_FILE")) {
+                signingConfig signingConfigs.release
+            }
             externalNativeBuild {
                 ndkBuild {
                     arguments 'NDK_DEBUG=1'
@@ -132,4 +139,11 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar','*.aar'])
     implementation fileTree(dir: "C:/ProgramData/cocos/editors/Creator/2.4.12/resources/cocos2d-x/cocos/platform/android/java/libs", include: ['*.jar'])
     implementation project(':libcocos2dx')
+    implementation 'com.google.android.gms:play-services-auth:17.0.0'
+}
+
+gradle.projectsEvaluated {
+    tasks.matching { it.name == 'stripReleaseDebugSymbols' || it.name == 'extractReleaseNativeSymbolTables' }.all {
+        enabled = false
+    }
 }
