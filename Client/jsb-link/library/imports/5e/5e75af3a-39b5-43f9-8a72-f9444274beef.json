@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "main_btn_weapons",
+    "texture": "2b67e2dc-99d2-46d7-8934-10c6086f9fe1",
+    "atlas": "",
+    "rect": [
+      0,
+      0,
+      224,
+      69
+    ],
+    "offset": [
+      0,
+      0
+    ],
+    "originalSize": [
+      224,
+      69
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

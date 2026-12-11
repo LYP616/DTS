@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "end_record_kill",
+    "texture": "a9abdf7e-2da4-47b1-8444-692c5d60d39b",
+    "atlas": "",
+    "rect": [
+      28,
+      0,
+      5,
+      13
+    ],
+    "offset": [
+      -1,
+      0
+    ],
+    "originalSize": [
+      63,
+      13
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

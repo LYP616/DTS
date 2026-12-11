@@ -1,0 +1,40 @@
+{
+  "__type__": "cc.JsonAsset",
+  "_name": "robotName",
+  "_objFlags": 0,
+  "_native": "",
+  "json": {
+    "RobotName": [
+      "Joy",
+      "Austin",
+      "Quentin",
+      "River",
+      "Yvonne",
+      "Violet",
+      "Freya",
+      "Celeste",
+      "Harmony",
+      "Felix",
+      "Shawn",
+      "Theodore",
+      "Nancy",
+      "Garrett",
+      "Shannon",
+      "Mason",
+      "Phoebe",
+      "Ivy",
+      "Spring",
+      "Grace",
+      "Xavier",
+      "Hunter",
+      "Tina",
+      "Daisy",
+      "Pearl",
+      "Snow",
+      "Jane",
+      "Holly",
+      "Jade",
+      "Lotus"
+    ]
+  }
+}

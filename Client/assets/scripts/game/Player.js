@@ -1,4 +1,5 @@
 import { SpeedType } from 'JoystickCommon'
+var CombatSystem = require('CombatSystem')
 
 cc.Class({
     extends: cc.Component,
@@ -75,7 +76,6 @@ cc.Class({
         amoBar: cc.ProgressBar,
 
         starNode: cc.Node,
-        lastHitBullet: null, //避免被火箭筒的爆炸范围或导弹头重复计算伤害
         _isAim: false,//瞄准状态，此状态下枪不可自主转向，避免鬼畜
         _aimTimer: 0,
         _aimInterval: 0.05,
@@ -416,12 +416,13 @@ cc.Class({
         if (GameApp.dataManager.reduceAmo()) {
 
             this.gunAnim.setAnimation(0, 'attack_' + this.gunData.skinname, false)
-            var power = Math.ceil(this.gunData.power * (GameApp.dataManager.globalData.curDamage + GameApp.dataManager.getEquipItemAttr(EquipType.damage)))
-            var isCrit = false
-            if (Tools.isCrit(GameApp.dataManager.globalData.curCrit + GameApp.dataManager.getEquipItemAttr(EquipType.crit))) {
-                power *= 2
-                isCrit = true
-            }
+            var attack = CombatSystem.calculateAttack(
+                this.gunData.power,
+                GameApp.dataManager.globalData.curDamage + GameApp.dataManager.getEquipItemAttr(EquipType.damage),
+                Tools.isCrit(GameApp.dataManager.globalData.curCrit + GameApp.dataManager.getEquipItemAttr(EquipType.crit))
+            )
+            var power = attack.power
+            var isCrit = attack.isCritical
             if (this.gunData.weaponid == 1002) {
                 GameApp.audioManager.playEffect('shot_shoot', 0.6)
                 var bullet1 = cc.instantiate(this.bulletPrefab)
@@ -539,8 +540,7 @@ cc.Class({
             if (this._isDie) return
             var bC = other.node.getComponent('Bullet')
             if (bC._belongTag == self.tag) return
-            if (other.node == this.lastHitBullet) return;
-            this.lastHitBullet = other.node
+            if (!bC.tryHit(this.node)) return
             this.beDamage(bC._power, bC._belongTag, bC._belongName, bC._isCrit)
         } else if (other.tag == Tags.boom) {
             if (this._isDie) return
@@ -577,12 +577,16 @@ cc.Class({
         this.equipWeapon(_kind)
     },
     beDamage(_power, _belongIndex, _belongName, _isCrit) {
+        var damageResult = CombatSystem.resolveDamage(
+            _power,
+            GameApp.dataManager.globalData.curDef,
+            GameApp.dataManager.getEquipItemAttr(EquipType.def)
+        )
+        var _isDef = damageResult.blocked
+        _power = damageResult.damage
         GameApp.uiManager.showGameObject("InfoLabel", (node) => {
             var originPos = node.parent.convertToNodeSpaceAR(this.node.convertToWorldSpaceAR(cc.v2(0.5, 0.5)))
             node.setPosition(originPos)
-            //皮肤减伤+装备减伤
-            var _isDef = Math.ceil(_power * GameApp.dataManager.globalData.curDef) + Math.ceil(_power * GameApp.dataManager.getEquipItemAttr(EquipType.def))
-            _power -= _isDef
             var str = "<color=red>-" + _power + "</color>"
             if (_isCrit) {
                 str = "<color=red>CRIT -" + _power + "</color>"

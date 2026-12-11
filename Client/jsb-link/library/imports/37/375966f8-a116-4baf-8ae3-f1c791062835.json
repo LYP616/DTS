@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "main_btn_skin",
+    "texture": "8f637cdf-c16b-4d5b-8bb0-4cba4ac71701",
+    "atlas": "",
+    "rect": [
+      0,
+      0,
+      224,
+      69
+    ],
+    "offset": [
+      0,
+      0
+    ],
+    "originalSize": [
+      224,
+      69
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

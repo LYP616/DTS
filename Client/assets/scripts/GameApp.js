@@ -4,6 +4,7 @@ const DataManager = require('DataManager');
 const EventManager = require('EventManager');
 const HttpManager = require('HttpManager');
 const GoogleLoginManager = require('GoogleLoginManager');
+const AdManager = require('AdManager');
 
 let GameApp = cc.Class({
     properties: {
@@ -33,6 +34,9 @@ let GameApp = cc.Class({
                 console.error('Failed to initialize Google Sign-In');
             }
         });
+        // 初始化AdMob广告（预加载插屏/激励视频）
+        window.AdManager = window.AdManager || new AdManager();
+        window.AdManager.init();
     },
 });
 if (!CC_EDITOR) {

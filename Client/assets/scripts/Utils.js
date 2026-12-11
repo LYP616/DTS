@@ -201,6 +201,14 @@ util.closeMoreGameBtn = function () {
 	util.moregameBtn.destroy()
 }
 util.addVideo = function (_id, _callSuccess, _callFailed) {
+	if (cc.sys.isNative) {
+		if (window.AdManager) {
+			window.AdManager.showRewarded(_callSuccess, _callFailed)
+		} else {
+			_callFailed && _callFailed('Ads are initializing. Please try again.')
+		}
+		return
+	}
 	if (window.tt == null) {
 		return
 	}
@@ -226,9 +234,9 @@ util.addVideo = function (_id, _callSuccess, _callFailed) {
 	util.vedioAd.errorFunc = function (err) {
 		console.log(err)
 		if (err.errCode == 1004) {
-			_callSuccess && _callSuccess("No videos available");
+			_callFailed && _callFailed("No videos available");
 		} else {
-			_callSuccess && _callSuccess("Video server error");
+			_callFailed && _callFailed("Video server error");
 		}
 	};
 	util.vedioAd.onError(util.vedioAd.errorFunc);

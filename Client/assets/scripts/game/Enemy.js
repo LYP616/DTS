@@ -1,4 +1,5 @@
 import { SpeedType } from 'JoystickCommon'
+var CombatSystem = require('CombatSystem')
 
 cc.Class({
     extends: cc.Component,
@@ -100,8 +101,6 @@ cc.Class({
         _shootTimer: 0.3,
         _reloadFlag: false,
         _reloadTimer: 0,
-        lastHitBullet: null,
-
         _desTime: 0,//巡逻的变向频率
         _desTime2: 0,// 追踪或逃跑的变向频率
         _isAim: false,//瞄准状态，此状态下枪不可自主转向，避免鬼畜
@@ -491,12 +490,13 @@ cc.Class({
         if (!this._haveGun) return
         if (this.reduceAmo()) {
             this.gunAnim.setAnimation(0, 'attack_' + this.gunData.skinname, false)
-            var power = Math.ceil(this.gunData.power * (this._curDamage + this.equipItemAttr[EquipType.damage]))
-            var isCrit = false
-            if (Tools.isCrit(this._curCrit + this.equipItemAttr[EquipType.crit])) {
-                power *= 2
-                isCrit = true
-            }
+            var attack = CombatSystem.calculateAttack(
+                this.gunData.power,
+                this._curDamage + this.equipItemAttr[EquipType.damage],
+                Tools.isCrit(this._curCrit + this.equipItemAttr[EquipType.crit])
+            )
+            var power = attack.power
+            var isCrit = attack.isCritical
 
             if (this.gunData.weaponid == 1002) {
                 GameApp.uiManager.isInMapSight(this.node) && GameApp.audioManager.playEffect('shot_shoot', 0.3, false)
@@ -629,8 +629,7 @@ cc.Class({
             if (!GameApp.dataManager.globalData.isInGame) return;
             var bC = other.node.getComponent('Bullet')
             if (bC._belongTag == self.tag) return
-            if (other.node == this.lastHitBullet) return;
-            this.lastHitBullet = other.node
+            if (!bC.tryHit(this.node)) return
             this.beDamage(bC._power, bC._belongTag, bC._belongName, bC._isCrit, bC.gunData.weaponid)
         } else if (other.tag == Tags.collider) {
             this._isBlock = true
@@ -643,23 +642,22 @@ cc.Class({
         }
     },
     reduceHp(_num) {
-        var a = this._curHp - _num
-        if (a <= 0) {
-            this._curHp = 0
-            this.updateHpShow()
-            return false
-        } else {
-            this._curHp = a
-            this.updateHpShow()
-            return true
-        }
+        var result = CombatSystem.applyDamage(this._curHp, _num)
+        this._curHp = result.remainingHp
+        this.updateHpShow()
+        return !result.dead
     },
     beDamage(_power, _belongIndex, _belongName, _isCrit, _weaponid) {
+        var damageResult = CombatSystem.resolveDamage(
+            _power,
+            this._curDef,
+            this.equipItemAttr[EquipType.def]
+        )
+        var _isDef = damageResult.blocked
+        _power = damageResult.damage
         GameApp.uiManager.isInMapSight(this.node) && GameApp.uiManager.showGameObject("InfoLabel", (node) => {
             var originPos = node.parent.convertToNodeSpaceAR(this.node.convertToWorldSpaceAR(cc.v2(0.5, 0.5)))
             node.setPosition(originPos)
-            var _isDef = Math.ceil(_power * this._curDef) + Math.ceil(_power * this.equipItemAttr[EquipType.def])
-            _power -= _isDef
             var str = "<color=red>-" + _power + "</color>"
             if (_isCrit) {
                 str = "<color=red>CRIT -" + _power + "</color>"

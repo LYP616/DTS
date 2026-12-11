@@ -51,10 +51,12 @@ cc.Class({
             rank = 1
             this.winTitle.active = true
             this.winSprite.active = true
+            GameApp.audioManager.playEffect('victory', 0.75)
             GameApp.dataManager.userData.winNum++
             GameApp.dataManager.addActivityNum(2, 1)
         } else {
             this.loseTitle.active = true
+            GameApp.audioManager.playEffect('defeat', 0.7)
             GameApp.dataManager.userData.alDieNum++
         }
         if (rank <= 5) {
@@ -85,7 +87,14 @@ cc.Class({
     },
     homeBtnClick() {
         GameApp.audioManager.playEffect('click')
-        GameApp.uiManager.showUI("LoginUI")
+        var self = this
+        if (window.AdManager) {
+            window.AdManager.showInterstitial(function () {
+                GameApp.uiManager.showUI("LoginUI")
+            })
+        } else {
+            GameApp.uiManager.showUI("LoginUI")
+        }
     },
     rewardBtnClick() {
         if (window.wx) {
@@ -111,7 +120,24 @@ cc.Class({
                 self.onceClick = true
                 _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not finished!")
             })
+        } else if (window.AdManager) {
+            // 原生 Android：展示 AdMob 激励视频，看完给奖励
+            window.AdManager.showRewarded(function () { //看完了
+                self.onceClick = true
+                GameApp.dataManager.addPlayedVideoNum()
+                GameApp.uiManager.showPopup('OpenBoxPopup', (node) => {
+                    var getNum = Tools.randomNum(100, 1000)
+                    GameApp.dataManager.addCoin(getNum)
+                    node.getComponent('OpenBoxPopup').init(GameApp.uiManager.boxSkinDataGroup[1], 1, getNum)
+                    self.onceClick = true
+                    self.rewardBtnNode.interactable = false
+                }, false)
+            }, function (_info) { //没看完
+                self.onceClick = true
+                _info ? GameApp.uiManager.showToast(_info) : GameApp.uiManager.showToast("Video not finished!")
+            })
         } else {
+            // 兜底：Web/编辑器无广告时直接给奖励
             self.onceClick = true
             GameApp.dataManager.addPlayedVideoNum()
             GameApp.uiManager.showPopup('OpenBoxPopup', (node) => {

@@ -1,0 +1,18 @@
+{
+    "paths": {},
+    "uuids": [
+        "a2a98e9b-e458-4487-8790-828af8bc8843",
+        "177c8ce7-7d64-49ef-bc59-05008be7115c"
+    ],
+    "scenes": {
+        "db://assets/scene/LaunchScene.fire": "a2a98e9b-e458-4487-8790-828af8bc8843",
+        "db://assets/scene/MainScene.fire": "177c8ce7-7d64-49ef-bc59-05008be7115c"
+    },
+    "redirect": [],
+    "deps": [],
+    "packs": {},
+    "name": "main",
+    "importBase": "",
+    "nativeBase": "",
+    "debug": true
+}

@@ -39,6 +39,7 @@ public class AppActivity extends Cocos2dxActivity {
         super.onCreate(savedInstanceState);
         // DO OTHER INITIALIZATION BELOW
         GoogleSignInPlugin.setActivity(this);
+        AdMobPlugin.init(this);
         SDKWrapper.getInstance().init(this);
 
     }

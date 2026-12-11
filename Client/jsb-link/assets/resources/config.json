@@ -1,0 +1,800 @@
+{
+    "paths": {
+        "08e6b4b5-6feb-4f2b-9b69-d78077b575df": [
+            "audio/effect/boom",
+            "cc.AudioClip"
+        ],
+        "c7bb8b71-0b32-4224-a956-527134dc4831": [
+            "audio/effect/charge_shoot",
+            "cc.AudioClip"
+        ],
+        "48085453-683d-4df1-8e77-ac94f02a27c4": [
+            "audio/effect/click",
+            "cc.AudioClip"
+        ],
+        "f8867aeb-3634-49e1-ad87-9c59de5e5523": [
+            "audio/effect/flash",
+            "cc.AudioClip"
+        ],
+        "8c721781-a49f-420a-884f-66f09a5b4fb1": [
+            "audio/effect/gasAlert",
+            "cc.AudioClip"
+        ],
+        "1ec7307e-3f67-4339-9052-3ee576076513": [
+            "audio/effect/kill2",
+            "cc.AudioClip"
+        ],
+        "292cbb2a-0685-40db-81fc-24b242dbbd60": [
+            "audio/effect/kill3",
+            "cc.AudioClip"
+        ],
+        "3b3e5281-ff15-4f05-9ac7-7af4aca93173": [
+            "audio/effect/kill4",
+            "cc.AudioClip"
+        ],
+        "3d5398b7-e975-487e-ab47-b14dcb475339": [
+            "audio/effect/kill5",
+            "cc.AudioClip"
+        ],
+        "3396fa97-c24e-4b0b-943e-291234dcc366": [
+            "audio/effect/maleDeath",
+            "cc.AudioClip"
+        ],
+        "37ad185e-8ea1-42fe-bb47-51086a2865c0": [
+            "audio/effect/missile_shoot",
+            "cc.AudioClip"
+        ],
+        "e5e87ac7-31a7-4d5b-a416-53d084de9cf3": [
+            "audio/effect/noticeBoomComing",
+            "cc.AudioClip"
+        ],
+        "76dde169-999d-404a-bb31-3f87f328c423": [
+            "audio/effect/noticeExpShow",
+            "cc.AudioClip"
+        ],
+        "b57b4781-e778-4b5c-a7f7-d1c90646f87c": [
+            "audio/effect/noticeFindGun",
+            "cc.AudioClip"
+        ],
+        "07ee80da-ca8f-49fa-a96e-355cfd34f801": [
+            "audio/effect/noticeGasComing",
+            "cc.AudioClip"
+        ],
+        "be51445b-f01e-4d59-b974-a00c377ea00a": [
+            "audio/effect/noticeGasDiffusion",
+            "cc.AudioClip"
+        ],
+        "9f0f2089-7527-4f6c-a437-041f630aa6ae": [
+            "audio/effect/noticeGasNoWay",
+            "cc.AudioClip"
+        ],
+        "02ac0c63-a644-4e9e-84e9-de5f8691be5b": [
+            "audio/effect/pick_item",
+            "cc.AudioClip"
+        ],
+        "0ce6fdda-85ba-479c-be1d-8c0e58259ec9": [
+            "audio/effect/plane",
+            "cc.AudioClip"
+        ],
+        "7d2e95d9-85aa-4be6-8f86-f67b960bb6ba": [
+            "audio/effect/reload",
+            "cc.AudioClip"
+        ],
+        "eccd60e3-52e8-4638-a78a-20c550d7e54a": [
+            "audio/effect/run",
+            "cc.AudioClip"
+        ],
+        "bf777835-3c9b-463d-8ef1-83556cb05a65": [
+            "audio/effect/shot_shoot",
+            "cc.AudioClip"
+        ],
+        "5e3028b7-63a3-4f8f-bd4a-07e58573a574": [
+            "audio/effect/skydivingBegin",
+            "cc.AudioClip"
+        ],
+        "e8cd4b87-7a0c-42d9-b92b-430cc21e9d54": [
+            "audio/effect/skydivingToGround",
+            "cc.AudioClip"
+        ],
+        "bfef7b41-437b-4458-87e1-150983daae71": [
+            "audio/effect/skydivingWind",
+            "cc.AudioClip"
+        ],
+        "25e3c2c8-8edc-4815-adb7-e3e36d851ca2": [
+            "audio/effect/waitSceneCutDown",
+            "cc.AudioClip"
+        ],
+        "5c1b59f4-53ca-491e-9ef8-1e36f3c2ce84": [
+            "data/robotName",
+            "cc.JsonAsset"
+        ],
+        "96b4f2bb-8a23-4453-b3fb-197935c65401": [
+            "data/skins",
+            "cc.JsonAsset"
+        ],
+        "e0bcc268-070f-4c37-a152-53970c59482c": [
+            "data/weapon",
+            "cc.JsonAsset"
+        ],
+        "71742f0c-0b92-4f98-8a2b-4fa72b2b0b84": [
+            "game/Boom",
+            "cc.Prefab"
+        ],
+        "1b585811-e083-4455-bc54-5f48439ec0d3": [
+            "game/Bullet",
+            "cc.Prefab"
+        ],
+        "da1cfcd9-fc10-48ea-b6d7-773d8439a889": [
+            "game/DropBox",
+            "cc.Prefab"
+        ],
+        "c67cd0f3-3f46-471d-8efe-80c02faf5a7c": [
+            "game/Enemy",
+            "cc.Prefab"
+        ],
+        "1808433c-21d5-44b2-bac0-cff85e9564c1": [
+            "game/GroundItem",
+            "cc.Prefab"
+        ],
+        "2add12eb-2328-4777-8042-a445c9b284bf": [
+            "game/InfoLabel",
+            "cc.Prefab"
+        ],
+        "a81fbe2e-d6f3-45dd-9c4e-4a2911278f70": [
+            "game/MapCollider",
+            "cc.Prefab"
+        ],
+        "a3a0e19d-b07d-4415-8d2b-b94144ee06d4": [
+            "game/MapObject",
+            "cc.Prefab"
+        ],
+        "39755969-4cbf-4926-a423-af7ba9babbac": [
+            "game/MipBox",
+            "cc.Prefab"
+        ],
+        "5f3eccfa-c708-4910-914d-9da75ccdac60": [
+            "game/ParatrooperEnemy",
+            "cc.Prefab"
+        ],
+        "1291221f-b0e3-4687-a237-532ca8e0e336": [
+            "game/ParatrooperPlayer",
+            "cc.Prefab"
+        ],
+        "4cfba8b7-b4ad-428a-afcb-957bf9c89657": [
+            "game/Player",
+            "cc.Prefab"
+        ],
+        "3d17e984-1751-4a65-98a0-aa6eb794e2df": [
+            "spine/100041",
+            "sp.SkeletonData"
+        ],
+        "75e3691f-eda8-46ef-85cf-f99b79798176": [
+            "spine/100041",
+            "cc.SpriteFrame",
+            1
+        ],
+        "a1a82951-7177-4790-946f-79b5ae197c7c": [
+            "spine/100041",
+            "cc.Asset"
+        ],
+        "f3c81985-8b7d-4b15-9795-2aa941487e9c": [
+            "spine/100041",
+            "cc.Texture2D"
+        ],
+        "95e72278-7321-4fd2-aaf0-436b81edb4a5": [
+            "spine/100045",
+            "cc.Asset"
+        ],
+        "9da3edef-b249-437a-a196-75de1dfbe006": [
+            "spine/100045",
+            "cc.SpriteFrame",
+            1
+        ],
+        "d6fdcc57-d8d5-46a4-84dc-4cc272fe7e0e": [
+            "spine/100045",
+            "cc.Texture2D"
+        ],
+        "f425c3f5-872f-4c8f-96e8-74c5c1348858": [
+            "spine/100045",
+            "sp.SkeletonData"
+        ],
+        "71ea9f64-2f10-4c36-9a5d-3e5be0d93bb4": [
+            "spine/100049",
+            "sp.SkeletonData"
+        ],
+        "7d69de40-6546-4382-8f0c-b4f6f339e2d3": [
+            "spine/100049",
+            "cc.Texture2D"
+        ],
+        "7d8287d7-d952-47fa-82ad-e0d3377b14e3": [
+            "spine/100049",
+            "cc.Asset"
+        ],
+        "975725e4-5e27-42ee-9671-8401abc9b9f4": [
+            "spine/100049",
+            "cc.SpriteFrame",
+            1
+        ],
+        "20eb9ad1-e85c-403d-be39-d4571c728bdb": [
+            "spine/100052",
+            "sp.SkeletonData"
+        ],
+        "c85e6f1b-e856-4127-8bc9-4e0d43ca00b6": [
+            "spine/100052",
+            "cc.Texture2D"
+        ],
+        "dbfc5037-6e2a-4dfc-a84a-3ca7c312b2a6": [
+            "spine/100052",
+            "cc.SpriteFrame",
+            1
+        ],
+        "f0fdd8b7-b4f9-4295-8a88-722981e185da": [
+            "spine/100052",
+            "cc.Asset"
+        ],
+        "28143ec9-7917-431e-95a2-325ea5b9e485": [
+            "spine/100057",
+            "cc.Asset"
+        ],
+        "e54515bb-9aa3-4754-b57d-8cacb2aa05c7": [
+            "spine/100057",
+            "cc.SpriteFrame",
+            1
+        ],
+        "f33c8d51-e93f-45a0-af77-affafcf60313": [
+            "spine/100057",
+            "sp.SkeletonData"
+        ],
+        "f4b61a39-73a8-460f-935d-4e529f071091": [
+            "spine/100057",
+            "cc.Texture2D"
+        ],
+        "44670728-a4c0-41de-a74b-436a89d3f005": [
+            "spine/100059",
+            "cc.Texture2D"
+        ],
+        "a727a9f9-3e8d-4941-bf92-0dadea5bc47b": [
+            "spine/100059",
+            "cc.Asset"
+        ],
+        "dc533302-8f7b-4ccc-8046-2e0ed223f74c": [
+            "spine/100059",
+            "sp.SkeletonData"
+        ],
+        "f89946d2-15a7-432f-b4db-a218f9a6b97c": [
+            "spine/100059",
+            "cc.SpriteFrame",
+            1
+        ],
+        "10f25c78-5568-4b22-9886-be3cf7b57296": [
+            "spine/100061",
+            "cc.Asset"
+        ],
+        "33e2f478-e896-4545-a605-29da1ae05b0c": [
+            "spine/100061",
+            "cc.SpriteFrame",
+            1
+        ],
+        "a1b920bc-39d7-4bb1-923a-ac2f022d2579": [
+            "spine/100061",
+            "sp.SkeletonData"
+        ],
+        "d5402bf0-435c-4fbb-b388-fff1f2443eaa": [
+            "spine/100061",
+            "cc.Texture2D"
+        ],
+        "733525c1-cca0-4a9d-be73-72f48cfa1192": [
+            "spine/100064",
+            "cc.Texture2D"
+        ],
+        "7e132ef3-12c7-4217-b142-4b05fdb40fed": [
+            "spine/100064",
+            "sp.SkeletonData"
+        ],
+        "8b2bae4f-8300-42eb-9ad4-8a9ac346ab66": [
+            "spine/100064",
+            "cc.SpriteFrame",
+            1
+        ],
+        "e4b1415d-73d7-4efc-8f1b-bf0c0a120251": [
+            "spine/100064",
+            "cc.Asset"
+        ],
+        "50512387-9a26-46f7-9812-db90ba0e53a3": [
+            "spine/100068",
+            "cc.Texture2D"
+        ],
+        "9a07ac80-2afa-4c53-ae53-ff4318759a73": [
+            "spine/100068",
+            "cc.Asset"
+        ],
+        "dc6b373a-0b6c-487e-83ea-f0e6ed8d34d4": [
+            "spine/100068",
+            "sp.SkeletonData"
+        ],
+        "fe5debcd-32e1-407f-a6c8-0d814a7a4838": [
+            "spine/100068",
+            "cc.SpriteFrame",
+            1
+        ],
+        "54dcd360-99d5-44fe-b5da-475a06c89b7e": [
+            "spine/100069",
+            "cc.SpriteFrame",
+            1
+        ],
+        "7db4fd94-f8b8-48b8-95e4-72401d85d85c": [
+            "spine/100069",
+            "cc.Texture2D"
+        ],
+        "c50e8d83-3a40-4364-aa85-e6aef1f5a0f4": [
+            "spine/100069",
+            "sp.SkeletonData"
+        ],
+        "fb8763c5-77ed-4939-8938-f0e509af92b0": [
+            "spine/100069",
+            "cc.Asset"
+        ],
+        "22ef9d57-b4cb-46a6-8292-85e834a76484": [
+            "spine/30002",
+            "cc.SpriteFrame",
+            1
+        ],
+        "39e8c879-325b-42be-964a-be391b31c3a4": [
+            "spine/30002",
+            "sp.SkeletonData"
+        ],
+        "60c8eb4c-eb35-4df6-9b22-a4f16fc2d185": [
+            "spine/30002",
+            "cc.Asset"
+        ],
+        "cb0fbd91-bad9-4818-9498-c9ca488da395": [
+            "spine/30002",
+            "cc.Texture2D"
+        ],
+        "14da39c7-fdc7-4282-adce-983c687e20f5": [
+            "spine/30003",
+            "cc.Asset"
+        ],
+        "8a57837a-908f-4eb3-ae33-24f269a8d9de": [
+            "spine/30003",
+            "sp.SkeletonData"
+        ],
+        "c5be78f8-dd03-44fc-994c-0ac69c6f50db": [
+            "spine/30003",
+            "cc.SpriteFrame",
+            1
+        ],
+        "d79e47eb-b5e8-41b3-ac90-6beee2b5582a": [
+            "spine/30003",
+            "cc.Texture2D"
+        ],
+        "1d7d4edb-04f6-477f-b779-c19210894802": [
+            "spine/30004",
+            "cc.Texture2D"
+        ],
+        "397f85f0-565a-4469-88e5-8a277b6170df": [
+            "spine/30004",
+            "cc.SpriteFrame",
+            1
+        ],
+        "7011e618-fc14-486f-9468-975c3b490616": [
+            "spine/30004",
+            "cc.Asset"
+        ],
+        "f8df07aa-293c-4c49-bb3d-39e3368c6e6d": [
+            "spine/30004",
+            "sp.SkeletonData"
+        ],
+        "3267140d-cb43-4f87-b8a1-c1708e65a35f": [
+            "spine/300042",
+            "cc.SpriteFrame",
+            1
+        ],
+        "6e2d05c2-be47-4656-a310-322179a4ecdc": [
+            "spine/300042",
+            "cc.Texture2D"
+        ],
+        "3251a51c-22b4-4369-a1ee-6386454f29d0": [
+            "spine/boomEffect",
+            "sp.SkeletonData"
+        ],
+        "5049a04b-f4ee-4e3d-9716-48203c375c5b": [
+            "spine/boomEffect",
+            "cc.Asset"
+        ],
+        "91c11717-89cf-4c44-a1d8-c21f0e8dd3c9": [
+            "spine/boomEffect",
+            "cc.SpriteFrame",
+            1
+        ],
+        "9ff25e74-efac-4824-8f73-dcdc1df599fb": [
+            "spine/boomEffect",
+            "cc.Texture2D"
+        ],
+        "1ebb937c-12a6-4522-b660-7c406d47179a": [
+            "spine/cloud",
+            "cc.Texture2D"
+        ],
+        "455da13c-226e-44a6-848d-6bd151791563": [
+            "spine/cloud",
+            "cc.Asset"
+        ],
+        "c6db2246-69b4-4faa-94dc-e7849e3b525d": [
+            "spine/cloud",
+            "sp.SkeletonData"
+        ],
+        "f40140ba-be20-4903-b150-d1d0432b76b4": [
+            "spine/cloud",
+            "cc.SpriteFrame",
+            1
+        ],
+        "24be1b36-b63c-4b5d-b9c9-d55ea04f0be9": [
+            "spine/gun",
+            "cc.Texture2D"
+        ],
+        "3754268d-6283-4c37-ba26-ad77e4c7f46d": [
+            "spine/gun",
+            "sp.SkeletonData"
+        ],
+        "4059a775-bcff-4103-8cf8-a060b76bab36": [
+            "spine/gun",
+            "cc.Asset"
+        ],
+        "d5f65968-8424-493d-b805-04b5bc1afe1b": [
+            "spine/gun",
+            "cc.SpriteFrame",
+            1
+        ],
+        "04110e9a-4b72-467c-b6a2-fffee6476e91": [
+            "spine/missile",
+            "cc.Asset"
+        ],
+        "05216bf0-f3a9-4b1f-800f-2b7455cac192": [
+            "spine/missile",
+            "cc.SpriteFrame",
+            1
+        ],
+        "45cc45f4-731c-457a-a65b-746a38b468c3": [
+            "spine/missile",
+            "cc.Texture2D"
+        ],
+        "9024b412-7043-4a63-87e3-a4eaad07199c": [
+            "spine/missile",
+            "sp.SkeletonData"
+        ],
+        "4d83945a-bcd1-4950-9b49-80f51a6e1cae": [
+            "spine/player",
+            "cc.SpriteFrame",
+            1
+        ],
+        "c82767ff-8bed-4325-aae8-57084d011476": [
+            "spine/player",
+            "sp.SkeletonData"
+        ],
+        "fbc33832-5478-482c-a262-4f29b3970d67": [
+            "spine/player",
+            "cc.Texture2D"
+        ],
+        "ff14a6e6-c631-4998-9e46-75100bf54ea0": [
+            "spine/player",
+            "cc.Asset"
+        ],
+        "2ac4c0f9-23e8-4f3a-b985-6ab836aebdf4": [
+            "spine/skeleton",
+            "sp.SkeletonData"
+        ],
+        "a43a94a2-998f-4d1e-aa65-f2462822e155": [
+            "spine/skeleton",
+            "cc.SpriteFrame",
+            1
+        ],
+        "cd8de3df-c4f3-4d31-b06b-ca6788f5f74c": [
+            "spine/skeleton",
+            "cc.Texture2D"
+        ],
+        "fdc670b1-ed73-452e-8e0a-4f72ae9599cc": [
+            "spine/skeleton",
+            "cc.Asset"
+        ],
+        "3f787816-8b9e-4c1f-800c-2d8f3632739e": [
+            "spine/upgrade",
+            "cc.SpriteFrame",
+            1
+        ],
+        "8f3147fd-64d4-48fc-8d17-6afe5b930d55": [
+            "spine/upgrade",
+            "cc.Texture2D"
+        ],
+        "98514bdd-a415-45a3-aad5-5501a327f83b": [
+            "spine/upgrade",
+            "sp.SkeletonData"
+        ],
+        "e8b41d66-4fae-48c3-8ed7-1c635714219f": [
+            "spine/upgrade",
+            "cc.Asset"
+        ],
+        "adb212d2-2bdd-481f-916f-03475bb582d8": [
+            "texture/skin_piece/card_p_26",
+            "cc.Texture2D"
+        ],
+        "eb1ff935-4c2b-45dc-a0e4-ddd61c322c03": [
+            "texture/skin_piece/card_p_26",
+            "cc.SpriteFrame",
+            1
+        ],
+        "4c9b1384-e635-4dbb-bbb1-c3227187484c": [
+            "texture/skin_piece/card_p_27",
+            "cc.SpriteFrame",
+            1
+        ],
+        "4eadd2af-ab88-46bc-82fc-14ba0283037f": [
+            "texture/skin_piece/card_p_27",
+            "cc.Texture2D"
+        ],
+        "8e2b1e65-369c-49e8-b3c9-800e9f01abf9": [
+            "texture/skin_piece/card_p_28",
+            "cc.SpriteFrame",
+            1
+        ],
+        "fb36f9f9-338c-4683-935e-ead559e755d5": [
+            "texture/skin_piece/card_p_28",
+            "cc.Texture2D"
+        ],
+        "52e1e49c-14d8-4377-a784-b56e215ed3a1": [
+            "texture/skin_piece/card_p_29",
+            "cc.SpriteFrame",
+            1
+        ],
+        "9504f536-266b-41a8-86d2-96f2bdf44193": [
+            "texture/skin_piece/card_p_29",
+            "cc.Texture2D"
+        ],
+        "346d3f3f-6583-40be-836e-6c2ab7daf452": [
+            "texture/skin_piece/card_p_30",
+            "cc.Texture2D"
+        ],
+        "fd7b4ffe-d30a-4a17-a552-0692ccad2aee": [
+            "texture/skin_piece/card_p_30",
+            "cc.SpriteFrame",
+            1
+        ],
+        "a7c19806-2453-4969-8c0f-0ce43477095b": [
+            "uiPrefab/ActivityPopup",
+            "cc.Prefab"
+        ],
+        "230ed4b6-2e67-4cb7-8323-71591a16f5ea": [
+            "uiPrefab/BoxUI",
+            "cc.Prefab"
+        ],
+        "d6ccba62-415a-4de7-a11e-ebdee715d8a4": [
+            "uiPrefab/DailyPopup",
+            "cc.Prefab"
+        ],
+        "c1ddd614-1d13-4bd1-8236-9a32aad1e2c6": [
+            "uiPrefab/GameMap",
+            "cc.Prefab"
+        ],
+        "460c0ccd-db0d-445a-9780-3d269a24b698": [
+            "uiPrefab/GameUI",
+            "cc.Prefab"
+        ],
+        "b846e3a0-9c5f-4538-8d9a-78ba7f57673d": [
+            "uiPrefab/GiftPopup",
+            "cc.Prefab"
+        ],
+        "15435d87-cf5b-4632-a23f-a1478223c8fd": [
+            "uiPrefab/GunUI",
+            "cc.Prefab"
+        ],
+        "7ad9b4d3-d8b7-4dba-a8cf-bfab70e107cd": [
+            "uiPrefab/LoginUI",
+            "cc.Prefab"
+        ],
+        "1067ed02-d799-4cb2-98e1-c13be8501fe7": [
+            "uiPrefab/OpenBoxPopup",
+            "cc.Prefab"
+        ],
+        "85a3bcd1-5369-43f2-8c5d-608e164651b9": [
+            "uiPrefab/OverPopup",
+            "cc.Prefab"
+        ],
+        "f32f02e2-cef5-489e-984f-c26c5a862066": [
+            "uiPrefab/PlaneUI",
+            "cc.Prefab"
+        ],
+        "ab387eee-ed89-4aca-a9a7-9f0fef6a0fb8": [
+            "uiPrefab/PrepareMap",
+            "cc.Prefab"
+        ],
+        "42a262c9-625b-4827-a91d-c1e0c01af19d": [
+            "uiPrefab/PrepareUI",
+            "cc.Prefab"
+        ],
+        "51aeae50-9cdc-41d2-9eea-14508e913203": [
+            "uiPrefab/RankUI",
+            "cc.Prefab"
+        ],
+        "b0a0cb18-47dd-4eae-9794-0e9c7f5d84e5": [
+            "uiPrefab/SkinInfoPopup",
+            "cc.Prefab"
+        ],
+        "fc483818-89d4-4f1c-b29b-da3f0a984efc": [
+            "uiPrefab/SkinItem",
+            "cc.Prefab"
+        ],
+        "0c80b27c-4f25-422b-8bdc-4ea34381343a": [
+            "uiPrefab/SkinUI",
+            "cc.Prefab"
+        ],
+        "4ec59902-42c2-4f70-b4dd-c1709e58f9c8": [
+            "uiPrefab/SplashUI",
+            "cc.Prefab"
+        ],
+        "81e30c87-2c87-480f-9e8f-5a44b1d21501": [
+            "uiPrefab/ToastUI",
+            "cc.Prefab"
+        ]
+    },
+    "uuids": [
+        "02ac0c63-a644-4e9e-84e9-de5f8691be5b",
+        "04110e9a-4b72-467c-b6a2-fffee6476e91",
+        "05216bf0-f3a9-4b1f-800f-2b7455cac192",
+        "07ee80da-ca8f-49fa-a96e-355cfd34f801",
+        "08e6b4b5-6feb-4f2b-9b69-d78077b575df",
+        "0c80b27c-4f25-422b-8bdc-4ea34381343a",
+        "0ce6fdda-85ba-479c-be1d-8c0e58259ec9",
+        "1067ed02-d799-4cb2-98e1-c13be8501fe7",
+        "10f25c78-5568-4b22-9886-be3cf7b57296",
+        "1291221f-b0e3-4687-a237-532ca8e0e336",
+        "14da39c7-fdc7-4282-adce-983c687e20f5",
+        "15435d87-cf5b-4632-a23f-a1478223c8fd",
+        "1808433c-21d5-44b2-bac0-cff85e9564c1",
+        "1b585811-e083-4455-bc54-5f48439ec0d3",
+        "1d7d4edb-04f6-477f-b779-c19210894802",
+        "1ebb937c-12a6-4522-b660-7c406d47179a",
+        "1ec7307e-3f67-4339-9052-3ee576076513",
+        "20eb9ad1-e85c-403d-be39-d4571c728bdb",
+        "22ef9d57-b4cb-46a6-8292-85e834a76484",
+        "230ed4b6-2e67-4cb7-8323-71591a16f5ea",
+        "24be1b36-b63c-4b5d-b9c9-d55ea04f0be9",
+        "25e3c2c8-8edc-4815-adb7-e3e36d851ca2",
+        "28143ec9-7917-431e-95a2-325ea5b9e485",
+        "292cbb2a-0685-40db-81fc-24b242dbbd60",
+        "2ac4c0f9-23e8-4f3a-b985-6ab836aebdf4",
+        "2add12eb-2328-4777-8042-a445c9b284bf",
+        "3251a51c-22b4-4369-a1ee-6386454f29d0",
+        "3267140d-cb43-4f87-b8a1-c1708e65a35f",
+        "3396fa97-c24e-4b0b-943e-291234dcc366",
+        "33e2f478-e896-4545-a605-29da1ae05b0c",
+        "346d3f3f-6583-40be-836e-6c2ab7daf452",
+        "3754268d-6283-4c37-ba26-ad77e4c7f46d",
+        "37ad185e-8ea1-42fe-bb47-51086a2865c0",
+        "39755969-4cbf-4926-a423-af7ba9babbac",
+        "397f85f0-565a-4469-88e5-8a277b6170df",
+        "39e8c879-325b-42be-964a-be391b31c3a4",
+        "3b3e5281-ff15-4f05-9ac7-7af4aca93173",
+        "3d17e984-1751-4a65-98a0-aa6eb794e2df",
+        "3d5398b7-e975-487e-ab47-b14dcb475339",
+        "3f787816-8b9e-4c1f-800c-2d8f3632739e",
+        "4059a775-bcff-4103-8cf8-a060b76bab36",
+        "42a262c9-625b-4827-a91d-c1e0c01af19d",
+        "44670728-a4c0-41de-a74b-436a89d3f005",
+        "455da13c-226e-44a6-848d-6bd151791563",
+        "45cc45f4-731c-457a-a65b-746a38b468c3",
+        "460c0ccd-db0d-445a-9780-3d269a24b698",
+        "48085453-683d-4df1-8e77-ac94f02a27c4",
+        "4c9b1384-e635-4dbb-bbb1-c3227187484c",
+        "4cfba8b7-b4ad-428a-afcb-957bf9c89657",
+        "4d83945a-bcd1-4950-9b49-80f51a6e1cae",
+        "4eadd2af-ab88-46bc-82fc-14ba0283037f",
+        "4ec59902-42c2-4f70-b4dd-c1709e58f9c8",
+        "5049a04b-f4ee-4e3d-9716-48203c375c5b",
+        "50512387-9a26-46f7-9812-db90ba0e53a3",
+        "51aeae50-9cdc-41d2-9eea-14508e913203",
+        "52e1e49c-14d8-4377-a784-b56e215ed3a1",
+        "54dcd360-99d5-44fe-b5da-475a06c89b7e",
+        "5c1b59f4-53ca-491e-9ef8-1e36f3c2ce84",
+        "5e3028b7-63a3-4f8f-bd4a-07e58573a574",
+        "5f3eccfa-c708-4910-914d-9da75ccdac60",
+        "60c8eb4c-eb35-4df6-9b22-a4f16fc2d185",
+        "6e2d05c2-be47-4656-a310-322179a4ecdc",
+        "7011e618-fc14-486f-9468-975c3b490616",
+        "71742f0c-0b92-4f98-8a2b-4fa72b2b0b84",
+        "71ea9f64-2f10-4c36-9a5d-3e5be0d93bb4",
+        "733525c1-cca0-4a9d-be73-72f48cfa1192",
+        "75e3691f-eda8-46ef-85cf-f99b79798176",
+        "76dde169-999d-404a-bb31-3f87f328c423",
+        "7ad9b4d3-d8b7-4dba-a8cf-bfab70e107cd",
+        "7d2e95d9-85aa-4be6-8f86-f67b960bb6ba",
+        "7d69de40-6546-4382-8f0c-b4f6f339e2d3",
+        "7d8287d7-d952-47fa-82ad-e0d3377b14e3",
+        "7db4fd94-f8b8-48b8-95e4-72401d85d85c",
+        "7e132ef3-12c7-4217-b142-4b05fdb40fed",
+        "81e30c87-2c87-480f-9e8f-5a44b1d21501",
+        "85a3bcd1-5369-43f2-8c5d-608e164651b9",
+        "8a57837a-908f-4eb3-ae33-24f269a8d9de",
+        "8b2bae4f-8300-42eb-9ad4-8a9ac346ab66",
+        "8c721781-a49f-420a-884f-66f09a5b4fb1",
+        "8e2b1e65-369c-49e8-b3c9-800e9f01abf9",
+        "8f3147fd-64d4-48fc-8d17-6afe5b930d55",
+        "9024b412-7043-4a63-87e3-a4eaad07199c",
+        "91c11717-89cf-4c44-a1d8-c21f0e8dd3c9",
+        "9504f536-266b-41a8-86d2-96f2bdf44193",
+        "95e72278-7321-4fd2-aaf0-436b81edb4a5",
+        "96b4f2bb-8a23-4453-b3fb-197935c65401",
+        "975725e4-5e27-42ee-9671-8401abc9b9f4",
+        "98514bdd-a415-45a3-aad5-5501a327f83b",
+        "9a07ac80-2afa-4c53-ae53-ff4318759a73",
+        "9da3edef-b249-437a-a196-75de1dfbe006",
+        "9f0f2089-7527-4f6c-a437-041f630aa6ae",
+        "9ff25e74-efac-4824-8f73-dcdc1df599fb",
+        "a1a82951-7177-4790-946f-79b5ae197c7c",
+        "a1b920bc-39d7-4bb1-923a-ac2f022d2579",
+        "a3a0e19d-b07d-4415-8d2b-b94144ee06d4",
+        "a43a94a2-998f-4d1e-aa65-f2462822e155",
+        "a727a9f9-3e8d-4941-bf92-0dadea5bc47b",
+        "a7c19806-2453-4969-8c0f-0ce43477095b",
+        "a81fbe2e-d6f3-45dd-9c4e-4a2911278f70",
+        "ab387eee-ed89-4aca-a9a7-9f0fef6a0fb8",
+        "adb212d2-2bdd-481f-916f-03475bb582d8",
+        "b0a0cb18-47dd-4eae-9794-0e9c7f5d84e5",
+        "b57b4781-e778-4b5c-a7f7-d1c90646f87c",
+        "b846e3a0-9c5f-4538-8d9a-78ba7f57673d",
+        "be51445b-f01e-4d59-b974-a00c377ea00a",
+        "bf777835-3c9b-463d-8ef1-83556cb05a65",
+        "bfef7b41-437b-4458-87e1-150983daae71",
+        "c1ddd614-1d13-4bd1-8236-9a32aad1e2c6",
+        "c50e8d83-3a40-4364-aa85-e6aef1f5a0f4",
+        "c5be78f8-dd03-44fc-994c-0ac69c6f50db",
+        "c67cd0f3-3f46-471d-8efe-80c02faf5a7c",
+        "c6db2246-69b4-4faa-94dc-e7849e3b525d",
+        "c7bb8b71-0b32-4224-a956-527134dc4831",
+        "c82767ff-8bed-4325-aae8-57084d011476",
+        "c85e6f1b-e856-4127-8bc9-4e0d43ca00b6",
+        "cb0fbd91-bad9-4818-9498-c9ca488da395",
+        "cd8de3df-c4f3-4d31-b06b-ca6788f5f74c",
+        "d5402bf0-435c-4fbb-b388-fff1f2443eaa",
+        "d5f65968-8424-493d-b805-04b5bc1afe1b",
+        "d6ccba62-415a-4de7-a11e-ebdee715d8a4",
+        "d6fdcc57-d8d5-46a4-84dc-4cc272fe7e0e",
+        "d79e47eb-b5e8-41b3-ac90-6beee2b5582a",
+        "da1cfcd9-fc10-48ea-b6d7-773d8439a889",
+        "dbfc5037-6e2a-4dfc-a84a-3ca7c312b2a6",
+        "dc533302-8f7b-4ccc-8046-2e0ed223f74c",
+        "dc6b373a-0b6c-487e-83ea-f0e6ed8d34d4",
+        "e0bcc268-070f-4c37-a152-53970c59482c",
+        "e4b1415d-73d7-4efc-8f1b-bf0c0a120251",
+        "e54515bb-9aa3-4754-b57d-8cacb2aa05c7",
+        "e5e87ac7-31a7-4d5b-a416-53d084de9cf3",
+        "e8b41d66-4fae-48c3-8ed7-1c635714219f",
+        "e8cd4b87-7a0c-42d9-b92b-430cc21e9d54",
+        "eb1ff935-4c2b-45dc-a0e4-ddd61c322c03",
+        "eccd60e3-52e8-4638-a78a-20c550d7e54a",
+        "f0fdd8b7-b4f9-4295-8a88-722981e185da",
+        "f32f02e2-cef5-489e-984f-c26c5a862066",
+        "f33c8d51-e93f-45a0-af77-affafcf60313",
+        "f3c81985-8b7d-4b15-9795-2aa941487e9c",
+        "f40140ba-be20-4903-b150-d1d0432b76b4",
+        "f425c3f5-872f-4c8f-96e8-74c5c1348858",
+        "f4b61a39-73a8-460f-935d-4e529f071091",
+        "f8867aeb-3634-49e1-ad87-9c59de5e5523",
+        "f89946d2-15a7-432f-b4db-a218f9a6b97c",
+        "f8df07aa-293c-4c49-bb3d-39e3368c6e6d",
+        "fb36f9f9-338c-4683-935e-ead559e755d5",
+        "fb8763c5-77ed-4939-8938-f0e509af92b0",
+        "fbc33832-5478-482c-a262-4f29b3970d67",
+        "fc483818-89d4-4f1c-b29b-da3f0a984efc",
+        "fd7b4ffe-d30a-4a17-a552-0692ccad2aee",
+        "fdc670b1-ed73-452e-8e0a-4f72ae9599cc",
+        "fe5debcd-32e1-407f-a6c8-0d814a7a4838",
+        "ff14a6e6-c631-4998-9e46-75100bf54ea0"
+    ],
+    "scenes": {},
+    "redirect": [],
+    "deps": [],
+    "packs": {},
+    "name": "resources",
+    "importBase": "",
+    "nativeBase": "",
+    "debug": true
+}

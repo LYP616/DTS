@@ -275,10 +275,7 @@ cc.Class({
         if (userData.name) {
             GameApp.dataManager.setPlayerName(userData.name);
         }
-        if (userData.coin_num !== undefined) {
-            GameApp.dataManager.userData.coinNum = userData.coin_num;
-            GameApp.dataManager.save();
-        }
+
     },
 
     enterLoginUI() {

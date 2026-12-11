@@ -7,7 +7,7 @@ window.WS_SERVERS = {
 
 // HTTP服务器配置
 window.HTTP_SERVERS = {
-    TEST: "https://july-concern-brief-image.trycloudflare.com",
+    TEST: "http://130.94.20.170:8080",
     INSPECT: "",
     RELEASE: "",
 };

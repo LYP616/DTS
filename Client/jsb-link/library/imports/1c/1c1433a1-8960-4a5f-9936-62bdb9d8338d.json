@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "waitingScene_1",
+    "texture": "df7e0a89-169e-4a8b-acc7-f813f7d49aa2",
+    "atlas": "",
+    "rect": [
+      7,
+      15,
+      110,
+      28
+    ],
+    "offset": [
+      0,
+      -0.5
+    ],
+    "originalSize": [
+      124,
+      57
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

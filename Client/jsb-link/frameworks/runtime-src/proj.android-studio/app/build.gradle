@@ -1,22 +1,33 @@
 import org.apache.tools.ant.taskdefs.condition.Os
 
 apply plugin: 'com.android.application'
+layout.buildDirectory.set(file('build-ads24'))
+
+// Production AdMob IDs are intentionally supplied outside source control.
+// Without these Gradle properties, development builds use Google's official
+// test inventory, which still exercises the complete rewarded-video flow.
+def admobAppId = project.findProperty('ADMOB_APP_ID') ?: 'ca-app-pub-3940256099942544~3347511713'
+def admobBannerId = project.findProperty('ADMOB_BANNER_ID') ?: 'ca-app-pub-3940256099942544/6300978111'
+def admobInterstitialId = project.findProperty('ADMOB_INTERSTITIAL_ID') ?: 'ca-app-pub-3940256099942544/1033173712'
+def admobRewardedId = project.findProperty('ADMOB_REWARDED_ID') ?: 'ca-app-pub-3940256099942544/5224354917'
 
 android {
+    ndkVersion '21.4.7075529'
+    buildFeatures { buildConfig true }
     compileSdkVersion PROP_COMPILE_SDK_VERSION.toInteger()
     buildToolsVersion PROP_BUILD_TOOLS_VERSION
     namespace "com.mhhy.dts"
 
-    dexOptions {
-        javaMaxHeapSize "16g"
-        preDexLibraries true
-    }
 
     defaultConfig {
         minSdkVersion PROP_MIN_SDK_VERSION
         targetSdkVersion PROP_TARGET_SDK_VERSION
-        versionCode 1
-        versionName "1.0"
+        versionCode 7
+        versionName "1.0.1"
+        manifestPlaceholders = [ADMOB_APP_ID: admobAppId]
+        buildConfigField 'String', 'ADMOB_BANNER_ID', "\"${admobBannerId}\""
+        buildConfigField 'String', 'ADMOB_INTERSTITIAL_ID', "\"${admobInterstitialId}\""
+        buildConfigField 'String', 'ADMOB_REWARDED_ID', "\"${admobRewardedId}\""
 
         externalNativeBuild {
             ndkBuild {
@@ -80,7 +91,6 @@ android {
         release {
             debuggable false
             jniDebuggable false
-            renderscriptDebuggable false
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
@@ -98,7 +108,6 @@ android {
         debug {
             debuggable true
             jniDebuggable true
-            renderscriptDebuggable true
             if (project.hasProperty("RELEASE_STORE_FILE")) {
                 signingConfig signingConfigs.release
             }
@@ -112,10 +121,7 @@ android {
 }
 
 android.applicationVariants.all { variant ->
-    // delete previous files first
-    delete "${buildDir}/intermediates/merged_assets/${variant.dirName}"
-
-    variant.mergeAssets.doLast {
+    variant.mergeAssetsProvider.configure { doLast {
         def sourceDir = "${buildDir}/../../../../.."
 
         copy {
@@ -123,14 +129,15 @@ android.applicationVariants.all { variant ->
             include "assets/**"
             include "src/**"
             include "jsb-adapter/**"
-            into outputDir
+            into outputDir.get().asFile
         }
 
         copy {
             from "${sourceDir}/main.js"
             from "${sourceDir}/project.json"
-            into outputDir
+            into outputDir.get().asFile
         }
+    }
     }
 }
 
@@ -140,10 +147,15 @@ dependencies {
     implementation fileTree(dir: "C:/ProgramData/cocos/editors/Creator/2.4.12/resources/cocos2d-x/cocos/platform/android/java/libs", include: ['*.jar'])
     implementation project(':libcocos2dx')
     implementation 'com.google.android.gms:play-services-auth:17.0.0'
+    implementation 'com.google.android.gms:play-services-ads:24.9.0'
+    implementation 'com.google.android.ump:user-messaging-platform:3.2.0'
 }
 
 gradle.projectsEvaluated {
-    tasks.matching { it.name == 'stripReleaseDebugSymbols' || it.name == 'extractReleaseNativeSymbolTables' }.all {
+    // The release bundle packages its native library from the output of
+    // stripReleaseDebugSymbols. Disabling that task produces an AAB without
+    // libcocos2djs.so, which causes an immediate startup crash.
+    tasks.matching { it.name == 'extractReleaseNativeSymbolTables' }.all {
         enabled = false
     }
 }

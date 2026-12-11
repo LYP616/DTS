@@ -1,0 +1,38 @@
+{
+  "ver": "2.3.7",
+  "uuid": "a1db97d1-b155-47b6-a2ae-fdf946c7d0c2",
+  "importer": "texture",
+  "type": "sprite",
+  "wrapMode": "clamp",
+  "filterMode": "bilinear",
+  "premultiplyAlpha": false,
+  "genMipmaps": false,
+  "packable": true,
+  "width": 1024,
+  "height": 500,
+  "platformSettings": {},
+  "subMetas": {
+    "04-survival-royale-with-cheese": {
+      "ver": "1.0.6",
+      "uuid": "cd873722-68c6-4f55-89ca-bcfe93e5e50d",
+      "importer": "sprite-frame",
+      "rawTextureUuid": "a1db97d1-b155-47b6-a2ae-fdf946c7d0c2",
+      "trimType": "auto",
+      "trimThreshold": 1,
+      "rotated": false,
+      "offsetX": 0,
+      "offsetY": 0,
+      "trimX": 0,
+      "trimY": 0,
+      "width": 1024,
+      "height": 500,
+      "rawWidth": 1024,
+      "rawHeight": 500,
+      "borderTop": 0,
+      "borderBottom": 0,
+      "borderLeft": 0,
+      "borderRight": 0,
+      "subMetas": {}
+    }
+  }
+}

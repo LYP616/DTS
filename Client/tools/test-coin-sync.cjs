@@ -1,0 +1,24 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const storage=new Map(), uploads=[], timers=[];let definition;
+const http={token:'a',isLoggedIn(){return !!this.token},updateUserInfo(data,ok,fail){uploads.push({data,ok,fail,token:this.token})}};
+const ctx={console,Number,JSON,Math,setTimeout(fn){timers.push(fn);return timers.length},cc:{Enum:x=>x,Class:d=>definition=d,sys:{localStorage:{setItem(k,v){storage.set(k,v)}}}},GameApp:{httpManager:http,eventManager:{emit(){}}},EventNames:{EVENT_UPDATE_COIN_SHOW:'coin'}};ctx.window=ctx;
+vm.runInNewContext(fs.readFileSync('Client/assets/scripts/manager/DataManager.js','utf8'),ctx);
+function manager(saved){const d=Object.assign({},definition);d.ctor();if(saved)d.userData=JSON.parse(saved);ctx.GameApp.dataManager=d;return d;}
+let d=manager();d.applyServerCoins({google_id:'A',coin_num:0});
+const beforeReward=d.coinReadContext();d.addCoin(500);assert.equal(uploads.length,1);assert.equal(uploads[0].data.coin_num,500);
+d.applyServerCoins({google_id:'A',coin_num:0},beforeReward);assert.equal(d.userData.coinNum,500,'late lobby response must not erase reward');
+const duringUpload=d.coinReadContext();uploads.shift().ok();d.applyServerCoins({google_id:'A',coin_num:0},duringUpload);assert.equal(d.userData.coinNum,500,'GET started during upload remains stale after ACK');
+d.addCoin(200);d.addCoin(100);assert.equal(uploads.length,1,'serialize writes');uploads.shift().ok();assert.equal(uploads[0].data.coin_num,800);uploads.shift().ok();
+assert(d.reduceCoin(300));assert.equal(uploads[0].data.coin_num,500);uploads.shift().fail();assert(d.userData.coinWallets.A.dirty);
+const saved=storage.get('EatChicken_UserData');d=manager(saved);d.applyServerCoins({google_id:'A',coin_num:800});assert.equal(d.userData.coinNum,500,'restart keeps unsynced spending');uploads.shift().ok();
+http.token='b';d.applyServerCoins({google_id:'B',coin_num:30});assert.equal(d.userData.coinNum,30,'do not transfer A balance to B');d.addCoin(5);assert.equal(uploads[0].token,'b');uploads.shift().ok();
+http.token='a2';d.applyServerCoins({google_id:'A',coin_num:500});assert.equal(d.userData.coinNum,500);
+d.applyServerCoins({google_id:'A',coin_num:400},d.coinReadContext());assert.equal(d.userData.coinNum,400,'fresh cloud spending can lower balance');
+d=manager();d.userData.coinNum=900;d.applyServerCoins({google_id:'legacy',coin_num:0});assert.equal(d.userData.coinNum,900,'migrate surviving legacy rewards');assert.equal(uploads.pop().data.coin_num,900);
+console.log('PASS: reward/lobby race, acknowledged stale reads, serialized writes, spending, offline restart, account isolation, fresh cloud reads, legacy migration');
+let httpDefinition;const requests=[];
+ctx.cc.Class=x=>httpDefinition=x;ctx.XMLHttpRequest=function(){requests.push(this);this.open=()=>{};this.setRequestHeader=()=>{};this.send=()=>{};};
+vm.runInNewContext(fs.readFileSync('Client/assets/scripts/manager/HttpManager.js','utf8'),ctx);
+let failures=0;httpDefinition.request.call({baseUrl:'http://test',token:''},'PUT','/api/user/info',{},()=>{},()=>failures++);
+requests[0].ontimeout();requests[0].onerror();assert.equal(failures,1,'timeout/error settles once');assert.equal(requests[0].timeout,15000);
+console.log('PASS: HTTP timeout completes once and allows retry');

@@ -1,0 +1,32 @@
+const assert = require('assert');
+const fs = require('fs');
+const vm = require('vm');
+let definition;
+const calls = [];
+const sandbox = {module:{exports:{}}, window:{}, console, cc:{sys:{isNative:true},Class(d){definition=d;return d;}}, jsb:{reflection:{callStaticMethod(...args){calls.push(args);}}}};
+vm.runInNewContext(fs.readFileSync('Client/assets/scripts/manager/AdManager.js','utf8'),sandbox);
+const manager = Object.assign({}, definition);
+manager.ctor();
+let rewards=0, errors=0;
+const show = () => manager.showRewarded(()=>rewards++,()=>errors++);
+const event = name => manager._onResult({type:'rewarded',event:name});
+show(); event('earned'); event('dismiss'); event('dismiss');
+assert.equal(rewards,1);
+show(); event('dismiss'); assert.equal(rewards,1); assert.equal(errors,1);
+show(); event('error'); assert.equal(rewards,1); assert.equal(errors,2);
+show(); show(); event('earned'); event('dismiss');
+assert.equal(rewards,2); assert.equal(errors,3);
+show(); event('not_ready'); assert.equal(rewards,2); assert.equal(errors,4);
+const utilSandbox={module:{exports:{}},window:{AdManager:manager},cc:{sys:{isNative:true}},console};
+vm.runInNewContext(fs.readFileSync('Client/assets/scripts/Utils.js','utf8'),utilSandbox);
+utilSandbox.module.exports.addVideo('addVideo',()=>rewards++,()=>errors++);
+event('earned');event('dismiss');assert.equal(rewards,3);
+console.log('PASS: reward once, early close, load failure, duplicate clicks, retry, native Utils routing');
+const bundle = fs.readFileSync('Client/jsb-link/assets/main/index.4e67c.js','utf8').split(';(function(){')[0];
+const captured = {window:{}};
+vm.runInNewContext(bundle.replace('for (var o = "function" == typeof __require && __require, s = 0; s < i.length; s++) n(i[s]);', 'window.modules = a;'),captured);
+for (const name of ['GameApp','Utils','BoxUI','LoginUI','GiftPopup','OpenBoxPopup','SkinInfoPopup','SkinUI','OverPopup','AdManager']) {
+ assert(captured.window.modules[name], 'Missing bundled module '+name);
+}
+assert.equal(captured.window.modules.GameApp[1].AdManager,'AdManager');
+console.log('PASS: Android bundle parses and contains updated reward modules and startup dependency');

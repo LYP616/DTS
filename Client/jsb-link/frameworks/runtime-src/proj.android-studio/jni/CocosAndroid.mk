@@ -6,6 +6,10 @@ LOCAL_MODULE := cocos2djs
 
 LOCAL_MODULE_FILENAME := libcocos2djs
 
+# Required for 16 KB memory-page devices on Google Play. Keep this on the
+# shared-library module so ndk-build passes it directly to the linker.
+LOCAL_LDFLAGS += -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384
+
 ifeq ($(USE_ARM_MODE),1)
 LOCAL_ARM_MODE := arm
 endif

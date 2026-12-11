@@ -1,4 +1,6 @@
 /**录屏状态 */
+var CombatSystem = require('CombatSystem')
+
 window.RecordState = cc.Enum({
     READY: 0,
     RECORD: 1,
@@ -294,8 +296,74 @@ cc.Class({
             this.setPlayerName(Tools.getRandomElement(this.globalData.playerNameArr))
         }
     },
+    coinReadContext() {
+        const wallets = this.userData.coinWallets || {};
+        const wallet = wallets[this.userData.coinAccount];
+        return { revision: this._coinRevision || 0, pending: !!(wallet && wallet.dirty) };
+    },
+    applyServerCoins(profile, context) {
+        if (!profile || !profile.google_id || !Number.isSafeInteger(profile.coin_num) || profile.coin_num < 0) return;
+        const account = String(profile.google_id);
+        const previous = this.userData.coinAccount;
+        const wallets = this.userData.coinWallets || (this.userData.coinWallets = {});
+        let wallet = wallets[account];
+        if (!wallet) {
+            // One-time migration: keep locally saved rewards from older builds.
+            const balance = previous ? profile.coin_num : Math.max(this.userData.coinNum, profile.coin_num);
+            wallet = wallets[account] = { balance: balance, dirty: balance !== profile.coin_num, revision: 0 };
+        } else if (!wallet.dirty && !(context && context.pending) &&
+                (!context || context.revision === (this._coinRevision || 0))) {
+            wallet.balance = profile.coin_num;
+        }
+        this.userData.coinAccount = account;
+        this._coinToken = GameApp.httpManager.token;
+        this.userData.coinNum = wallet.balance;
+        this._coinRevision = (this._coinRevision || 0) + 1;
+        this.save();
+        GameApp.eventManager.emit(EventNames.EVENT_UPDATE_COIN_SHOW);
+        this.syncCoins();
+    },
+    markCoinsChanged() {
+        this._coinRevision = (this._coinRevision || 0) + 1;
+        const account = this.userData.coinAccount;
+        if (account) {
+            const wallets = this.userData.coinWallets || (this.userData.coinWallets = {});
+            const old = wallets[account];
+            wallets[account] = { balance: this.userData.coinNum, dirty: true,
+                revision: (old ? old.revision : 0) + 1 };
+        }
+        this.save();
+        this.syncCoins();
+    },
+    syncCoins() {
+        const http = GameApp.httpManager;
+        const account = this.userData.coinAccount;
+        const wallet = (this.userData.coinWallets || {})[account];
+        if (!http || !http.isLoggedIn() || this._coinToken !== http.token || !wallet || !wallet.dirty || this._coinUpload) return;
+        const upload = { account: account, revision: wallet.revision, balance: wallet.balance };
+        this._coinUpload = upload;
+        http.updateUserInfo({ coin_num: upload.balance }, () => {
+            this._coinUpload = null;
+            const current = this.userData.coinWallets[upload.account];
+            if (current && current.revision === upload.revision) current.dirty = false;
+            this.save();
+            this._coinRetryDelay = 0;
+            this.syncCoins();
+        }, () => {
+            this._coinUpload = null;
+            // Keep the pending balance on disk. Re-sending a balance is idempotent.
+            if (!this._coinRetryTimer) {
+                this._coinRetryDelay = Math.min((this._coinRetryDelay || 2500) * 2, 60000);
+                this._coinRetryTimer = setTimeout(() => {
+                    this._coinRetryTimer = null;
+                    this.syncCoins();
+                }, this._coinRetryDelay);
+            }
+        });
+    },
     addCoin(_num) {
         this.userData.coinNum += _num
+        this.markCoinsChanged()
         GameApp.eventManager.emit(EventNames.EVENT_UPDATE_COIN_SHOW)
         this.save()
     },
@@ -305,16 +373,45 @@ cc.Class({
             return false
         } else {
             this.userData.coinNum = a
+            this.markCoinsChanged()
             GameApp.eventManager.emit(EventNames.EVENT_UPDATE_COIN_SHOW)
             this.save()
             return true
         }
     },
 
+    // Treat the coin deduction and skin unlock as one transaction so either
+    // both changes are persisted and synced, or neither change is applied.
+    purchaseSkin(skinData) {
+        if (!skinData || !Number.isSafeInteger(skinData.skinid) ||
+                !Number.isSafeInteger(skinData.needcoin) || skinData.needcoin <= 0) {
+            return { ok: false, reason: 'invalid-skin' };
+        }
+
+        const skinId = skinData.skinid;
+        const price = skinData.needcoin;
+        if (this.userData.unLockedSkinIdArr.indexOf(skinId) !== -1) {
+            return { ok: false, reason: 'already-unlocked' };
+        }
+        if (this.userData.coinNum < price) {
+            return { ok: false, reason: 'insufficient-coins' };
+        }
+
+        this.userData.coinNum -= price;
+        this.userData.unLockedSkinIdArr.push(skinId);
+        this.markCoinsChanged();
+        GameApp.eventManager.emit(EventNames.EVENT_UPDATE_COIN_SHOW);
+        GameApp.eventManager.emit(EventNames.EVENT_UPDATE_SHOP_CHOOSED_SHOW);
+        return { ok: true, skinId: skinId, price: price, balance: this.userData.coinNum };
+    },
+
     unLockSkin(_skinId) {
         if (this.userData.unLockedSkinIdArr.indexOf(_skinId) == -1) {
             this.userData.unLockedSkinIdArr.push(_skinId)
+            this.save()
+            return true
         }
+        return false
     },
     addPieceNum(_pieceIndex, _num) {
         this.userData.havePieceNum[_pieceIndex] += _num
@@ -361,16 +458,10 @@ cc.Class({
         return this.userData.choosedSkinId
     },
     reduceHp(_num) {
-        var a = this.globalData.curHp - _num
-        if (a <= 0) {
-            this.globalData.curHp = 0
-            GameApp.eventManager.emit(EventNames.EVENT_UPDATE_TOPBAR_SHOW)
-            return false
-        } else {
-            this.globalData.curHp = a
-            GameApp.eventManager.emit(EventNames.EVENT_UPDATE_TOPBAR_SHOW)
-            return true
-        }
+        var result = CombatSystem.applyDamage(this.globalData.curHp, _num)
+        this.globalData.curHp = result.remainingHp
+        GameApp.eventManager.emit(EventNames.EVENT_UPDATE_TOPBAR_SHOW)
+        return !result.dead
     },
     getResumeHealthNum() {
         return 10 * this.globalData.curRecovery

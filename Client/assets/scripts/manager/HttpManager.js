@@ -29,7 +29,7 @@ cc.Class({
     getDefaultBaseUrl() {
         const serverKey = window.SERVER || 'TEST';
         const httpServers = window.HTTP_SERVERS || {};
-        return httpServers[serverKey] || httpServers.TEST || 'https://july-concern-brief-image.trycloudflare.com';
+        return httpServers[serverKey] || httpServers.TEST || 'http://130.94.20.170:8080';
     },
 
     /**
@@ -69,23 +69,28 @@ cc.Class({
         const url = this.baseUrl + path;
         const xhr = new XMLHttpRequest();
         
+        let completed = false;
+        const fail = (message, status) => {
+            if (completed) return;
+            completed = true;
+            if (errorCallback) errorCallback(message, status);
+        };
         xhr.onreadystatechange = function() {
-            if (xhr.readyState === 4) {
-                if (xhr.status >= 200 && xhr.status < 300) {
-                    const response = JSON.parse(xhr.responseText);
-                    if (callback) {
-                        callback(response);
-                    }
-                } else {
-                    console.error('HTTP Error:', xhr.status, xhr.responseText);
-                    if (errorCallback) {
-                        errorCallback(xhr.responseText);
-                    }
-                }
+            if (xhr.readyState !== 4 || completed) return;
+            if (xhr.status >= 200 && xhr.status < 300) {
+                let response;
+                try { response = JSON.parse(xhr.responseText); }
+                catch (e) { fail('Invalid server response', xhr.status); return; }
+                completed = true;
+                if (callback) callback(response);
+            } else {
+                fail(xhr.responseText || 'Unable to reach server', xhr.status);
             }
         };
-
         xhr.open(method, url, true);
+        xhr.timeout = 15000;
+        xhr.onerror = () => fail('Unable to reach server', 0);
+        xhr.ontimeout = () => fail('Server request timed out', 0);
         xhr.setRequestHeader('Content-Type', 'application/json');
         
         if (this.token) {
@@ -134,6 +139,7 @@ cc.Class({
         this.post('/api/auth/google', { id_token: idToken }, (response) => {
             if (response.code === 0) {
                 this.setToken(response.data.token);
+                GameApp.dataManager.applyServerCoins(response.data);
                 if (callback) {
                     callback(response.data);
                 }
@@ -149,17 +155,23 @@ cc.Class({
      * 获取用户信息
      */
     getUserInfo(callback, errorCallback) {
+        const token = this.token;
+        const context = GameApp.dataManager.coinReadContext();
         this.get('/api/user/info', (response) => {
+            if (token !== this.token) return;
             if (response.code === 0) {
+                GameApp.dataManager.applyServerCoins(response.data, context);
                 if (callback) {
                     callback(response.data);
                 }
             } else {
                 if (errorCallback) {
-                    errorCallback(response.message || 'Get user info failed');
+                    errorCallback(response.message || 'Get user info failed', response.code);
                 }
             }
-        }, errorCallback);
+        }, (error, status) => {
+            if (token === this.token && errorCallback) errorCallback(error, status);
+        });
     },
 
     /**
@@ -175,6 +187,18 @@ cc.Class({
                 if (errorCallback) {
                     errorCallback(response.message || 'Update user info failed');
                 }
+            }
+        }, errorCallback);
+    },
+
+    /** Permanently delete the signed-in player's cloud profile and progress. */
+    deleteAccount(callback, errorCallback) {
+        this.delete('/api/user/account', (response) => {
+            if (response.code === 0) {
+                this.clearToken();
+                if (callback) callback();
+            } else if (errorCallback) {
+                errorCallback(response.message || 'Unable to delete account');
             }
         }, errorCallback);
     },

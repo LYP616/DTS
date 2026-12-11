@@ -1,6 +1,8 @@
 import org.apache.tools.ant.taskdefs.condition.Os
 apply plugin: 'com.android.application'
 android {
+    ndkVersion '21.4.7075529'
+    buildFeatures { buildConfig true }
     
     compileSdkVersion PROP_COMPILE_SDK_VERSION.toInteger()
     buildToolsVersion PROP_BUILD_TOOLS_VERSION
@@ -70,7 +72,6 @@ android {
         release {
             debuggable false
             jniDebuggable false
-            renderscriptDebuggable false
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
@@ -88,7 +89,6 @@ android {
         debug {
             debuggable true
             jniDebuggable true
-            renderscriptDebuggable true
             externalNativeBuild {
                 ndkBuild {
                     arguments 'NDK_DEBUG=1'
@@ -100,10 +100,7 @@ android {
 }
 
 android.applicationVariants.all { variant ->
-    // delete previous files first
-    delete "${buildDir}/intermediates/merged_assets/"
-
-    variant.mergeAssets.doLast {
+    variant.mergeAssetsProvider.configure { doLast {
         def sourceDir = "${buildDir}/../../../../.."
 
         copy {
@@ -111,14 +108,15 @@ android.applicationVariants.all { variant ->
             include "assets/**"
             include "src/**"
             include "jsb-adapter/**"
-            into outputDir
+            into outputDir.get().asFile
         }
 
         copy {
             from "${sourceDir}/main.js"
             from "${sourceDir}/project.json"
-            into outputDir
+            into outputDir.get().asFile
         }
+    }
     }
 }
 

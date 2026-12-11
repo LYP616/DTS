@@ -4,7 +4,10 @@ APP_STL := c++_static
 APP_ABI := arm64-v8a
 
 APP_CPPFLAGS := -frtti -std=c++11 -fsigned-char
-APP_LDFLAGS := -latomic
+# Google Play requires native arm64 libraries to support 16 KB memory pages.
+# NDK r21 needs these explicit linker settings to create 16 KB-aligned ELF
+# load segments; newer NDKs do this automatically.
+APP_LDFLAGS := -latomic -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384
 
 # To solve windows commands char length too long
 APP_SHORT_COMMANDS := true

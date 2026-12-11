@@ -108,11 +108,10 @@ cc.Class({
     },
     coinBtnClick() {
         GameApp.audioManager.playEffect('click')
-        if (GameApp.dataManager.reduceCoin(this.skinData.needcoin)) {
+        const transaction = GameApp.dataManager.purchaseSkin(this.skinData)
+        if (transaction.ok) {
             GameApp.uiManager.showToast("Unlocked!")
-            GameApp.dataManager.unLockSkin(this.skinData.skinid)
-            GameApp.eventManager.emit(EventNames.EVENT_UPDATE_SHOP_CHOOSED_SHOW, this)
-        } else {
+        } else if (transaction.reason === 'insufficient-coins') {
             GameApp.uiManager.showToast("Not enough coins!")
         }
     },
@@ -126,7 +125,7 @@ cc.Class({
         GameApp.audioManager.playEffect('click')
         var self = this
 
-        if (window.tt) {
+        if (window.tt || cc.sys.isNative) {
             Utils.addVideo("addVideo", function () { //看完了
                 self.onceClick = true
                 GameApp.dataManager.addPlayedVideoNum()

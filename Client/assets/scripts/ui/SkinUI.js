@@ -47,7 +47,7 @@ cc.Class({
         GameApp.audioManager.playEffect('click')
         var self = this
 
-        if (window.tt) {
+        if (window.tt || cc.sys.isNative) {
             Utils.addVideo("addVideo", function () { //看完了
                 self.onceClick = true
                 GameApp.uiManager.showToast("Received 500 coins")

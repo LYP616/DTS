@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "count_down_9",
+    "texture": "47dd1f9c-0104-41fa-a21c-14b486c41582",
+    "atlas": "",
+    "rect": [
+      0,
+      0,
+      259,
+      44
+    ],
+    "offset": [
+      0,
+      0
+    ],
+    "originalSize": [
+      259,
+      44
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

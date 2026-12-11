@@ -140,10 +140,80 @@ cc.Class({
                 }
             })
         }
+        // 底部横幅广告暂不展示；保留 AdManager，以便激励视频和插屏广告继续可用。
+        this.createPrivacyAndAccountLinks()
     },
     onDestroy() {
         GameApp.eventManager.removeListener(EventNames.EVENT_SHOW_ACTIVITYBTN)
         GameApp.eventManager.removeListener(EventNames.EVENT_UPDATE_COIN_SHOW)
+        // 离开主页隐藏横幅
+        if (window.AdManager) {
+            window.AdManager.hideBanner()
+        }
+    },
+
+    // Google Play requires the privacy policy and account-deletion path to be
+    // reachable from inside the app. These buttons are intentionally created
+    // in code so they are present in every existing LoginUI prefab instance.
+    createPrivacyAndAccountLinks() {
+        this._privacyChoicesLink = this.createFooterLink('Privacy Choices', cc.v2(1015, 105), () => {
+            if (!cc.sys.isNative) return
+            try {
+                jsb.reflection.callStaticMethod(
+                    'org/cocos2dx/javascript/AdMobPlugin', 'showPrivacyOptions', '()V')
+            } catch (e) {
+                console.warn('Privacy choices unavailable:', e)
+            }
+        })
+        this._privacyLink = this.createFooterLink('Privacy Policy', cc.v2(1015, 70), () => {
+            if (cc.sys.openURL) cc.sys.openURL('https://multiversegames.net/privacy/')
+        })
+        this._accountLink = this.createFooterLink('Delete Account', cc.v2(1015, 35), () => {
+            this.deleteAccountBtnClick()
+        })
+    },
+
+    createFooterLink(text, position, callback) {
+        const node = new cc.Node(text)
+        node.parent = this.node
+        node.setContentSize(210, 30)
+        node.setPosition(position)
+        const label = node.addComponent(cc.Label)
+        label.string = text
+        label.fontSize = 18
+        label.lineHeight = 24
+        label.horizontalAlign = cc.Label.HorizontalAlign.CENTER
+        label.verticalAlign = cc.Label.VerticalAlign.CENTER
+        node.color = new cc.Color(105, 190, 255, 255)
+        node.on(cc.Node.EventType.TOUCH_END, callback, this)
+        return node
+    },
+
+    deleteAccountBtnClick() {
+        if (!GameApp.httpManager || !GameApp.httpManager.isLoggedIn()) {
+            GameApp.uiManager.showToast('Sign in before deleting your account.')
+            return
+        }
+
+        const now = Date.now()
+        if (!this._deleteAccountConfirmUntil || now > this._deleteAccountConfirmUntil) {
+            this._deleteAccountConfirmUntil = now + 5000
+            GameApp.uiManager.showToast('Tap Delete Account again within 5 seconds to permanently delete your cloud account and progress.')
+            return
+        }
+        this._deleteAccountConfirmUntil = 0
+        GameApp.httpManager.deleteAccount(() => {
+            const keys = [
+                'EatChicken_Token', 'EatChicken_IsGoogleLogin', 'EatChicken_UserData',
+                'EatChicken_activityCurCoin', 'EatChicken_dailyGotState',
+                'EatChicken_activeValue', 'EatChicken_progressGifts'
+            ]
+            keys.forEach((key) => cc.sys.localStorage.removeItem(key))
+            GameApp.uiManager.showToast('Your account and cloud progress have been deleted.')
+            if (this.loginStatusLabel) this.loginStatusLabel.string = 'Account deleted'
+        }, (error) => {
+            GameApp.uiManager.showToast('Unable to delete account: ' + (error || 'Please try again.'))
+        })
     },
     // update (dt) {},
 
@@ -197,7 +267,7 @@ cc.Class({
         GameApp.audioManager.playEffect('click')
         var self = this
 
-        if (window.tt) {
+        if (window.tt || cc.sys.isNative) {
             Utils.addVideo("addVideo", function () { //看完了
                 self.onceClick = true
                 GameApp.uiManager.showToast("Received 500 coins")
@@ -236,6 +306,18 @@ cc.Class({
     },
     shareBtnClick() {
         GameApp.audioManager.playEffect('click')
+        // The Android build does not support the legacy mini-game share API.
+        // Use the rewarded-ad flow here so coins are granted only after AdMob
+        // reports that the viewer earned the reward.
+        if (cc.sys.isNative) {
+            Utils.addVideo("addVideo", () => {
+                GameApp.uiManager.showToast("Thanks for your support! 50 coins gift")
+                GameApp.dataManager.addCoin(50)
+            }, (_info) => {
+                GameApp.uiManager.showToast(_info || "Video not available. Please try again.")
+            })
+            return
+        }
         Utils.shareFromHomePage(() => {
             GameApp.uiManager.showToast("Thanks for your support! 50 coins gift")
             GameApp.dataManager.addCoin(50)
@@ -362,12 +444,13 @@ cc.Class({
                         GameApp.dataManager.setPlayerName(userData.name);
                         this.updateNameShow();
                     }
-                    if (userData.coin_num !== undefined) {
-                        GameApp.dataManager.userData.coinNum = userData.coin_num;
-                        this.updateCoinShow();
-                    }
+                    this.updateCoinShow();
                 },
-                (error) => {
+                (error, status) => {
+                    if (status !== 401) {
+                        console.warn('Cloud unavailable; keeping local progress:', error);
+                        return;
+                    }
                     console.log("Token expired, need re-login");
                     if (this.loginStatusLabel) {
                         this.loginStatusLabel.string = "请重新登录";

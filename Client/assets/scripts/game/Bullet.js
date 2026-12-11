@@ -19,11 +19,13 @@ cc.Class({
         _power: 0,
         _isCrit: false,
         _onceExec: true,
+        _hitTargets: [],
         bulletAtlas: cc.SpriteAtlas,
 
     },
     onLoad() {
         this._pbc = this.node.getComponent(cc.PhysicsBoxCollider)
+        this._hitTargets = []
         // setTimeout(function () {
         //     this.node && this.node.destroy()
         // }.bind(this), 4000)
@@ -42,6 +44,13 @@ cc.Class({
         this._pbc.size = new cc.size(60, 30)
         this._pbc.enabled = true
         this._doFly = true
+    },
+    tryHit(targetNode) {
+        if (!targetNode) return false
+        var targetKey = targetNode.uuid || targetNode
+        if (this._hitTargets.indexOf(targetKey) !== -1) return false
+        this._hitTargets.push(targetKey)
+        return true
     },
     update(dt) {
         if (this._doFly) {
