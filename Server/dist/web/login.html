@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DTS 服务端 · Google 登录验证</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh; color: #eaeaea; display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .card {
+    width: 100%; max-width: 520px; background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 16px;
+    padding: 32px; backdrop-filter: blur(8px); box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+  }
+  h1 { font-size: 22px; margin-bottom: 6px; }
+  .sub { color: #9aa7c7; font-size: 13px; margin-bottom: 24px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; margin-bottom: 16px; }
+  .ok { background: rgba(46,204,113,0.2); color: #2ecc71; }
+  .bad { background: rgba(231,76,60,0.2); color: #e74c3c; }
+  .pending { background: rgba(241,196,15,0.2); color: #f1c40f; }
+  #g_id_onload_wrap { margin: 20px 0; min-height: 60px; display: flex; align-items: center; }
+  .btn { background: #4285f4; border: none; color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 14px; cursor: pointer; }
+  .btn:hover { background: #3367d6; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .section { margin-top: 20px; }
+  .section h3 { font-size: 14px; color: #9aa7c7; margin-bottom: 8px; }
+  pre {
+    background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px; padding: 12px; font-size: 12px; max-height: 200px; overflow: auto;
+    white-space: pre-wrap; word-break: break-all; color: #7ee787;
+  }
+  input[type=text] {
+    width: 100%; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.15);
+    color: #eaeaea; border-radius: 8px; padding: 10px 12px; font-size: 12px; font-family: monospace;
+  }
+  .row { display: flex; gap: 8px; margin-top: 8px; }
+  .row input { flex: 1; }
+  .err { color: #ff6b6b; font-size: 13px; margin-top: 8px; white-space: pre-wrap; }
+  .oktext { color: #2ecc71; font-size: 13px; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  td { padding: 5px 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  td:first-child { color: #9aa7c7; width: 110px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>DTS 服务端 · Google 登录验证</h1>
+  <div class="sub">部署地址：<span id="origin">…</span></div>
+  <div id="healthBadge" class="badge pending">正在检查服务端状态…</div>
+
+  <div id="g_id_onload_wrap"><div id="g_id_onload"></div><div id="g_id_button"></div></div>
+  <div id="loginStatus"></div>
+
+  <div class="section">
+    <h3>登录结果</h3>
+    <pre id="result">（尚未登录）</pre>
+  </div>
+
+  <div class="section">
+    <h3>调试：手动粘贴 ID Token 测试</h3>
+    <div class="row">
+      <input type="text" id="manualToken" placeholder="粘贴 Google ID Token 或模拟 JWT">
+      <button class="btn" id="manualBtn">提交</button>
+    </div>
+    <div id="manualResult"></div>
+  </div>
+</div>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+const CLIENT_ID = "932357160387-ljqb3cdker0d3fb1p7g02dlidia2dnvp.apps.googleusercontent.com";
+const API_BASE = ""; // 同源相对路径，由反向代理转发到 Go 后端
+
+document.getElementById("origin").textContent = location.origin;
+
+async function healthCheck() {
+  const badge = document.getElementById("healthBadge");
+  try {
+    const r = await fetch(API_BASE + "/health");
+    const j = await r.json();
+    if (j.status === "ok") {
+      badge.textContent = "服务端在线 · /health 正常";
+      badge.className = "badge ok";
+    } else {
+      badge.textContent = "服务端在线，但 /health 异常";
+      badge.className = "badge bad";
+    }
+  } catch (e) {
+    badge.textContent = "无法连接服务端（" + e.message + "）";
+    badge.className = "badge bad";
+  }
+}
+
+function renderUser(data) {
+  return [
+    "登录成功 ✓",
+    "  name      : " + data.name,
+    "  email     : " + data.email,
+    "  google_id : " + data.google_id,
+    "  coin_num  : " + data.coin_num,
+    "  choosed_skin: " + data.choosed_skin,
+    "  token(前60位): " + String(data.token).slice(0, 60) + "…"
+  ].join("\n");
+}
+
+async function doLogin(idToken) {
+  const st = document.getElementById("loginStatus");
+  const pre = document.getElementById("result");
+  st.className = "pending"; st.textContent = "正在向服务端提交登录…";
+  try {
+    const r = await fetch(API_BASE + "/api/auth/google", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id_token: idToken })
+    });
+    const j = await r.json();
+    if (j.code === 0) {
+      st.className = "oktext"; st.textContent = "Google 登录成功 ✓";
+      pre.textContent = renderUser(j.data);
+      localStorage.setItem("EatChicken_Token", j.data.token);
+    } else {
+      st.className = "err"; st.textContent = "登录失败：" + j.message;
+      pre.textContent = JSON.stringify(j, null, 2);
+    }
+  } catch (e) {
+    st.className = "err"; st.textContent = "请求服务端失败：" + e.message;
+  }
+}
+
+// Google Identity Services
+window.onload = function () {
+  healthCheck();
+  if (typeof google !== "undefined" && google.accounts) {
+    google.accounts.id.initialize({
+      client_id: CLIENT_ID,
+      callback: (resp) => {
+        if (resp.credential) doLogin(resp.credential);
+        else { document.getElementById("loginStatus").className = "err"; document.getElementById("loginStatus").textContent = "Google 未返回 credential"; }
+      },
+      auto_select: false
+    });
+    google.accounts.id.renderButton(document.getElementById("g_id_button"), {
+      theme: "filled_blue", size: "large", text: "signin_with", shape: "rectangular", width: 260
+    });
+  } else {
+    const st = document.getElementById("loginStatus");
+    st.className = "err";
+    st.textContent = "Google 登录组件加载失败：当前页面可能不是 HTTPS 安全上下文，或 gsi/client 被拦截。";
+  }
+};
+
+document.getElementById("manualBtn").addEventListener("click", () => {
+  const t = document.getElementById("manualToken").value.trim();
+  const out = document.getElementById("manualResult");
+  if (!t) { out.className = "err"; out.textContent = "请先粘贴 Token"; return; }
+  out.textContent = "";
+  doLogin(t);
+});
+</script>
+</body>
+</html>

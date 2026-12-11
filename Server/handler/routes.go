@@ -3,12 +3,16 @@ package handler
 import (
 	"DTS-Server/config"
 	"DTS-Server/model"
+	"crypto/rsa"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"log"
+	"math/big"
 	"net/http"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -29,14 +33,29 @@ type LoginResponse struct {
 
 // UserInfoResponse 用户信息响应
 type UserInfoResponse struct {
-	ID           uint   `json:"id"`
-	GoogleID     string `json:"google_id"`
-	Email        string `json:"email"`
-	Name         string `json:"name"`
-	Avatar       string `json:"avatar"`
-	CoinNum      int    `json:"coin_num"`
-	ChoosedSkin  int    `json:"choosed_skin"`
+	ID            uint   `json:"id"`
+	GoogleID      string `json:"google_id"`
+	Email         string `json:"email"`
+	Name          string `json:"name"`
+	Avatar        string `json:"avatar"`
+	CoinNum       int    `json:"coin_num"`
+	ChoosedSkin   int    `json:"choosed_skin"`
 	UnlockedSkins string `json:"unlocked_skins"`
+}
+
+type googleJWKSet struct {
+	Keys []struct {
+		KID string `json:"kid"`
+		KTY string `json:"kty"`
+		N   string `json:"n"`
+		E   string `json:"e"`
+	} `json:"keys"`
+}
+
+var googleKeysCache struct {
+	sync.Mutex
+	keys      map[string]*rsa.PublicKey
+	expiresAt time.Time
 }
 
 // SetupRoutes 设置路由
@@ -55,6 +74,7 @@ func SetupRoutes(r *gin.Engine) {
 	{
 		api.GET("/user/info", getUserInfo)
 		api.PUT("/user/info", updateUserInfo)
+		api.DELETE("/user/account", deleteUserAccount)
 	}
 }
 
@@ -133,13 +153,13 @@ func googleLogin(c *gin.Context) {
 		Code:    0,
 		Message: "Login successful",
 		Data: gin.H{
-			"token":       jwtToken,
-			"id":          user.ID,
-			"google_id":   user.GoogleID,
-			"email":       user.Email,
-			"name":        user.Name,
-			"avatar":      user.Avatar,
-			"coin_num":    user.CoinNum,
+			"token":        jwtToken,
+			"id":           user.ID,
+			"google_id":    user.GoogleID,
+			"email":        user.Email,
+			"name":         user.Name,
+			"avatar":       user.Avatar,
+			"coin_num":     user.CoinNum,
 			"choosed_skin": user.ChoosedSkin,
 		},
 	})
@@ -150,7 +170,7 @@ func getUserInfo(c *gin.Context) {
 	googleID, exists := c.Get("google_id")
 	if !exists {
 		c.JSON(http.StatusUnauthorized, LoginResponse{
-			Code:    1, Message: "Unauthorized",
+			Code: 1, Message: "Unauthorized",
 		})
 		return
 	}
@@ -159,7 +179,7 @@ func getUserInfo(c *gin.Context) {
 	result := model.DB.Where("google_id = ?", googleID).First(&user)
 	if result.Error != nil {
 		c.JSON(http.StatusNotFound, LoginResponse{
-			Code:    1, Message: "User not found",
+			Code: 1, Message: "User not found",
 		})
 		return
 	}
@@ -185,7 +205,7 @@ func updateUserInfo(c *gin.Context) {
 	googleID, exists := c.Get("google_id")
 	if !exists {
 		c.JSON(http.StatusUnauthorized, LoginResponse{
-			Code:    1, Message: "Unauthorized",
+			Code: 1, Message: "Unauthorized",
 		})
 		return
 	}
@@ -194,7 +214,7 @@ func updateUserInfo(c *gin.Context) {
 	result := model.DB.Where("google_id = ?", googleID).First(&user)
 	if result.Error != nil {
 		c.JSON(http.StatusNotFound, LoginResponse{
-			Code:    1, Message: "User not found",
+			Code: 1, Message: "User not found",
 		})
 		return
 	}
@@ -202,7 +222,7 @@ func updateUserInfo(c *gin.Context) {
 	var updates map[string]interface{}
 	if err := c.ShouldBindJSON(&updates); err != nil {
 		c.JSON(http.StatusBadRequest, LoginResponse{
-			Code:    1, Message: "Invalid request",
+			Code: 1, Message: "Invalid request",
 		})
 		return
 	}
@@ -215,26 +235,54 @@ func updateUserInfo(c *gin.Context) {
 	})
 }
 
+// deleteUserAccount permanently removes the authenticated player's server profile
+// and all saved game progress associated with that profile.
+func deleteUserAccount(c *gin.Context) {
+	googleID, exists := c.Get("google_id")
+	if !exists {
+		c.JSON(http.StatusUnauthorized, LoginResponse{Code: 1, Message: "Unauthorized"})
+		return
+	}
+
+	result := model.DB.Where("google_id = ?", googleID).Delete(&model.User{})
+	if result.Error != nil {
+		log.Printf("Account deletion failed for %v: %v", googleID, result.Error)
+		c.JSON(http.StatusInternalServerError, LoginResponse{Code: 1, Message: "Unable to delete account"})
+		return
+	}
+	if result.RowsAffected == 0 {
+		c.JSON(http.StatusNotFound, LoginResponse{Code: 1, Message: "User not found"})
+		return
+	}
+
+	c.JSON(http.StatusOK, LoginResponse{Code: 0, Message: "Account deleted"})
+}
+
 // authMiddleware JWT 认证中间件
 func authMiddleware() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		authHeader := c.GetHeader("Authorization")
 		if authHeader == "" {
 			c.JSON(http.StatusUnauthorized, LoginResponse{
-				Code:    1, Message: "Authorization header required",
+				Code: 1, Message: "Authorization header required",
 			})
 			c.Abort()
 			return
 		}
 
-		tokenStr := authHeader[7:]
+		if !strings.HasPrefix(authHeader, "Bearer ") || len(authHeader) <= len("Bearer ") {
+			c.JSON(http.StatusUnauthorized, LoginResponse{Code: 1, Message: "Invalid authorization header"})
+			c.Abort()
+			return
+		}
+		tokenStr := strings.TrimPrefix(authHeader, "Bearer ")
 		token, err := jwt.Parse(tokenStr, func(token *jwt.Token) (interface{}, error) {
 			return []byte(config.Cfg.JWT.Secret), nil
 		})
 
 		if err != nil || !token.Valid {
 			c.JSON(http.StatusUnauthorized, LoginResponse{
-				Code:    1, Message: "Invalid token",
+				Code: 1, Message: "Invalid token",
 			})
 			c.Abort()
 			return
@@ -243,7 +291,7 @@ func authMiddleware() gin.HandlerFunc {
 		claims, ok := token.Claims.(jwt.MapClaims)
 		if !ok {
 			c.JSON(http.StatusUnauthorized, LoginResponse{
-				Code:    1, Message: "Invalid token claims",
+				Code: 1, Message: "Invalid token claims",
 			})
 			c.Abort()
 			return
@@ -252,7 +300,7 @@ func authMiddleware() gin.HandlerFunc {
 		googleID, ok := claims["google_id"].(string)
 		if !ok {
 			c.JSON(http.StatusUnauthorized, LoginResponse{
-				Code:    1, Message: "Invalid token",
+				Code: 1, Message: "Invalid token",
 			})
 			c.Abort()
 			return
@@ -275,34 +323,96 @@ func generateJWT(googleID string) (string, error) {
 	return token.SignedString([]byte(config.Cfg.JWT.Secret))
 }
 
-// decodeIDToken 解码 ID Token（支持真实JWT和模拟JWT）
+// decodeIDToken verifies Google's signature and the audience, issuer, and expiry
+// claims before the profile is used to create a server-side account.
 func decodeIDToken(tokenStr string) (map[string]interface{}, error) {
-	parts := strings.Split(tokenStr, ".")
-	if len(parts) != 3 {
-		return nil, nil
+	claims := jwt.MapClaims{}
+	token, err := jwt.ParseWithClaims(tokenStr, claims, func(token *jwt.Token) (interface{}, error) {
+		if _, ok := token.Method.(*jwt.SigningMethodRSA); !ok {
+			return nil, errors.New("unexpected Google ID token signing method")
+		}
+		kid, ok := token.Header["kid"].(string)
+		if !ok || kid == "" {
+			return nil, errors.New("Google ID token is missing a key id")
+		}
+		return googlePublicKey(kid)
+	})
+	if err != nil || token == nil || !token.Valid {
+		return nil, errors.New("invalid Google ID token")
 	}
 
-	// 解码 payload（第二部分）
-	payload := parts[1]
-	// 添加 padding
-	switch len(payload) % 4 {
-	case 2:
-		payload += "=="
-	case 3:
-		payload += "="
+	issuer, _ := claims["iss"].(string)
+	if issuer != "accounts.google.com" && issuer != "https://accounts.google.com" {
+		return nil, errors.New("invalid Google ID token issuer")
 	}
-
-	decoded, err := base64.URLEncoding.DecodeString(payload)
-	if err != nil {
-		return nil, err
+	if !hasAudience(claims["aud"], config.Cfg.Google.ClientID) {
+		return nil, errors.New("Google ID token was issued for a different client")
 	}
-
-	var claims map[string]interface{}
-	if err := json.Unmarshal(decoded, &claims); err != nil {
-		return nil, err
-	}
-
 	return claims, nil
+}
+
+func hasAudience(value interface{}, expected string) bool {
+	switch audience := value.(type) {
+	case string:
+		return audience == expected
+	case []interface{}:
+		for _, item := range audience {
+			if itemString, ok := item.(string); ok && itemString == expected {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func googlePublicKey(kid string) (*rsa.PublicKey, error) {
+	googleKeysCache.Lock()
+	defer googleKeysCache.Unlock()
+	if time.Now().Before(googleKeysCache.expiresAt) {
+		if key := googleKeysCache.keys[kid]; key != nil {
+			return key, nil
+		}
+	}
+
+	client := &http.Client{Timeout: 5 * time.Second}
+	response, err := client.Get("https://www.googleapis.com/oauth2/v3/certs")
+	if err != nil {
+		return nil, fmt.Errorf("retrieve Google signing keys: %w", err)
+	}
+	defer response.Body.Close()
+	if response.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("retrieve Google signing keys: HTTP %d", response.StatusCode)
+	}
+	var keySet googleJWKSet
+	if err := json.NewDecoder(response.Body).Decode(&keySet); err != nil {
+		return nil, fmt.Errorf("decode Google signing keys: %w", err)
+	}
+
+	keys := make(map[string]*rsa.PublicKey, len(keySet.Keys))
+	for _, jwk := range keySet.Keys {
+		if jwk.KTY != "RSA" || jwk.KID == "" || jwk.N == "" || jwk.E == "" {
+			continue
+		}
+		modulusBytes, err := base64.RawURLEncoding.DecodeString(jwk.N)
+		if err != nil {
+			continue
+		}
+		exponentBytes, err := base64.RawURLEncoding.DecodeString(jwk.E)
+		if err != nil {
+			continue
+		}
+		exponent := new(big.Int).SetBytes(exponentBytes)
+		if !exponent.IsInt64() || exponent.Int64() <= 0 {
+			continue
+		}
+		keys[jwk.KID] = &rsa.PublicKey{N: new(big.Int).SetBytes(modulusBytes), E: int(exponent.Int64())}
+	}
+	googleKeysCache.keys = keys
+	googleKeysCache.expiresAt = time.Now().Add(time.Hour)
+	if key := keys[kid]; key != nil {
+		return key, nil
+	}
+	return nil, errors.New("Google signing key not found")
 }
 
 func toString(v interface{}) string {
