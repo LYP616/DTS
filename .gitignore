@@ -1,5 +1,29 @@
 /Client/temp
 /Client/library
-/.build-tools
+/.build-tools/*
+!/.build-tools/mock-server.js
 **/build/
 **/.cxx/
+
+# Local toolchains, caches and build products
+/.go-cache/
+/.gopath/
+/.gradle-cache/
+/.tools/
+/apk-output/
+/Client/local/
+**/build-ads24/
+**/.gradle/
+/build-*.log
+/sftp-app-ads-check.txt
+/everplay-site-publish/
+
+# Local signing materials and server state
+*.keystore
+*.jks
+*.p12
+.env
+.env.local
+/Server/data/
+/Server/dist/config.json
+/Server/dist/dts-server
